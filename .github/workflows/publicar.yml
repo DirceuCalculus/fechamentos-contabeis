@@ -11,6 +11,10 @@ jobs:
         with: { node-version: 24 }
       - run: npm install
       - run: npm test
-      - run: npx electron-builder --win --publish always
+      - run: npx electron-builder --win --publish never
+      - name: Publicar release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $v = (Get-Content package.json | ConvertFrom-Json).version
+          gh release create "v$v" "dist/Fechamentos-Setup-$v.exe" "dist/Fechamentos-Setup-$v.exe.blockmap" "dist/latest.yml" --target $env:GITHUB_SHA --title "v$v" --notes "Versão $v" --latest
