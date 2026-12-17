@@ -1052,28 +1052,6 @@
   .obs-vazio { font-size:12px; color:var(--text3); margin:0 0 8px; }
   #obsTip b { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--text3); margin-bottom:4px; }
   #obsTip span { white-space:pre-wrap; overflow-wrap:anywhere; }
-
-  .reu-sec { margin-bottom:22px; }
-  .reu-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
-  .reu-head h3 { font-size:15px; font-weight:700; margin-right:auto; }
-  .reu-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
-  .reu-top { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-bottom:10px; }
-  .reu-data { font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; color:var(--accent-text); background:var(--accent-bg); border:1px solid rgba(90,168,240,.3); padding:3px 10px; border-radius:6px; }
-  .reu-chip { font-size:11px; font-weight:600; padding:2px 8px; border-radius:20px; border:1px solid var(--border2); color:var(--text2); }
-  .reu-chip.prox { color:var(--green); border-color:rgba(34,197,94,.35); }
-  .reu-chip.hoje { color:var(--yellow,#f59e0b); border-color:rgba(245,158,11,.4); }
-  .reu-sub { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--text3); margin:10px 0 4px; }
-  .reu-ponto { display:flex; align-items:flex-start; gap:8px; font-size:13px; padding:2px 0; cursor:pointer; }
-  .reu-ponto.feito span { text-decoration:line-through; color:var(--text3); }
-  .reu-txt { font-size:13px; color:var(--text); white-space:pre-wrap; overflow-wrap:anywhere; }
-  .reu-anx { display:flex; align-items:center; flex-wrap:wrap; gap:8px; background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:6px 10px; margin-top:6px; font-size:12px; }
-  .reu-anx .nm { flex:1 1 160px; min-width:0; overflow-wrap:anywhere; }
-  .reu-anx.falta .nm { color:var(--red); }
-  .reu-anx button, .reu-mini { background:var(--surface); border:1px solid var(--border2); color:var(--text2); border-radius:6px; padding:3px 9px; cursor:pointer; font-size:12px; font-family:inherit; }
-  .reu-anx button:hover, .reu-mini:hover { color:var(--text); }
-  .reu-anx button:disabled { opacity:.4; cursor:not-allowed; }
-  .reu-prow { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
-  .reu-prow input[type=text] { flex:1; }
 </style>
 </head>
 <body>
@@ -1238,7 +1216,6 @@
           <div class="detail-prog" id="detailProgress"></div>
         </div>
       </div>
-      <div class="reu-sec" id="reunioesBox"></div>
       <div class="months-grid" id="monthsGrid"></div>
     </div>
   </div>
@@ -1731,9 +1708,6 @@
             <input type="checkbox" id="relDetalharConcl" onchange="relAtualizarControle()" style="accent-color:var(--accent)"> Listar também as etapas dos meses concluídos
           </label>
           <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);margin-top:6px;cursor:pointer">
-            <input type="checkbox" id="relIncluirReu" checked onchange="relAtualizarControle()" style="accent-color:var(--accent)"> Incluir reuniões e análises
-          </label>
-          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);margin-top:6px;cursor:pointer">
             <input type="checkbox" id="relNovaPagina" onchange="relAtualizarControle()" style="accent-color:var(--accent)"> Iniciar cada empresa em uma nova página
           </label>
         </div>
@@ -1745,48 +1719,6 @@
     </div>
 
     <div class="btn-row"><button class="btn btn-cancel" onclick="document.getElementById('relatoriosModal').classList.remove('open')">Fechar</button></div>
-  </div>
-</div>
-
-<!-- MODAL REUNIÃO / ANÁLISE -->
-<div class="modal-overlay" id="reuniaoModal">
-  <div class="modal" style="max-width:720px">
-    <div class="modal-title" id="reuTitulo">🔎 Reunião / Análise</div>
-    <div class="form-row">
-      <div class="form-group">
-        <label class="form-label">Mês de competência</label>
-        <select class="form-control" id="reuMes"></select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Data da reunião (dia e mês)</label>
-        <input type="date" class="form-control" id="reuData" style="color-scheme:dark">
-      </div>
-    </div>
-    <div class="form-group">
-      <label class="form-label">Título (opcional)</label>
-      <input type="text" class="form-control" id="reuTit" placeholder="Ex: Análise dos resultados do trimestre">
-    </div>
-    <div class="form-group">
-      <label class="form-label">✅ Pontos a abordar e melhorias</label>
-      <div id="reuPontos"></div>
-      <div class="reu-prow"><input type="text" class="form-control" id="reuNovoPonto" placeholder="Novo ponto ou ação (Enter para adicionar)" onkeydown="if(event.key==='Enter'){event.preventDefault();reuAddPonto();}"><button type="button" class="reu-mini" onclick="reuAddPonto()">＋ Adicionar</button></div>
-    </div>
-    <div class="form-group">
-      <label class="form-label">💡 Insights e observações</label>
-      <textarea class="form-control" id="reuInsights" rows="5" placeholder="O que foi percebido, decidido ou combinado na análise..."></textarea>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);margin-top:8px;cursor:pointer"><input type="checkbox" id="reuRel" checked style="accent-color:var(--accent)"> Mostrar esta reunião no relatório de controle</label>
-    </div>
-    <div class="form-group">
-      <label class="form-label">📎 Arquivos da análise</label>
-      <div id="reuAnexos"></div>
-      <button type="button" class="add-etapa-btn" style="margin-top:6px" onclick="document.getElementById('reuArquivos').click()">📎 Anexar arquivos</button>
-      <input type="file" id="reuArquivos" multiple style="display:none" onchange="adicionarArquivosReu(this.files); this.value=''">
-      <div style="font-size:11px;color:var(--text3);margin-top:4px">Planilhas, PDFs, documentos, apresentações, textos e imagens, até 10 MB cada.</div>
-    </div>
-    <div class="btn-row">
-      <button class="btn btn-cancel" onclick="document.getElementById('reuniaoModal').classList.remove('open')">Cancelar</button>
-      <button class="btn btn-save" onclick="salvarReuniao()">Salvar</button>
-    </div>
   </div>
 </div>
 
@@ -1899,13 +1831,6 @@ function recuperarReclassificados(info, m) {
     });
   });
 }
-function normalizarReuniao(r) {
-  const data = /^\d{4}-\d{2}-\d{2}$/.test(r.data || '') ? r.data : '';
-  let mes = parseInt(r.mes); if (!(mes >= 0 && mes <= 11)) mes = data ? parseInt(data.slice(5, 7)) - 1 : 0;
-  return { ...r, id: r.id || novoId('r'), mes, data, titulo: String(r.titulo || ''), insights: String(r.insights || ''), noRelatorio: r.noRelatorio !== false,
-    pontos: (Array.isArray(r.pontos) ? r.pontos : []).filter(x => x && typeof x === 'object').map(x => ({ id: x.id || novoId('p'), texto: String(x.texto || ''), feito: !!x.feito })),
-    anexos: (Array.isArray(r.anexos) ? r.anexos : []).filter(a => a && a.id).map(a => ({ id: String(a.id), nome: String(a.nome || 'arquivo'), tipo: a.tipo || '', tam: a.tam || 0 })) };
-}
 function migrarDados(data) {
   const MESES_M = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 
@@ -1924,7 +1849,6 @@ function migrarDados(data) {
     const empresa = data[nome];
     if (!empresa.info)  empresa.info  = {};
     if (!empresa.meses) empresa.meses = MESES_M.map(() => ({}));
-    empresa.reunioes = (Array.isArray(empresa.reunioes) ? empresa.reunioes : []).filter(r => r && typeof r === 'object').map(normalizarReuniao);
 
     const etapasPadrao = empresa.info.etapas || [];
     const docs         = empresa.info.docs   || [];
@@ -2042,7 +1966,6 @@ function obsResumoRel(m) {
 function idsAnexosDeDados(dados) {
   const ids = new Set();
   Object.values(dados || {}).forEach(e => ((e && e.meses) || []).forEach(m => ((m && m.obsLista) || []).forEach(o => (o.anexos || []).forEach(a => ids.add(a.id)))));
-  Object.values(dados || {}).forEach(e => ((e && e.reunioes) || []).forEach(r => ((r && r.anexos) || []).forEach(a => a && a.id && ids.add(a.id))));
   return ids;
 }
 
@@ -2118,7 +2041,7 @@ async function backupCompleto() {
       exercicios[ano] = dados;
       idsAnexosDeDados(dados).forEach(id => ids.add(id));
       const meses = Object.values(dados).flatMap(e => e.meses || []);
-      resumo.push(`${ano}: ${Object.keys(dados).length} empresa(s), ${meses.filter(m => m.status === 'Concluído').length} mês(es) concluído(s), ${meses.reduce((t, m) => t + (m.obsLista || []).length, 0)} observação(ões), ${Object.values(dados).reduce((t, e) => t + ((e.reunioes || []).length), 0)} reunião(ões)`);
+      resumo.push(`${ano}: ${Object.keys(dados).length} empresa(s), ${meses.filter(m => m.status === 'Concluído').length} mês(es) concluído(s), ${meses.reduce((t, m) => t + (m.obsLista || []).length, 0)} observação(ões)`);
     }
     const r = await coletarAnexos(ids);
     const completo = !r.faltando.length && !ilegiveis.length;
@@ -2140,7 +2063,6 @@ async function backupCompleto() {
 function ondeEstao(exercicios, faltando) {
   const f = new Set(faltando), locais = new Set();
   Object.entries(exercicios).forEach(([ano, d]) => Object.entries(d).forEach(([nome, e]) => (e.meses || []).forEach((m, i) => (m.obsLista || []).forEach(o => (o.anexos || []).forEach(a => { if (f.has(a.id)) locais.add(`• ${nome} — ${MESES[i]}/${ano}: ${a.nome}`); })))));
-  Object.entries(exercicios).forEach(([ano, d]) => Object.entries(d).forEach(([nome, e]) => (e.reunioes || []).forEach(r => (r.anexos || []).forEach(a => { if (f.has(a.id)) locais.add(`• ${nome} — reunião de ${fmtDataISO(r.data)}: ${a.nome}`); }))));
   return [...locais].slice(0, 15).join('\n');
 }
 async function importarCompleto(bkp) {
@@ -2321,12 +2243,10 @@ let avisouSalvar = false;
 function save() {
   if (!Object.keys(appData).length && !lsGet(chaveAno(anoAtivo))) return;
   registrarAno(anoAtivo);
-  const gravou = lsSet(chaveAno(anoAtivo), JSON.stringify(appData));
-  if (!gravou) {
+  if (!lsSet(chaveAno(anoAtivo), JSON.stringify(appData))) {
     mostrarAvisoArmazenamento();
     alert('⚠ NÃO foi gravado: ' + desk.erro());
   }
-  return gravou;
 }
 function mostrarAvisoArmazenamento() { const el = document.getElementById('storageWarn'); if (el) el.style.display = 'flex'; }
 
@@ -3834,7 +3754,6 @@ function saveNewEmpresa() {
   const etapasFinal = etapas.length ? etapas : gerarEtapasPadrao(bancos);
   appData[nome] = {
     info: { nome, responsavel: document.getElementById('newResp').value, periodicidade: document.getElementById('newPeriod').value, obs: document.getElementById('newObs').value, cnpj: document.getElementById('newCnpj').value.trim(), inicioEscrituracao: getInicioEsc('new'), prioridade: prio, tributacao: trib, etapas: etapasFinal, etapasAuto: getEtapasAutoFromBuilder('newEtapasBuilder'), bancos, docs },
-    reunioes: [],
     meses: MESES.map((_,i)=>({...defaultMes(i)}))
   };
   save();
@@ -3963,7 +3882,7 @@ function saveEditEmpresa() {
 
   if (novoNome !== nomeAntigo) {
     if (appData[novoNome]) return alert('Já existe uma empresa com esse nome.');
-    appData[novoNome] = { info: { ...appData[nomeAntigo].info, ...novoInfo }, meses: appData[nomeAntigo].meses, reunioes: appData[nomeAntigo].reunioes || [] };
+    appData[novoNome] = { info: { ...appData[nomeAntigo].info, ...novoInfo }, meses: appData[nomeAntigo].meses };
     delete appData[nomeAntigo];
     if (currentEmpresa === nomeAntigo) currentEmpresa = novoNome;
   } else {
@@ -3992,7 +3911,6 @@ function saveEditEmpresa() {
   if (currentEmpresa) {
     renderDetailHeader(currentEmpresa);
     renderMonths(currentEmpresa);
-    renderReunioes(currentEmpresa);
   }
   renderTable();
 }
@@ -4254,13 +4172,12 @@ function renderDetailHeader(nome) {
   const item = (rot, val) => `<div class="di"><span class="di-l">${rot}</span><span class="di-v">${val}</span></div>`;
   const resp = (info.responsavel || '').trim();
   document.getElementById('detailTitle').textContent = nome;
-  document.getElementById('detailTags').innerHTML = `${getTribBadge(info.tributacao || 'Simples Nacional')} ${getPrioBadge(info.prioridade || 'Média')}${empresaDeAnalise(info) ? ' <span class="doc-tipo-badge outro">🔎 Análise</span>' : ''}`;
+  document.getElementById('detailTags').innerHTML = `${getTribBadge(info.tributacao || 'Simples Nacional')} ${getPrioBadge(info.prioridade || 'Média')}`;
   document.getElementById('detailMeta').innerHTML =
     item('🧾 CNPJ', info.cnpj ? `<span class="mono">${escHtml(info.cnpj)}</span>` : vazio('Não informado')) +
     item('👤 Responsável', resp && resp !== '-' ? escHtml(resp) : vazio('Não informado')) +
     item('🔁 Periodicidade', escHtml(info.periodicidade || '—')) +
-    (info.obs ? item('📝 Observações', escHtml(info.obs)) : '') +
-    (proximaReuniao(e) ? item('🔎 Próxima reunião', fmtDataISO(proximaReuniao(e).data) + ' · ' + MESES[proximaReuniao(e).mes]) : '');
+    (info.obs ? item('📝 Observações', escHtml(info.obs)) : '');
   const cor = getProgressColor(s.avgPct);
   document.getElementById('detailProgress').innerHTML = `<span class="pp" style="color:${cor}">${s.avgPct}%</span><small>conclusão anual</small><small>${s.concluidos}/${s.nAtivos} meses concluídos</small>`;
 }
@@ -4270,7 +4187,6 @@ function showDetail(nome) {
   document.getElementById('view-detail').style.display='block';
   renderDetailHeader(nome);
   renderMonths(nome);
-  renderReunioes(nome);
 }
 // ================= RELATÓRIOS =================
 function escHtml(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -4595,7 +4511,7 @@ function relEmpresaCascata(d, detalhar, detalharConcl, quebra) {
   return h + '</div>';
 }
 
-function montarRelControle(nomes, detalhar, novaPagina, detalharConcl, incluirReu = true) {
+function montarRelControle(nomes, detalhar, novaPagina, detalharConcl) {
   const ano = anoExercicio(), agora = new Date(), lim = limiteMesRelatorio(), ref = mesReferencia();
   const assinatura = lsGet('relAssinatura') || 'Departamento Contábil';
   const dados = relOrdenar(nomes).map(n => ({ nome: n, ...resumoEmpresaRel(n) }));
@@ -4657,8 +4573,7 @@ function montarRelControle(nomes, detalhar, novaPagina, detalharConcl, incluirRe
   h += '</table>';
 
   // 5. Detalhamento
-  if (incluirReu) h += '<h2>5. Reuniões e análises</h2>' + relSecaoReunioes(dados.map(d => d.nome));
-  h += `<h2>${incluirReu ? 6 : 5}. Detalhamento por empresa</h2>`;
+  h += '<h2>5. Detalhamento por empresa</h2>';
   h += '<p class="rel-meta">Cada empresa mostra seus meses em sequência: o status do mês e, abaixo, os documentos e as etapas. Meses seguidos com a mesma situação aparecem agrupados.</p>';
   dados.forEach((d, idx) => { h += relEmpresaCascata(d, detalhar, detalharConcl, novaPagina && idx > 0); });
   h += `<div class="rel-foot">Relatório gerado automaticamente pelo Controle de Fechamentos Contábeis em ${dataTxt}.</div><div class="rel-pagefoot">${escHtml(assinatura)}</div></div>`;
@@ -4667,7 +4582,7 @@ function montarRelControle(nomes, detalhar, novaPagina, detalharConcl, incluirRe
 function relAtualizarControle() {
   const alvo = document.getElementById('relEmpresaCtrl').value;
   const nomes = alvo && appData[alvo] ? [alvo] : Object.keys(appData);
-  relHtml2 = nomes.length ? montarRelControle(nomes, document.getElementById('relDetalhar').checked, document.getElementById('relNovaPagina').checked, document.getElementById('relDetalharConcl').checked, document.getElementById('relIncluirReu').checked) : '';
+  relHtml2 = nomes.length ? montarRelControle(nomes, document.getElementById('relDetalhar').checked, document.getElementById('relNovaPagina').checked, document.getElementById('relDetalharConcl').checked) : '';
   document.getElementById('relPrev2').innerHTML = relHtml2 || '<i>Nenhuma empresa cadastrada.</i>';
 }
 
@@ -4878,191 +4793,6 @@ renderTable();
 verificarBackupSemanal();
 setInterval(verificarBackupSemanal, 60*60*1000);
 if (!armazenamentoOk) mostrarAvisoArmazenamento();
-// ================= REUNIÕES E ANÁLISES =================
-const EXT_ANEXO = ['pdf','xlsx','xls','csv','doc','docx','ppt','pptx','txt','rtf','odt','ods','odp','png','jpg','jpeg','gif','webp','bmp'];
-const EXT_IMG = ['png','jpg','jpeg','gif','webp','bmp'];
-const LIMITE_ANEXO_MB = 10, MAX_ANEXOS_REU = 20;
-const semAcento = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const empresaDeAnalise = info => semAcento((info || {}).obs).includes('analise');
-const extDe = n => (String(n).split('.').pop() || '').toLowerCase();
-const fmtTam = b => b >= 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
-let ordemReu = 'desc', reuEdit = null;
-function reunioesDe(nome) { const e = appData[nome]; if (!Array.isArray(e.reunioes)) e.reunioes = []; return e.reunioes; }
-function reunioesOrdenadas(lista, ordem) {
-  const k = r => r.data || (ordem === 'asc' ? '9999' : '0000');
-  return [...lista].sort((a, b) => (k(a) < k(b) ? -1 : k(a) > k(b) ? 1 : 0) * (ordem === 'asc' ? 1 : -1));
-}
-function proximaReuniao(e) {
-  const hoje = new Date(); const iso = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
-  return reunioesOrdenadas((e.reunioes || []).filter(r => r.data && r.data >= iso), 'asc')[0] || null;
-}
-function chipPrazoReu(r) {
-  if (!r.data) return '<span class="reu-chip">Sem data</span>';
-  const d = difDias(isoParaData(r.data), hojeMeia());
-  if (d === 0) return '<span class="reu-chip hoje">Hoje</span>';
-  if (d === 1) return '<span class="reu-chip prox">Amanhã</span>';
-  if (d > 1) return `<span class="reu-chip prox">Em ${d} dias</span>`;
-  return `<span class="reu-chip">Realizada há ${-d} dia(s)</span>`;
-}
-function renderReunioes(nome) {
-  const box = document.getElementById('reunioesBox'), grid = document.getElementById('monthsGrid');
-  if (!box || !appData[nome]) return;
-  const analise = empresaDeAnalise(appData[nome].info), lista = reunioesOrdenadas(reunioesDe(nome), ordemReu);
-  grid.parentNode.insertBefore(box, analise ? grid : grid.nextSibling);
-  box.style.marginTop = analise ? '0' : '24px';
-  const cards = lista.map(r => {
-    const feitos = r.pontos.filter(p => p.feito).length;
-    const dia = r.data ? isoParaData(r.data).toLocaleDateString('pt-BR', { weekday: 'long' }) : '';
-    return `<div class="reu-card" data-rid="${escHtml(r.id)}">
-      <div class="reu-top"><span class="reu-data">📅 ${r.data ? fmtDataISO(r.data) : 'Sem data'}</span>${dia ? `<span style="font-size:12px;color:var(--text2)">${dia}</span>` : ''}${chipPrazoReu(r)}
-        <span class="reu-chip">Competência: ${MESES[r.mes]}/${anoExercicio()}</span>${r.noRelatorio ? '<span class="reu-chip">📄 no relatório</span>' : ''}
-        <span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="reu-mini" title="Editar" onclick="abrirReuniao('${escHtml(r.id)}')">✏ Editar</button><button type="button" class="reu-mini" title="Excluir" onclick="excluirReuniao('${escHtml(r.id)}')">🗑</button></span></div>
-      ${r.titulo ? `<div style="font-weight:600;margin-bottom:4px">${escHtml(r.titulo)}</div>` : ''}
-      ${r.pontos.length ? `<div class="reu-sub">Pontos e melhorias — ${feitos}/${r.pontos.length} concluído(s)</div>${r.pontos.map(p => `<label class="reu-ponto${p.feito ? ' feito' : ''}"><input type="checkbox" ${p.feito ? 'checked' : ''} onchange="alternarPontoReu('${escHtml(r.id)}','${escHtml(p.id)}',this.checked)" style="accent-color:var(--accent);margin-top:3px"><span>${escHtml(p.texto)}</span></label>`).join('')}` : ''}
-      ${r.insights ? `<div class="reu-sub">💡 Insights e observações</div><div class="reu-txt">${escHtml(r.insights)}</div>` : ''}
-      ${r.anexos.length ? `<div class="reu-sub">📎 Arquivos</div>${r.anexos.map(a => linhaAnexoReu(a, false)).join('')}` : ''}</div>`;
-  }).join('');
-  box.innerHTML = `<div class="reu-head"><h3>🔎 Reuniões e Análises${analise ? ' <span style="font-size:11px;font-weight:500;color:var(--text3)">· empresa de análise</span>' : ''}</h3>
-    ${lista.length > 1 ? `<button type="button" class="reu-mini" onclick="ordemReu = ordemReu === 'desc' ? 'asc' : 'desc'; renderReunioes(currentEmpresa)">↕ ${ordemReu === 'desc' ? 'Mais recentes primeiro' : 'Mais antigas primeiro'}</button>` : ''}
-    <button type="button" class="add-btn" onclick="abrirReuniao()">+ Nova reunião</button></div>` +
-    (cards || `<div class="reu-card" style="color:var(--text2);font-size:13px">Nenhuma reunião registrada neste exercício.${analise ? '' : ' Pode ser usada em qualquer empresa.'}</div>`);
-  verificarAnexosReu(box);
-}
-function linhaAnexoReu(a, comRemover) {
-  return `<div class="reu-anx" data-aid="${escHtml(a.id)}"><span>${EXT_IMG.includes(extDe(a.nome)) ? '🖼' : '📄'}</span><span class="nm">${escHtml(a.nome)} <span style="color:var(--text3)">${a.tam ? '· ' + fmtTam(a.tam) : ''}</span><span class="aviso-falta"></span></span>
-    <button type="button" data-acao="abrir" onclick="abrirArq('${escHtml(a.id)}')">Abrir</button><button type="button" data-acao="baixar" onclick="baixarArq('${escHtml(a.id)}')">Baixar</button>${comRemover ? `<button type="button" onclick="removerAnexoReu('${escHtml(a.id)}')">Remover</button>` : ''}</div>`;
-}
-function verificarAnexosReu(raiz) {
-  raiz.querySelectorAll('.reu-anx[data-aid]').forEach(el => dataUrlDoAnexo(el.dataset.aid).then(u => {
-    if (u) return;
-    el.classList.add('falta'); el.querySelector('.aviso-falta').textContent = ' ⚠ arquivo não disponível neste computador (importe o backup que o contém)';
-    el.querySelectorAll('[data-acao]').forEach(b => { b.disabled = true; });
-  }));
-}
-function acharAnexoReu(id) {
-  const todos = [...(reuEdit ? reuEdit.dados.anexos : []), ...(currentEmpresa && appData[currentEmpresa] ? reunioesDe(currentEmpresa).flatMap(r => r.anexos) : [])];
-  return todos.find(a => a.id === id);
-}
-async function abrirArq(id) {
-  const a = acharAnexoReu(id), u = await dataUrlDoAnexo(id);
-  if (!a || !u) { alert('Arquivo não disponível neste computador. Importe o backup que contém os anexos.'); return; }
-  if (EXT_IMG.includes(extDe(a.nome))) { document.getElementById('lightboxImg').src = u; document.getElementById('lightbox').classList.add('open'); return; }
-  try { desk.op('abrirArquivo', a.nome, u); } catch (e) { alert('Não foi possível abrir o arquivo: ' + e.message); }
-}
-async function baixarArq(id) {
-  const a = acharAnexoReu(id), u = await dataUrlDoAnexo(id);
-  if (!a || !u) { alert('Arquivo não disponível neste computador. Importe o backup que contém os anexos.'); return; }
-  try { desk.op('salvarAnexo', a.nome, u); } catch (e) { alert('Não foi possível salvar o arquivo: ' + e.message); }
-}
-function alternarPontoReu(rid, pid, feito) {
-  const r = reunioesDe(currentEmpresa).find(x => x.id === rid), p = r && r.pontos.find(x => x.id === pid);
-  if (!p) return;
-  p.feito = feito;
-  if (save() === false) { p.feito = !feito; }
-  renderReunioes(currentEmpresa);
-}
-function excluirReuniao(rid) {
-  const lista = reunioesDe(currentEmpresa), r = lista.find(x => x.id === rid);
-  if (!r || !confirm(`Excluir a reunião de ${r.data ? fmtDataISO(r.data) : 'sem data'}${r.titulo ? ' — ' + r.titulo : ''}?\n\nOs pontos, os insights e os arquivos anexados serão removidos.`)) return;
-  const i = lista.indexOf(r); lista.splice(i, 1);
-  if (save() === false) { lista.splice(i, 0, r); return; }
-  renderReunioes(currentEmpresa); renderDetailHeader(currentEmpresa); limparAnexosOrfaos();
-}
-function abrirReuniao(rid) {
-  if (!currentEmpresa) return;
-  const orig = rid ? reunioesDe(currentEmpresa).find(x => x.id === rid) : null;
-  const hoje = hojeMeia(), iso = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
-  const dados = orig ? JSON.parse(JSON.stringify(orig)) : normalizarReuniao({ id: novoId('r'), mes: Math.max(0, mesReferencia()), data: iso, pontos: [], anexos: [], criadoEm: new Date().toISOString() });
-  reuEdit = { id: orig ? orig.id : null, dados };
-  document.getElementById('reuTitulo').textContent = `🔎 ${orig ? 'Editar' : 'Nova'} reunião — ${currentEmpresa}`;
-  document.getElementById('reuMes').innerHTML = MESES.map((m, i) => `<option value="${i}">${m}/${anoExercicio()}</option>`).join('');
-  document.getElementById('reuMes').value = dados.mes;
-  document.getElementById('reuData').value = dados.data;
-  document.getElementById('reuTit').value = dados.titulo;
-  document.getElementById('reuInsights').value = dados.insights;
-  document.getElementById('reuRel').checked = dados.noRelatorio;
-  document.getElementById('reuNovoPonto').value = '';
-  renderReuPontos(); renderReuAnexos();
-  document.getElementById('reuniaoModal').classList.add('open');
-}
-function renderReuPontos() {
-  const box = document.getElementById('reuPontos');
-  box.innerHTML = reuEdit.dados.pontos.map((p, i) => `<div class="reu-prow"><input type="checkbox" ${p.feito ? 'checked' : ''} title="Marcar como concluído" onchange="reuEdit.dados.pontos[${i}].feito = this.checked" style="accent-color:var(--accent)"><input type="text" class="form-control" value="${escHtml(p.texto)}" oninput="reuEdit.dados.pontos[${i}].texto = this.value"><button type="button" class="reu-mini" title="Remover" onclick="reuEdit.dados.pontos.splice(${i}, 1); renderReuPontos()">×</button></div>`).join('');
-}
-function reuAddPonto() {
-  const inp = document.getElementById('reuNovoPonto'), t = inp.value.trim();
-  if (!t) { inp.focus(); return; }
-  reuEdit.dados.pontos.push({ id: novoId('p'), texto: t, feito: false });
-  inp.value = ''; renderReuPontos(); inp.focus();
-}
-function renderReuAnexos() {
-  const box = document.getElementById('reuAnexos');
-  box.innerHTML = reuEdit.dados.anexos.map(a => linhaAnexoReu(a, true)).join('');
-  verificarAnexosReu(box);
-}
-function removerAnexoReu(id) { reuEdit.dados.anexos = reuEdit.dados.anexos.filter(a => a.id !== id); delete anexosPend[id]; renderReuAnexos(); }
-const lerComoDataUrl = f => new Promise((res, rej) => { const fr = new FileReader(); fr.onerror = () => rej(new Error('não foi possível ler o arquivo')); fr.onload = () => res(fr.result); fr.readAsDataURL(f); });
-async function adicionarArquivosReu(files) {
-  if (!reuEdit) return;
-  const recusados = [];
-  for (const f of [...files]) {
-    if (!EXT_ANEXO.includes(extDe(f.name))) { recusados.push(`${f.name}: tipo de arquivo não permitido`); continue; }
-    if (f.size > LIMITE_ANEXO_MB * 1048576) { recusados.push(`${f.name}: ${fmtTam(f.size)} — acima do limite de ${LIMITE_ANEXO_MB} MB`); continue; }
-    if (reuEdit.dados.anexos.length >= MAX_ANEXOS_REU) { recusados.push(`${f.name}: limite de ${MAX_ANEXOS_REU} arquivos por reunião`); continue; }
-    try {
-      const dados = await lerComoDataUrl(f), id = novoId('a');
-      anexosPend[id] = { nome: f.name, tipo: f.type || '', tam: f.size, dados }; anexoCache.set(id, dados);
-      reuEdit.dados.anexos.push({ id, nome: f.name, tipo: f.type || '', tam: f.size });
-    } catch (e) { recusados.push(`${f.name}: ${e.message}`); }
-  }
-  renderReuAnexos();
-  if (recusados.length) alert('⚠ Alguns arquivos NÃO foram anexados:\n\n' + recusados.join('\n'));
-}
-async function salvarReuniao() {
-  if (!reuEdit) return;
-  const d = reuEdit.dados, data = document.getElementById('reuData').value;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(data) || isNaN(isoParaData(data))) { alert('Informe a data da reunião (dia e mês).'); document.getElementById('reuData').focus(); return; }
-  const pend = document.getElementById('reuNovoPonto').value.trim();
-  if (pend) d.pontos.push({ id: novoId('p'), texto: pend, feito: false });
-  d.pontos = d.pontos.filter(p => p.texto.trim());
-  d.mes = parseInt(document.getElementById('reuMes').value); d.data = data;
-  d.titulo = document.getElementById('reuTit').value.trim(); d.insights = document.getElementById('reuInsights').value.trim();
-  d.noRelatorio = document.getElementById('reuRel').checked;
-  const novos = d.anexos.filter(a => anexosPend[a.id]);
-  try { for (const a of novos) { const r = anexosPend[a.id]; await putAnexo({ id: a.id, nome: r.nome, tipo: r.tipo, tam: r.tam, dados: r.dados }); } }
-  catch (e) { alert('Não foi possível gravar os arquivos: ' + (e && e.message || e) + '\n\nNada foi salvo.'); return; }
-  const lista = reunioesDe(currentEmpresa), i = lista.findIndex(x => x.id === reuEdit.id), antes = i >= 0 ? lista[i] : null;
-  if (i >= 0) lista[i] = d; else lista.push(d);
-  if (save() === false) { if (i >= 0) lista[i] = antes; else lista.pop(); return; }
-  novos.forEach(a => delete anexosPend[a.id]);
-  reuEdit = null;
-  document.getElementById('reuniaoModal').classList.remove('open');
-  renderReunioes(currentEmpresa); renderDetailHeader(currentEmpresa); limparAnexosOrfaos();
-}
-// Seção do relatório de controle
-function relSecaoReunioes(nomes) {
-  const quebra = t => escHtml(t).replace(/\n/g, '<br>');
-  const linhas = [], semReu = [];
-  nomes.forEach(n => {
-    const e = appData[n], todas = e.reunioes || [];
-    reunioesOrdenadas(todas.filter(r => r.noRelatorio), 'asc').forEach(r => linhas.push({ n, r }));
-    if (empresaDeAnalise(e.info) && !todas.length) semReu.push(n);
-  });
-  let h = '';
-  if (linhas.length) {
-    h += '<table class="zebra"><thead><tr><th>Empresa</th><th>Data</th><th>Competência</th><th>Pontos e melhorias</th><th>Insights e observações</th></tr></thead>';
-    linhas.forEach(({ n, r }) => {
-      const feitos = r.pontos.filter(p => p.feito).length;
-      h += `<tr><td>${escHtml(n)}</td><td style="white-space:nowrap">${r.data ? fmtDataISO(r.data) : '—'}</td><td style="white-space:nowrap">${MESES[r.mes]}/${anoExercicio()}</td>
-        <td>${r.titulo ? `<b>${escHtml(r.titulo)}</b><br>` : ''}${r.pontos.length ? `<small>${feitos}/${r.pontos.length} concluído(s)</small><br>` + r.pontos.map(p => (p.feito ? '✔ ' : '☐ ') + escHtml(p.texto)).join('<br>') : '—'}${r.anexos.length ? `<br><small>${r.anexos.length} arquivo(s) anexado(s)</small>` : ''}</td>
-        <td>${r.insights ? quebra(r.insights) : '—'}</td></tr>`;
-    });
-    h += '</table>';
-  } else h += '<p><i>Nenhuma reunião marcada para aparecer no relatório.</i></p>';
-  if (semReu.length) h += `<p class="rel-meta">Empresas de análise sem reunião registrada no exercício: ${semReu.map(escHtml).join(', ')}.</p>`;
-  return h;
-}
-
 document.addEventListener('keydown', e => {   // Esc fecha a janela aberta (na edição do mês, descarta como o Cancelar)
   if (e.key !== 'Escape') return;
   if (document.getElementById('menuPanel').classList.contains('open')) { fecharMenu(); return; }
