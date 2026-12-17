@@ -1,0 +1,18 @@
+{
+  "name": "fechamentos-contabeis",
+  "productName": "Fechamentos Contabeis",
+  "version": "1.0.0",
+  "description": "Controle de Fechamentos Contábeis",
+  "author": "Departamento Contábil",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "test": "node test/store.test.js" },
+  "dependencies": { "chart.js": "4.4.1", "electron-updater": "^6.3.0", "@fontsource/space-grotesk": "^5.0.0", "@fontsource/jetbrains-mono": "^5.0.0" },
+  "devDependencies": { "electron": "^44.4.3", "electron-builder": "^26.0.0" },
+  "build": {
+    "appId": "br.contabil.fechamentos",
+    "files": ["main.js", "preload.js", "store.js", "app/**"],
+    "win": { "target": "nsis" },
+    "nsis": { "artifactName": "Fechamentos-Setup-${version}.${ext}" },
+    "publish": { "provider": "github", "releaseType": "release" }
+  }
+}

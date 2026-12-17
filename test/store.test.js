@@ -1,0 +1,15 @@
+const assert = require('assert'), fs = require('fs'), os = require('os'), path = require('path');
+const { abrir } = require('../store');
+const d = fs.mkdtempSync(path.join(os.tmpdir(), 'f-'));
+const a = abrir(d, '1.0.0', 'PC1'); a.travar();
+a.gravarAno(2026, '{"X":{}}'); assert.strictEqual(a.lerAno(2026), '{"X":{}}'); assert.deepStrictEqual(a.anos(), [2026]);
+assert.throws(() => abrir(d, '1.0.0', 'PC2').gravarAno(2026, '{}'), /Em uso/);
+fs.writeFileSync(path.join(d, 'dados', 'fechamentos_2026.json'), '{"empresas":{"Y":{}}}');
+assert.throws(() => a.gravarAno(2026, '{"Z":{}}'), /alterados fora/);
+assert.strictEqual(a.lerAno(2026), '{"Y":{}}');
+a.putAnexo({ id: 'a1', dados: 'x' }); a.delAnexo('a1'); assert.strictEqual(a.getAnexo('a1').dados, 'x'); assert.deepStrictEqual(a.idsAnexos(), []);
+a.liberar(); abrir(d, '1.1.0', 'PC2').aoAtualizar();
+assert.throws(() => abrir(d, '1.0.0', 'PC1').gravarAno(2026, '{}'), /Atualize/);
+fs.writeFileSync(path.join(d, 'dados', 'fechamentos_2026.json'), '{corrompido');
+assert.throws(() => abrir(d, '1.1.0', 'PC1'));
+console.log('store: ok');
