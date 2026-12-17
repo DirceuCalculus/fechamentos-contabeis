@@ -61,6 +61,13 @@ const ops = {
   alert: m => { perguntar(String(m), ['OK']); },
   confirm: m => perguntar(String(m), ['OK', 'Cancelar']) === 0,
   salvarComo(nome, txt) { const f = dialog.showSaveDialogSync(win, { defaultPath: nome, filters: [{ name: 'JSON', extensions: ['json'] }] }); if (!f) return false; gravar(f, txt); return true; },
+  abrirArquivo(nome, url) {
+    const n = path.basename(String(nome)).replace(/[<>:"/\\|?*\x00-\x1f]/g, '_');
+    if (!/\.(pdf|xlsx|xls|csv)$/i.test(n)) throw new Error('Tipo de arquivo não permitido.');
+    const f = path.join(fs.mkdtempSync(path.join(app.getPath('temp'), 'anexo-')), n);
+    fs.writeFileSync(f, Buffer.from(String(url).split(',')[1] || '', 'base64'));
+    shell.openPath(f).then(x => { if (x) perguntar(x, ['OK']); });
+  },
   bkpNome: () => bkpDir(),
   bkpEscolher() { const d = escolher('Pasta dos backups'); if (!d) return null; local.backup = d; salvarLocal(); return d; },
   bkpDesativar() { local.backup = null; salvarLocal(); },

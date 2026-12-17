@@ -1348,8 +1348,8 @@
         </div>
         <div class="obs-thumbs" id="obsFormThumbs"></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px">
-          <button type="button" class="add-etapa-btn" id="btnAnexar" onclick="document.getElementById('obsArquivos').click()">📎 Anexar imagem</button>
-          <input type="file" id="obsArquivos" accept="image/*" multiple style="display:none" onchange="adicionarArquivosObs(this.files); this.value=''">
+          <button type="button" class="add-etapa-btn" id="btnAnexar" onclick="document.getElementById('obsArquivos').click()">📎 Anexar arquivo</button>
+          <input type="file" id="obsArquivos" accept="image/*,.pdf,.xlsx,.xls,.csv" multiple style="display:none" onchange="adicionarArquivosObs(this.files); this.value=''">
           <span id="obsAnexoHint" style="font-size:11px;color:var(--text3)">Dica: cole um print (Ctrl+V) dentro do campo de texto.</span>
         </div>
         <div class="btn-row" style="margin-top:12px">
@@ -1806,6 +1806,31 @@ function gerarEtapasPadrao(bancos = []) {
 }
 
 // ---- MIGRAÇÃO (definida antes de initData) ----
+// Leva marcações e datas de um documento para o novo nome/classificação
+function remapearDoc(m, de, para) {
+  const k = 'base:' + de, n = 'base:' + para;
+  if (Array.isArray(m.docsMarcadas) && m.docsMarcadas.includes(k)) m.docsMarcadas = [...new Set(m.docsMarcadas.map(x => x === k ? n : x))];
+  if (m.docsDatas && m.docsDatas[k]) { if (!m.docsDatas[n]) m.docsDatas[n] = m.docsDatas[k]; delete m.docsDatas[k]; }
+}
+function remapearEtapa(m, de, para) {
+  if (Array.isArray(m.etapasMarcadas) && m.etapasMarcadas.includes(de)) m.etapasMarcadas = [...new Set(m.etapasMarcadas.map(x => x === de ? para : x))];
+}
+// Recupera o que ficou preso ao nome antigo quando um item passou de documento para banco (ou o contrário)
+function recuperarReclassificados(info, m) {
+  const nomes = new Set([...(info.docs || []).map(d => d.nome), ...(info.bancos || []).map(b => 'Extrato: ' + b.nome)]);
+  [...(m.docsMarcadas || []), ...Object.keys(m.docsDatas || {})].forEach(k => {
+    if (typeof k !== 'string' || !k.startsWith('base:')) return;
+    const de = k.slice(5), para = de.startsWith('Extrato: ') ? de.slice(9) : 'Extrato: ' + de;
+    if (!nomes.has(de) && nomes.has(para)) remapearDoc(m, de, para);
+  });
+  const etapas = info.etapas || [];
+  [...(m.etapasMarcadas || [])].forEach(t => {
+    if (typeof t !== 'string' || etapas.includes(t)) return;
+    [['📥 Lançar: ', '🏦 Conciliar: '], ['🏦 Conciliar: ', '📥 Lançar: ']].forEach(([a, b]) => {
+      if (t.startsWith(a) && etapas.includes(b + t.slice(a.length))) remapearEtapa(m, t, b + t.slice(a.length));
+    });
+  });
+}
 function migrarDados(data) {
   const MESES_M = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 
@@ -1850,6 +1875,8 @@ function migrarDados(data) {
       if (!m.docsDatas || typeof m.docsDatas !== 'object' || Array.isArray(m.docsDatas)) m.docsDatas = {};
       if (!Array.isArray(m.docsMarcadas))   m.docsMarcadas   = [];
       if (!Array.isArray(m.etapasMarcadas)) m.etapasMarcadas = [];
+
+      recuperarReclassificados(empresa.info, m);
 
       // Migra etapasMarcadas: índice numérico → texto da etapa (chave estável)
       if (m.etapasMarcadas.length > 0 && typeof m.etapasMarcadas[0] === 'number') {
@@ -2064,7 +2091,14 @@ async function importarCompleto(bkp) {
 // ---- imagem: lê, reduz (máx. 1600px) e converte para JPEG ----
 function comprimirImagem(file) {
   return new Promise((res, rej) => {
-    if (!/^image\//.test(file.type || '')) return rej(new Error('Só são aceitas imagens (prints e fotos).'));
+    if (/\.(pdf|xlsx|xls|csv)$/i.test(file.name || '')) {   // documentos são guardados sem alteração
+      if (file.size > 10 * 1024 * 1024) return rej(new Error('O limite é de 10 MB por arquivo.'));
+      const fr = new FileReader();
+      fr.onerror = () => rej(new Error('Não foi possível ler o arquivo.'));
+      fr.onload = () => res({ nome: file.name, tipo: file.type || 'application/octet-stream', dados: fr.result, tam: file.size });
+      return fr.readAsDataURL(file);
+    }
+    if (!/^image\//.test(file.type || '')) return rej(new Error('Só são aceitos imagens, PDF, Excel e CSV.'));
     const fr = new FileReader();
     fr.onerror = () => rej(new Error('Não foi possível ler o arquivo.'));
     fr.onload = () => {
@@ -2106,7 +2140,7 @@ function miniaturasHtml(anexos, comRemover) {
 function hidratarMiniaturas(raiz) {
   raiz.querySelectorAll('.obs-thumb[data-aid]').forEach(el => {
     const img = el.querySelector('img');
-    dataUrlDoAnexo(el.dataset.aid).then(u => { if (u) img.src = u; else { img.remove(); el.insertAdjacentText('afterbegin', '🖼'); el.title += ' (arquivo não encontrado neste navegador)'; } });
+    dataUrlDoAnexo(el.dataset.aid).then(u => { if (u && u.startsWith('data:image/')) img.src = u; else if (u) { img.remove(); el.insertAdjacentText('afterbegin', '📄 ' + (el.title.split('.').pop() || '').toUpperCase().slice(0, 4)); el.style.fontSize = '11px'; el.style.cursor = 'pointer'; } else { img.remove(); el.insertAdjacentText('afterbegin', '🖼'); el.title += ' (arquivo não encontrado neste navegador)'; } });
   });
 }
 function renderObsLista() {
@@ -2185,6 +2219,11 @@ function removerAnexoForm(id) { obsFormAnexos = obsFormAnexos.filter(a => a.id !
 async function abrirAnexo(id) {
   const u = await dataUrlDoAnexo(id);
   if (!u) { alert('Arquivo não encontrado neste navegador. Importe o backup que contém os anexos.'); return; }
+  if (!u.startsWith('data:image/')) {
+    const nome = [...document.querySelectorAll('.obs-thumb')].find(el => el.dataset.aid === id)?.title || 'anexo';
+    try { desk.op('abrirArquivo', nome, u); } catch (e) { alert('Não foi possível abrir o arquivo: ' + e.message); }
+    return;
+  }
   document.getElementById('lightboxImg').src = u;
   document.getElementById('lightbox').classList.add('open');
 }
@@ -3801,6 +3840,7 @@ function openEditEmpresa(nome) {
     r.nextElementSibling.classList.toggle('prio-selected', r.checked);
   });
   loadDocsToBuilder('eeDocsBuilder', info.docs || [], info.bancos || []);
+  linhasDocs('eeDocsBuilder').forEach(x => { x.row.dataset.orig = (x.tipo === 'banco' ? 'Extrato: ' : '') + x.nome; });
   loadEtapasToBuilder('eeEtapasBuilder', info.etapas || [], info);
   rebuildEtapasAuto('ee');
   document.getElementById('eeRenameWrap').style.display = 'none';
@@ -3836,6 +3876,10 @@ function saveEditEmpresa() {
     etapasAuto: getEtapasAutoFromBuilder('eeEtapasBuilder')
   };
 
+  // documentos renomeados ou reclassificados: [nome antigo, nome novo]
+  const trocas = linhasDocs('eeDocsBuilder').map(x => [x.row.dataset.orig, (x.tipo === 'banco' ? 'Extrato: ' : '') + x.nome]).filter(([de, para]) => de && de !== para);
+  const infoAntiga = { ...appData[nomeAntigo].info };
+
   if (novoNome !== nomeAntigo) {
     if (appData[novoNome]) return alert('Já existe uma empresa com esse nome.');
     appData[novoNome] = { info: { ...appData[nomeAntigo].info, ...novoInfo }, meses: appData[nomeAntigo].meses };
@@ -3851,6 +3895,12 @@ function saveEditEmpresa() {
     const arr = m.etapasMarcadas || [], i = arr.indexOf(velho);
     if (i !== -1) { if (arr.includes(novo)) arr.splice(i, 1); else arr[i] = novo; }
   }));
+  const separar = n => n.startsWith('Extrato: ') ? { tipo: 'banco', ref: n.slice(9) } : { tipo: 'doc', ref: n };
+  const etapaDe = (info, alvo) => (info.etapas || []).find(t => { const a = etapaAutoInfo(info, t); return a && a.tipo === alvo.tipo && a.ref === alvo.ref; });
+  trocas.forEach(([de, para]) => {
+    const velha = etapaDe(infoAntiga, separar(de)), nova = etapaDe(emp.info, separar(para));
+    emp.meses.forEach(m => { remapearDoc(m, de, para); if (velha && nova) remapearEtapa(m, velha, nova); });
+  });
   // Mês concluído = tudo concluído (inclui etapas/documentos que acabaram de ser criados)
   migrarDados(appData);
 
