@@ -86,6 +86,16 @@ ipcMain.on('op', (e, nome, args) => {
   catch (x) { erro = x.message; e.returnValue = { e: x.message }; }
 });
 ipcMain.on('erro', e => { e.returnValue = erro; });
+ipcMain.handle('pdf', async (e, nome) => {
+  try {
+    const n = path.basename(String(nome || 'relatorio.pdf')).replace(/[<>:"/\\|?*\x00-\x1f]/g, '_');
+    const f = dialog.showSaveDialogSync(win, { defaultPath: n, filters: [{ name: 'PDF', extensions: ['pdf'] }] });
+    if (!f) return { cancelado: true };
+    const buf = await win.webContents.printToPDF({ printBackground: true, preferCSSPageSize: true });
+    gravar(f, buf); shell.showItemInFolder(f);
+    return { ok: true, caminho: f };
+  } catch (x) { return { erro: x.message }; }
+});
 
 function atualizar() {
   if (!app.isPackaged) return;

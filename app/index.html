@@ -847,7 +847,7 @@
   /* tabelas */
   .rel table { width:100%; border-collapse:separate; border-spacing:0; margin:6px 0 10px; }
   .rel thead { display:table-header-group; }
-  .rel th { text-align:left; padding:7px 8px; font-size:11px; font-weight:500; color:#b6c8dc; background:rgba(150,195,240,.14); overflow-wrap:anywhere; }
+  .rel th { text-align:left; padding:7px 8px; font-size:11px; font-weight:500; color:#b6c8dc; background:rgba(150,195,240,.14); overflow-wrap:normal; hyphens:none; }
   .rel td { padding:6px 8px; font-size:11px; background:rgba(17,34,56,.78); border-bottom:2px solid rgba(9,20,34,.92); vertical-align:middle; overflow-wrap:anywhere; }
   .rel table.zebra tr:nth-child(even) td { background:rgba(25,48,77,.78); }
   .rel tr { break-inside:avoid; }
@@ -1074,6 +1074,7 @@
   .reu-anx button:disabled { opacity:.4; cursor:not-allowed; }
   .reu-prow { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
   .reu-prow input[type=text] { flex:1; }
+  .reu-prow select { min-width:0; }
   .fases-strip { display:flex; flex-wrap:wrap; gap:4px; margin:8px 0 2px; }
   .fase { font-size:10px; font-weight:600; padding:2px 7px; border-radius:20px; border:1px solid var(--border2); color:var(--text3); white-space:nowrap; }
   .fase small { font-weight:400; opacity:.8; margin-left:2px; }
@@ -1083,6 +1084,21 @@
   .fase-row { display:grid; grid-template-columns: 1.6fr .9fr .8fr 1fr; gap:8px; align-items:center; font-size:12px; padding:5px 0; border-bottom:1px solid var(--border); }
   .fase-row:last-child { border-bottom:0; }
   .fase-row input[type=date] { padding:4px 6px; font-size:12px; }
+  .reu-card .reu-resumo { display:none; font-size:12px; color:var(--text2); }
+  .reu-card.min .reu-corpo { display:none; } .reu-card.min .reu-resumo { display:block; }
+  .reu-card.min .reu-top { margin-bottom:4px; }
+  .reu-grupo { margin-top:6px; } .reu-grupo-t { font-size:11px; font-weight:700; color:var(--text2); margin:8px 0 2px; }
+  .reu-undo { margin-left:8px; background:transparent; border:0; color:var(--text3); cursor:pointer; font-size:11px; font-family:inherit; text-decoration:underline; }
+  .reu-spacer { display:inline-block; width:13px; flex:0 0 13px; }
+  .rel td.emp-cel { overflow-wrap:normal; word-break:normal; min-width:96px; }
+  .rel th.emp-th { white-space:nowrap; overflow-wrap:normal; }
+  .rel .cnpj { display:block; font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:400; color:#93abc6; white-space:nowrap; }
+  .rel .an-emp { margin:12px 0 4px; break-inside:auto; }
+  .rel .an-emp-h { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; font-size:13px; font-weight:700; color:#fff; padding:5px 10px; border-left:3px solid #5aa8f0; background:rgba(90,168,240,.12); border-radius:0 6px 6px 0; margin-bottom:6px; break-after:avoid; }
+  .rel .an-reu { margin-left:14px; break-inside:avoid; }
+  .rel .an-tit { font-weight:700; color:#fff; margin:2px 0 4px; }
+  .rel .an-txt { color:#dbe7f5; }
+  .rel .an-grp { margin-left:10px; }
 </style>
 </head>
 <body>
@@ -1247,6 +1263,10 @@
           <div class="detail-prog" id="detailProgress"></div>
         </div>
       </div>
+      <div class="dash-toolbar" id="detailAbas"><div class="dash-seg">
+        <button type="button" id="detBtnMeses" class="ativo" onclick="setDetailAba('meses')">🗓 Acompanhamento mensal</button>
+        <button type="button" id="detBtnAnalises" onclick="setDetailAba('analises')">🔎 Análises e reuniões</button>
+      </div></div>
       <div class="reu-sec" id="reunioesBox"></div>
       <div class="months-grid" id="monthsGrid"></div>
     </div>
@@ -1719,7 +1739,7 @@
       <div class="rel-preview" id="relPrev1"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <button class="btn btn-save" onclick="relCopiar()">📋 Copiar texto</button>
-        <button class="btn btn-cancel" onclick="relImprimir(1)">🖨 Imprimir / Salvar PDF</button>
+        <button class="btn btn-cancel" onclick="relImprimir(1)">📄 Salvar PDF</button>
         <button class="btn btn-cancel" onclick="relEmail()">✉ Abrir e-mail</button>
       </div>
     </div>
@@ -1749,7 +1769,7 @@
       </div>
       <div class="rel-preview" id="relPrev2" style="max-height:380px"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-        <button class="btn btn-save" onclick="relImprimir(2)">🖨 Imprimir / Salvar PDF</button>
+        <button class="btn btn-save" onclick="relImprimir(2)">📄 Salvar PDF</button>
       </div>
     </div>
 
@@ -1776,9 +1796,9 @@
       <input type="text" class="form-control" id="reuTit" placeholder="Ex: Análise dos resultados do trimestre">
     </div>
     <div class="form-group">
-      <label class="form-label">✅ Pontos a abordar e melhorias</label>
+      <label class="form-label">✅ Pontos da reunião e melhorias</label>
       <div id="reuPontos"></div>
-      <div class="reu-prow"><input type="text" class="form-control" id="reuNovoPonto" placeholder="Novo ponto ou ação (Enter para adicionar)" onkeydown="if(event.key==='Enter'){event.preventDefault();reuAddPonto();}"><button type="button" class="reu-mini" onclick="reuAddPonto()">＋ Adicionar</button></div>
+      <div class="reu-prow"><select class="form-control" id="reuNovoTipo" style="flex:0 0 190px" title="Tipo do ponto"><option value="abordar">📌 Ponto a abordar</option><option value="abordado">🗣 Abordado na reunião</option><option value="melhoria">🚀 Melhoria</option></select><input type="text" class="form-control" id="reuNovoPonto" placeholder="Descreva o ponto (Enter para adicionar)" onkeydown="if(event.key==='Enter'){event.preventDefault();reuAddPonto();}"><button type="button" class="reu-mini" onclick="reuAddPonto()">＋ Adicionar</button></div>
     </div>
     <div class="form-group">
       <label class="form-label">💡 Insights e observações</label>
@@ -1915,11 +1935,16 @@ function recuperarReclassificados(info, m) {
     });
   });
 }
+function normalizarPonto(x) {   // só "a abordar" é marcável; ao marcar vira "abordado na reunião"
+  let tipo = ['abordar', 'abordado', 'melhoria'].includes(x.tipo) ? x.tipo : (x.feito ? 'abordado' : 'abordar');
+  if (tipo === 'abordar' && x.feito) tipo = 'abordado';
+  return { id: x.id || novoId('p'), texto: String(x.texto || ''), tipo, feito: tipo === 'abordado' };
+}
 function normalizarReuniao(r) {
   const data = /^\d{4}-\d{2}-\d{2}$/.test(r.data || '') ? r.data : '';
   let mes = parseInt(r.mes); if (!(mes >= 0 && mes <= 11)) mes = data ? parseInt(data.slice(5, 7)) - 1 : 0;
   return { ...r, id: r.id || novoId('r'), mes, data, titulo: String(r.titulo || ''), insights: String(r.insights || ''), noRelatorio: r.noRelatorio !== false,
-    pontos: (Array.isArray(r.pontos) ? r.pontos : []).filter(x => x && typeof x === 'object').map(x => ({ id: x.id || novoId('p'), texto: String(x.texto || ''), feito: !!x.feito })),
+    pontos: (Array.isArray(r.pontos) ? r.pontos : []).filter(x => x && typeof x === 'object').map(normalizarPonto),
     anexos: (Array.isArray(r.anexos) ? r.anexos : []).filter(a => a && a.id).map(a => ({ id: String(a.id), nome: String(a.nome || 'arquivo'), tipo: a.tipo || '', tam: a.tam || 0 })) };
 }
 function migrarDados(data) {
@@ -4292,6 +4317,7 @@ function showDetail(nome) {
   currentEmpresa = nome;
   document.getElementById('view-list').style.display='none';
   document.getElementById('view-detail').style.display='block';
+  detailAba = 'meses';
   [renderDetailHeader, renderMonths, renderReunioes].forEach(fn => { try { fn(nome); } catch (e) { avisoErroTela(fn.name, e); } });
 }
 function seg(fn, vazio = '') { try { return fn(); } catch (e) { console.error(e); return vazio; } }
@@ -4434,12 +4460,22 @@ function relEmail() {
   const assunto = `Pendências de documentação — ${nome}`;
   window.location.href = `mailto:${encodeURIComponent(para)}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(relTexto1)}`;
 }
-function relImprimir(n) {
+async function relImprimir(n) {   // gera o PDF direto, sem escolher impressora
   const html = n === 1 ? relHtml1 : relHtml2;
   if (!html) return;
-  document.getElementById('printArea').innerHTML = html;
+  const area = document.getElementById('printArea');
+  area.innerHTML = html;
   document.getElementById('printPageStyle').textContent = `@page { size: A4 portrait; margin: 0; }`;
-  window.print();
+  const limpa = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w-]+/g, '_').replace(/^_+|_+$/g, '');
+  const nome = n === 1 ? `Pendencias_${limpa(document.getElementById('relEmpresa').value)}_${hojeISO()}.pdf` : `Relatorio_de_controle_${hojeISO()}.pdf`;
+  try {
+    await new Promise(r => requestAnimationFrame(() => setTimeout(r, 250)));
+    if (!window.desk || !desk.pdf) { window.print(); return; }
+    const r = await desk.pdf(nome);
+    if (r && r.ok) alert('✅ PDF salvo em:\n' + r.caminho);
+    else if (r && r.erro) alert('❌ Não foi possível gerar o PDF: ' + r.erro);
+  } catch (e) { alert('❌ Não foi possível gerar o PDF: ' + (e && e.message || e)); }
+  finally { area.innerHTML = ''; }
 }
 
 // ---- Relatório 2: controle (para a gestão) ----
@@ -4668,9 +4704,9 @@ function montarRelControle(nomes, detalhar, novaPagina, detalharConcl, incluirRe
   h += '<h2>2. Pontos de atenção</h2>';
   if (!atencao.length) h += '<p class="ok">✔ Nenhuma pendência em atraso.</p>';
   else {
-    h += '<table class="zebra"><thead><tr><th>Empresa</th><th>Prior.</th><th>Meses em aberto</th><th>Docs em atraso (cliente)</th><th>Fech. atraso (cliente)</th><th>Fech. atraso (escritório)</th><th>Em aberto desde</th><th>Situação</th></tr></thead>';
+    h += '<table class="zebra"><thead><tr><th class="emp-th">Empresa</th><th>Prior.</th><th>Meses em aberto</th><th>Docs em atraso (cliente)</th><th>Fech. atraso (cliente)</th><th>Fech. atraso (escritório)</th><th>Em aberto desde</th><th>Situação</th></tr></thead>';
     atencao.forEach(d => {
-      h += `<tr><td>${escHtml(d.nome)}</td><td>${pillPrio(appData[d.nome].info.prioridade)}</td><td>${d.mesesAberto}</td>
+      h += `<tr>${relCelEmp(d.nome)}<td>${pillPrio(appData[d.nome].info.prioridade)}</td><td>${d.mesesAberto}</td>
         <td class="${d.nDocsAtraso ? 'bad' : 'ok'}">${d.nDocsAtraso}</td><td class="${d.fechAtrCli ? 'bad' : 'ok'}">${d.fechAtrCli}</td><td class="${d.fechAtrEsc ? 'bad' : 'ok'}">${d.fechAtrEsc}</td>
         <td>${d.desde >= 0 ? MESES[d.desde].toLowerCase() + ' de ' + ano : '—'}</td><td>${pillStatus(d.s.currentStatus)}</td></tr>`;
     });
@@ -4681,10 +4717,10 @@ function montarRelControle(nomes, detalhar, novaPagina, detalharConcl, incluirRe
   h += '<h2>3. Panorama mensal</h2>' + relMapaMeses(dados);
 
   // 4. Resumo por empresa
-  h += '<h2>4. Resumo por empresa</h2><table class="zebra"><thead><tr><th>Empresa</th><th>Regime</th><th>Responsável</th><th>Prior.</th><th>Conclusão</th><th>Meses concl.</th><th>Docs pend.</th><th>Fech. atraso</th><th>Pendente com</th><th>Situação</th></tr></thead>';
+  h += '<h2>4. Resumo por empresa</h2><table class="zebra"><thead><tr><th class="emp-th">Empresa</th><th>Regime</th><th>Responsável</th><th>Prior.</th><th>Conclusão</th><th>Meses concl.</th><th>Docs pend.</th><th>Fech. atraso</th><th>Pendente com</th><th>Situação</th></tr></thead>';
   dados.forEach(d => {
     const inf = appData[d.nome].info;
-    h += `<tr><td>${escHtml(d.nome)}${inf.cnpj ? `<div style="font-size:9px;color:#93abc6">${escHtml(inf.cnpj)}</div>` : ''}</td><td style="white-space:nowrap">${escHtml(relSiglaTrib(inf.tributacao))}</td><td>${escHtml((inf.responsavel || '—').toUpperCase())}</td><td>${pillPrio(inf.prioridade)}</td>
+    h += `<tr>${relCelEmp(d.nome)}<td style="white-space:nowrap">${escHtml(relSiglaTrib(inf.tributacao))}</td><td>${escHtml((inf.responsavel || '—').toUpperCase())}</td><td>${pillPrio(inf.prioridade)}</td>
       <td><b style="color:${corPct(d.s.avgPct)}">${d.s.avgPct}%</b></td><td>${d.s.concluidos}/${d.s.nAtivos}</td>
       <td class="${d.nDocsAtraso ? 'bad' : (d.nDocsPend ? 'warn' : 'ok')}">${d.nDocsPend}${d.nDocsAtraso ? ` <small>(${d.nDocsAtraso} atraso)</small>` : ''}</td>
       <td class="${d.fechAtraso ? 'bad' : 'ok'}">${d.fechAtraso}</td><td>${pendenteCom(d)}</td><td>${pillStatus(d.s.currentStatus)}</td></tr>`;
@@ -4915,6 +4951,8 @@ const empresaDeAnalise = info => semAcento((info || {}).obs).includes('analise')
 const extDe = n => (String(n).split('.').pop() || '').toLowerCase();
 const fmtTam = b => b >= 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
 let ordemReu = 'desc', reuEdit = null;
+const TIPOS_PONTO = { abordar: { ic: '📌', nome: 'A abordar' }, abordado: { ic: '🗣', nome: 'Abordado' }, melhoria: { ic: '🚀', nome: 'Melhoria' } };
+const tipoPonto = p => TIPOS_PONTO[p.tipo] ? p.tipo : 'abordar';
 function reunioesDe(nome) { const e = appData[nome]; if (!Array.isArray(e.reunioes)) e.reunioes = []; return e.reunioes; }
 function reunioesOrdenadas(lista, ordem) {
   const k = r => r.data || (ordem === 'asc' ? '9999' : '0000');
@@ -4932,26 +4970,52 @@ function chipPrazoReu(r) {
   if (d > 1) return `<span class="reu-chip prox">Em ${d} dias</span>`;
   return `<span class="reu-chip">Realizada há ${-d} dia(s)</span>`;
 }
+let detailAba = 'meses';
+const reuMin = new Set();
+function contaPontos(r) {
+  const c = k => r.pontos.filter(p => p.tipo === k).length;
+  return { aa: c('abordar'), ab: c('abordado'), me: c('melhoria'), total: c('abordar') + c('abordado') };
+}
+function setDetailAba(a) { detailAba = a; aplicarAbaDetalhe(); }
+function aplicarAbaDetalhe(qtd) {
+  const grid = document.getElementById('monthsGrid'), box = document.getElementById('reunioesBox'); if (!grid || !box) return;
+  grid.style.display = detailAba === 'meses' ? '' : 'none';
+  box.style.display = detailAba === 'analises' ? '' : 'none';
+  document.getElementById('detBtnMeses').classList.toggle('ativo', detailAba === 'meses');
+  document.getElementById('detBtnAnalises').classList.toggle('ativo', detailAba === 'analises');
+  if (qtd !== undefined) document.getElementById('detBtnAnalises').textContent = '🔎 Análises e reuniões' + (qtd ? ` (${qtd})` : '');
+}
+function alternarReu(id) { reuMin.has(id) ? reuMin.delete(id) : reuMin.add(id); renderReunioes(currentEmpresa); }
+function minimizarTodasReu(min) {
+  reuMin.clear(); if (min) reunioesDe(currentEmpresa).forEach(r => reuMin.add(r.id));
+  renderReunioes(currentEmpresa);
+}
 function renderReunioes(nome) {
-  const box = document.getElementById('reunioesBox'), grid = document.getElementById('monthsGrid');
+  const box = document.getElementById('reunioesBox');
   if (!box || !appData[nome]) return;
   const analise = empresaDeAnalise(appData[nome].info), lista = reunioesOrdenadas(reunioesDe(nome), ordemReu);
-  grid.parentNode.insertBefore(box, analise ? grid : grid.nextSibling);
-  box.style.marginTop = analise ? '0' : '24px';
+  aplicarAbaDetalhe(lista.length);
+  const grupo = (r, k, rotulo, comCheck) => {
+    const itens = r.pontos.filter(p => p.tipo === k); if (!itens.length) return '';
+    return `<div class="reu-grupo"><div class="reu-grupo-t">${TIPOS_PONTO[k].ic} ${rotulo} (${itens.length})</div>${itens.map(p => `<label class="reu-ponto${k === 'abordado' ? ' feito' : ''}">${comCheck ? `<input type="checkbox" onchange="alternarPontoReu('${escHtml(r.id)}','${escHtml(p.id)}',this.checked)" style="accent-color:var(--accent);margin-top:3px">` : '<span class="reu-spacer"></span>'}<span>${escHtml(p.texto)}${k === 'abordado' ? `<button type="button" class="reu-undo" title="Voltar para 'a abordar'" onclick="event.preventDefault();alternarPontoReu('${escHtml(r.id)}','${escHtml(p.id)}',false)">↩ desfazer</button>` : ''}</span></label>`).join('')}</div>`;
+  };
   const cards = lista.map(r => {
-    const feitos = r.pontos.filter(p => p.feito).length;
+    const c = contaPontos(r), min = reuMin.has(r.id);
     const dia = r.data ? isoParaData(r.data).toLocaleDateString('pt-BR', { weekday: 'long' }) : '';
-    return `<div class="reu-card" data-rid="${escHtml(r.id)}">
-      <div class="reu-top"><span class="reu-data">📅 ${r.data ? fmtDataISO(r.data) : 'Sem data'}</span>${dia ? `<span style="font-size:12px;color:var(--text2)">${dia}</span>` : ''}${chipPrazoReu(r)}
+    const resumo = [c.total ? `${c.ab}/${c.total} abordado(s)` : '', c.me ? `${c.me} melhoria(s)` : '', r.anexos.length ? `${r.anexos.length} arquivo(s)` : '', r.insights ? 'com insights' : ''].filter(Boolean).join(' · ');
+    return `<div class="reu-card${min ? ' min' : ''}" data-rid="${escHtml(r.id)}">
+      <div class="reu-top"><button type="button" class="reu-mini" title="${min ? 'Maximizar' : 'Minimizar'}" onclick="alternarReu('${escHtml(r.id)}')">${min ? '▸' : '▾'}</button><span class="reu-data">📅 ${r.data ? fmtDataISO(r.data) : 'Sem data'}</span>${dia ? `<span style="font-size:12px;color:var(--text2)">${dia}</span>` : ''}${chipPrazoReu(r)}
         <span class="reu-chip">Competência: ${MESES[r.mes]}/${anoExercicio()}</span>${r.noRelatorio ? '<span class="reu-chip">📄 no relatório</span>' : ''}
         <span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="reu-mini" title="Editar" onclick="abrirReuniao('${escHtml(r.id)}')">✏ Editar</button><button type="button" class="reu-mini" title="Excluir" onclick="excluirReuniao('${escHtml(r.id)}')">🗑</button></span></div>
       ${r.titulo ? `<div style="font-weight:600;margin-bottom:4px">${escHtml(r.titulo)}</div>` : ''}
-      ${r.pontos.length ? `<div class="reu-sub">Pontos e melhorias — ${feitos}/${r.pontos.length} concluído(s)</div>${r.pontos.map(p => `<label class="reu-ponto${p.feito ? ' feito' : ''}"><input type="checkbox" ${p.feito ? 'checked' : ''} onchange="alternarPontoReu('${escHtml(r.id)}','${escHtml(p.id)}',this.checked)" style="accent-color:var(--accent);margin-top:3px"><span>${escHtml(p.texto)}</span></label>`).join('')}` : ''}
-      ${r.insights ? `<div class="reu-sub">💡 Insights e observações</div><div class="reu-txt">${escHtml(r.insights)}</div>` : ''}
-      ${r.anexos.length ? `<div class="reu-sub">📎 Arquivos</div>${r.anexos.map(a => linhaAnexoReu(a, false)).join('')}` : ''}</div>`;
+      <div class="reu-resumo">${resumo || 'Sem pontos, insights ou arquivos.'}</div>
+      <div class="reu-corpo">
+        ${c.total || c.me ? `<div class="reu-sub">Pontos e melhorias — ${c.ab}/${c.total} abordado(s)${c.me ? ` · ${c.me} melhoria(s)` : ''}</div>${grupo(r, 'abordar', 'A abordar', true)}${grupo(r, 'abordado', 'Abordados na reunião', false)}${grupo(r, 'melhoria', 'Melhorias', false)}` : ''}
+        ${r.insights ? `<div class="reu-sub">💡 Insights e observações</div><div class="reu-txt">${escHtml(r.insights)}</div>` : ''}
+        ${r.anexos.length ? `<div class="reu-sub">📎 Arquivos</div>${r.anexos.map(a => linhaAnexoReu(a, false)).join('')}` : ''}</div></div>`;
   }).join('');
   box.innerHTML = `<div class="reu-head"><h3>🔎 Reuniões e Análises${analise ? ' <span style="font-size:11px;font-weight:500;color:var(--text3)">· empresa de análise</span>' : ''}</h3>
-    ${lista.length > 1 ? `<button type="button" class="reu-mini" onclick="ordemReu = ordemReu === 'desc' ? 'asc' : 'desc'; renderReunioes(currentEmpresa)">↕ ${ordemReu === 'desc' ? 'Mais recentes primeiro' : 'Mais antigas primeiro'}</button>` : ''}
+    ${lista.length > 1 ? `<button type="button" class="reu-mini" onclick="minimizarTodasReu(true)">⊟ Minimizar todas</button><button type="button" class="reu-mini" onclick="minimizarTodasReu(false)">⊞ Maximizar todas</button><button type="button" class="reu-mini" onclick="ordemReu = ordemReu === 'desc' ? 'asc' : 'desc'; renderReunioes(currentEmpresa)">↕ ${ordemReu === 'desc' ? 'Mais recentes primeiro' : 'Mais antigas primeiro'}</button>` : ''}
     <button type="button" class="add-btn" onclick="abrirReuniao()">+ Nova reunião</button></div>` +
     (cards || `<div class="reu-card" style="color:var(--text2);font-size:13px">Nenhuma reunião registrada neste exercício.${analise ? '' : ' Pode ser usada em qualquer empresa.'}</div>`);
   verificarAnexosReu(box);
@@ -4982,11 +5046,12 @@ async function baixarArq(id) {
   if (!a || !u) { alert('Arquivo não disponível neste computador. Importe o backup que contém os anexos.'); return; }
   try { desk.op('salvarAnexo', a.nome, u); } catch (e) { alert('Não foi possível salvar o arquivo: ' + e.message); }
 }
-function alternarPontoReu(rid, pid, feito) {
+function alternarPontoReu(rid, pid, marcado) {   // marcar um ponto "a abordar" o torna "abordado"; ↩ desfaz
   const r = reunioesDe(currentEmpresa).find(x => x.id === rid), p = r && r.pontos.find(x => x.id === pid);
   if (!p) return;
-  p.feito = feito;
-  if (save() === false) { p.feito = !feito; }
+  const antes = { tipo: p.tipo, feito: p.feito };
+  p.tipo = marcado ? 'abordado' : 'abordar'; p.feito = marcado;
+  if (save() === false) Object.assign(p, antes);
   renderReunioes(currentEmpresa);
 }
 function excluirReuniao(rid) {
@@ -5009,18 +5074,20 @@ function abrirReuniao(rid) {
   document.getElementById('reuTit').value = dados.titulo;
   document.getElementById('reuInsights').value = dados.insights;
   document.getElementById('reuRel').checked = dados.noRelatorio;
-  document.getElementById('reuNovoPonto').value = '';
+  document.getElementById('reuNovoPonto').value = ''; document.getElementById('reuNovoTipo').value = 'abordar';
   renderReuPontos(); renderReuAnexos();
   document.getElementById('reuniaoModal').classList.add('open');
 }
 function renderReuPontos() {
   const box = document.getElementById('reuPontos');
-  box.innerHTML = reuEdit.dados.pontos.map((p, i) => `<div class="reu-prow"><input type="checkbox" ${p.feito ? 'checked' : ''} title="Marcar como concluído" onchange="reuEdit.dados.pontos[${i}].feito = this.checked" style="accent-color:var(--accent)"><input type="text" class="form-control" value="${escHtml(p.texto)}" oninput="reuEdit.dados.pontos[${i}].texto = this.value"><button type="button" class="reu-mini" title="Remover" onclick="reuEdit.dados.pontos.splice(${i}, 1); renderReuPontos()">×</button></div>`).join('');
+  box.innerHTML = reuEdit.dados.pontos.map((p, i) => `<div class="reu-prow">${p.tipo === 'abordar' ? `<input type="checkbox" title="Marcar como abordado na reunião" onchange="reuMarcarAbordado(${i})" style="accent-color:var(--accent)">` : '<span class="reu-spacer"></span>'}<select class="form-control" style="flex:0 0 190px" title="Tipo do ponto" onchange="reuTrocaTipo(${i}, this.value)">${Object.entries(TIPOS_PONTO).map(([k, t]) => `<option value="${k}" ${p.tipo === k ? 'selected' : ''}>${t.ic} ${k === 'abordar' ? 'Ponto a abordar' : k === 'abordado' ? 'Abordado na reunião' : 'Melhoria'}</option>`).join('')}</select><input type="text" class="form-control" value="${escHtml(p.texto)}" oninput="reuEdit.dados.pontos[${i}].texto = this.value"><button type="button" class="reu-mini" title="Remover" onclick="reuEdit.dados.pontos.splice(${i}, 1); renderReuPontos()">×</button></div>`).join('');
 }
+function reuMarcarAbordado(i) { Object.assign(reuEdit.dados.pontos[i], { tipo: 'abordado', feito: true }); renderReuPontos(); }
+function reuTrocaTipo(i, tipo) { Object.assign(reuEdit.dados.pontos[i], { tipo, feito: tipo === 'abordado' }); renderReuPontos(); }
 function reuAddPonto() {
   const inp = document.getElementById('reuNovoPonto'), t = inp.value.trim();
   if (!t) { inp.focus(); return; }
-  reuEdit.dados.pontos.push({ id: novoId('p'), texto: t, feito: false });
+  reuEdit.dados.pontos.push(normalizarPonto({ texto: t, tipo: document.getElementById('reuNovoTipo').value }));
   inp.value = ''; renderReuPontos(); inp.focus();
 }
 function renderReuAnexos() {
@@ -5051,7 +5118,7 @@ async function salvarReuniao() {
   const d = reuEdit.dados, data = document.getElementById('reuData').value;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(data) || isNaN(isoParaData(data))) { alert('Informe a data da reunião (dia e mês).'); document.getElementById('reuData').focus(); return; }
   const pend = document.getElementById('reuNovoPonto').value.trim();
-  if (pend) d.pontos.push({ id: novoId('p'), texto: pend, feito: false });
+  if (pend) d.pontos.push(normalizarPonto({ texto: pend, tipo: document.getElementById('reuNovoTipo').value }));
   d.pontos = d.pontos.filter(p => p.texto.trim());
   d.mes = parseInt(document.getElementById('reuMes').value); d.data = data;
   d.titulo = document.getElementById('reuTit').value.trim(); d.insights = document.getElementById('reuInsights').value.trim();
@@ -5068,7 +5135,11 @@ async function salvarReuniao() {
   renderReunioes(currentEmpresa); renderDetailHeader(currentEmpresa); limparAnexosOrfaos();
 }
 // Seção do relatório de controle
-function relSecaoReunioes(nomes) {
+function relCelEmp(nome) {
+  const c = (appData[nome].info.cnpj || '').trim();
+  return `<td class="emp-cel"><b>${escHtml(nome)}</b>${c ? `<span class="cnpj">${escHtml(c)}</span>` : ''}</td>`;
+}
+function relSecaoReunioesAntiga(nomes) {
   const quebra = t => escHtml(t).replace(/\n/g, '<br>');
   const linhas = [], semReu = [];
   nomes.forEach(n => {
@@ -5082,11 +5153,38 @@ function relSecaoReunioes(nomes) {
     linhas.forEach(({ n, r }) => {
       const feitos = r.pontos.filter(p => p.feito).length;
       h += `<tr><td>${escHtml(n)}</td><td style="white-space:nowrap">${r.data ? fmtDataISO(r.data) : '—'}</td><td style="white-space:nowrap">${MESES[r.mes]}/${anoExercicio()}</td>
-        <td>${r.titulo ? `<b>${escHtml(r.titulo)}</b><br>` : ''}${r.pontos.length ? `<small>${feitos}/${r.pontos.length} concluído(s)</small><br>` + r.pontos.map(p => (p.feito ? '✔ ' : '☐ ') + escHtml(p.texto)).join('<br>') : '—'}${r.anexos.length ? `<br><small>${r.anexos.length} arquivo(s) anexado(s)</small>` : ''}</td>
+        <td>${r.titulo ? `<b>${escHtml(r.titulo)}</b><br>` : ''}${r.pontos.length ? `<small>${feitos}/${r.pontos.length} concluído(s)</small><br>` + r.pontos.map(p => (p.feito ? '✔ ' : '☐ ') + `<i>${TIPOS_PONTO[tipoPonto(p)].nome}:</i> ` + escHtml(p.texto)).join('<br>') : '—'}${r.anexos.length ? `<br><small>${r.anexos.length} arquivo(s) anexado(s)</small>` : ''}</td>
         <td>${r.insights ? quebra(r.insights) : '—'}</td></tr>`;
     });
     h += '</table>';
   } else h += '<p><i>Nenhuma reunião marcada para aparecer no relatório.</i></p>';
+  if (semReu.length) h += `<p class="rel-meta">Empresas de análise sem reunião registrada no exercício: ${semReu.map(escHtml).join(', ')}.</p>`;
+  return h;
+}
+
+function relSecaoReunioes(nomes) {
+  const quebra = t => escHtml(t).replace(/\n/g, '<br>'), hoje = hojeISO();
+  let h = '', semReu = [], algum = false;
+  nomes.forEach(n => {
+    const e = appData[n], todas = e.reunioes || [], lista = reunioesOrdenadas(todas.filter(r => r.noRelatorio), 'asc');
+    if (empresaDeAnalise(e.info) && !todas.length) semReu.push(n);
+    if (!lista.length) return;
+    algum = true;
+    const c = (e.info.cnpj || '').trim();
+    h += `<div class="an-emp"><div class="an-emp-h"><span>🏢 ${escHtml(n)}</span>${c ? `<span class="cnpj">CNPJ ${escHtml(c)}</span>` : ''}<span class="rel-tag">${lista.length} reunião(ões)</span></div>`;
+    lista.forEach(r => {
+      const k = contaPontos(r), tom = r.data > hoje ? 'n-mut' : k.aa ? 'n-warn' : 'n-ok';
+      const dia = r.data ? isoParaData(r.data).toLocaleDateString('pt-BR', { weekday: 'long' }) : '';
+      const bloco = (tipo, rotulo, marca) => { const it = r.pontos.filter(p => p.tipo === tipo); return it.length ? `<div class="mb-s">${TIPOS_PONTO[tipo].ic} ${rotulo} — ${it.length}</div><div class="its an-grp">${it.map(p => `<div class="it">${marca} ${escHtml(p.texto)}</div>`).join('')}</div>` : ''; };
+      h += `<div class="mb an-reu ${tom}"><div class="mb-h"><span>📅 ${r.data ? fmtDataISO(r.data) : 'Sem data'}${dia ? ' · ' + dia : ''}</span><span>Competência: ${MESES[r.mes]}/${anoExercicio()}</span>${k.total ? `<span class="pill ${k.aa ? 't-warn' : 't-ok'}">${k.ab}/${k.total} abordado(s)</span>` : ''}${k.me ? `<span class="pill t-info">${k.me} melhoria(s)</span>` : ''}</div>
+        ${r.titulo ? `<div class="an-tit">${escHtml(r.titulo)}</div>` : ''}
+        ${bloco('abordar', 'A abordar', '☐')}${bloco('abordado', 'Abordados na reunião', '✔')}${bloco('melhoria', 'Melhorias', '➜')}
+        ${r.insights ? `<div class="mb-s">💡 Insights e observações</div><div class="it an-txt">${quebra(r.insights)}</div>` : ''}
+        ${r.anexos.length ? `<div class="mb-s">📎 Arquivos — ${r.anexos.length}</div><div class="its an-grp">${r.anexos.map(a => `<div class="it">${escHtml(a.nome)}${a.tam ? ` <span class="rel-tag">${fmtTam(a.tam)}</span>` : ''}</div>`).join('')}</div>` : ''}</div>`;
+    });
+    h += '</div>';
+  });
+  if (!algum) h += '<p><i>Nenhuma reunião marcada para aparecer no relatório.</i></p>';
   if (semReu.length) h += `<p class="rel-meta">Empresas de análise sem reunião registrada no exercício: ${semReu.map(escHtml).join(', ')}.</p>`;
   return h;
 }
