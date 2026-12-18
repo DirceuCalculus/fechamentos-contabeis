@@ -1425,7 +1425,7 @@
         <input type="text" class="form-control" id="newResp" placeholder="Nome">
       </div>
       <div class="form-group">
-        <label class="form-label">Periodicidade contratada <span style="text-transform:none;font-weight:400;color:var(--text3)">(o acompanhamento é sempre mensal)</span></label>
+        <label class="form-label">Periodicidade contratada</label>
         <select class="form-control" id="newPeriod">
           <option>Mensal</option><option>Bimestral</option><option>Trimestral</option><option>Semestral</option><option>Anual</option>
         </select>
@@ -1520,7 +1520,7 @@
         <input type="text" class="form-control" id="eeResp" placeholder="Nome do responsável">
       </div>
       <div class="form-group">
-        <label class="form-label">Periodicidade contratada <span style="text-transform:none;font-weight:400;color:var(--text3)">(o acompanhamento é sempre mensal)</span></label>
+        <label class="form-label">Periodicidade contratada</label>
         <select class="form-control" id="eePeriod">
           <option>Mensal</option><option>Bimestral</option><option>Trimestral</option><option>Semestral</option><option>Anual</option>
         </select>
@@ -1842,6 +1842,13 @@ const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Ag
 // Armazenamento: se o navegador bloquear o localStorage, a ferramenta continua funcionando (só não guarda ao fechar)
 const _memLS = {};
 let armazenamentoOk = true;
+window.addEventListener('error', ev => {   // erro interno fica visível em vez de passar em silêncio
+  try {
+    let el = document.getElementById('erroGlobal');
+    if (!el) { el = document.createElement('div'); el.id = 'erroGlobal'; el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#3b1219;border:1px solid #ef4444;color:#fecaca;border-radius:8px;padding:8px 12px;font-size:12px'; document.body.appendChild(el); }
+    el.textContent = '⚠ Erro interno: ' + ev.message + ' (linha ' + ev.lineno + '). Seus dados não foram alterados. Informe esta mensagem.';
+  } catch (e) {}
+});
 window.alert = m => desk.op('alert', String(m));
 window.confirm = m => desk.op('confirm', String(m));
 function lsGet(k) { return desk.op('get', k); }
@@ -2811,7 +2818,7 @@ function renderMonths(nome) {
     const ano = anoExercicio();
     const prazoDoc  = calcQuintoUtilMesSeguinte(ano, i);   // 5º dia útil do mês seguinte
     const prazoFech = ultimoDiaMes(ano, i + 1);            // último dia do mês seguinte
-    const chipDoc  = chipEntrega(prazoDoc, m);
+    const chipDoc  = seg(() => chipEntrega(prazoDoc, m), deadlineChip(prazoDoc, m.docRecebida === 'Sim', '📋 Doc até '));
     const chipFech = chipFechamento(prazoFech, m);
 
     // --- Etapas liberadas aos poucos: mostra só as próximas pendentes ---
@@ -2874,8 +2881,8 @@ function renderMonths(nome) {
           </span>
         </div>
         <div class="month-body">
-          <div class="deadline-row">${chipDoc}${chipFech}${chipDono(nome, i)}${chipPeriodo(appData[nome].info, i)}</div>
-          ${faixaFases(nome, i)}
+          <div class="deadline-row">${chipDoc}${chipFech}${seg(() => chipDono(nome, i))}${seg(() => chipPeriodo(appData[nome].info, i))}</div>
+          ${seg(() => faixaFases(nome, i))}
           <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:${m.pct}%;background:${pctColor}"></div></div><span class="progress-pct" style="color:${pctColor}">${m.pct}%</span></div>
           <div class="mc-grid">
             <div class="mc-cell"><div class="mc-lbl">Doc. recebida</div><div class="mc-val">${okIcon(m.docRecebida)}${dataRec?` <span class="mono" style="color:var(--text3);font-size:11px">· ${dataRec}</span>`:''}</div></div>
@@ -4270,14 +4277,14 @@ function renderDetailHeader(nome) {
   const item = (rot, val) => `<div class="di"><span class="di-l">${rot}</span><span class="di-v">${val}</span></div>`;
   const resp = (info.responsavel || '').trim();
   document.getElementById('detailTitle').textContent = nome;
-  document.getElementById('detailTags').innerHTML = `${getTribBadge(info.tributacao || 'Simples Nacional')} ${getPrioBadge(info.prioridade || 'Média')}${empresaDeAnalise(info) ? ' <span class="doc-tipo-badge outro">🔎 Análise</span>' : ''}`;
+  document.getElementById('detailTags').innerHTML = `${getTribBadge(info.tributacao || 'Simples Nacional')} ${getPrioBadge(info.prioridade || 'Média')}${seg(() => empresaDeAnalise(info)) ? ' <span class="doc-tipo-badge outro">🔎 Análise</span>' : ''}`;
   document.getElementById('detailMeta').innerHTML =
     item('🧾 CNPJ', info.cnpj ? `<span class="mono">${escHtml(info.cnpj)}</span>` : vazio('Não informado')) +
     item('👤 Responsável', resp && resp !== '-' ? escHtml(resp) : vazio('Não informado')) +
     item('🔁 Periodicidade contratada', escHtml(info.periodicidade || '—')) +
     item('📆 Acompanhamento', 'Mensal — todos os meses') +
     (info.obs ? item('📝 Observações', escHtml(info.obs)) : '') +
-    (proximaReuniao(e) ? item('🔎 Próxima reunião', fmtDataISO(proximaReuniao(e).data) + ' · ' + MESES[proximaReuniao(e).mes]) : '');
+    seg(() => { const pr = proximaReuniao(e); return pr ? item('🔎 Próxima reunião', fmtDataISO(pr.data) + ' · ' + MESES[pr.mes]) : ''; });
   const cor = getProgressColor(s.avgPct);
   document.getElementById('detailProgress').innerHTML = `<span class="pp" style="color:${cor}">${s.avgPct}%</span><small>conclusão anual</small><small>${s.concluidos}/${s.nAtivos} meses concluídos</small>`;
 }
@@ -4285,9 +4292,14 @@ function showDetail(nome) {
   currentEmpresa = nome;
   document.getElementById('view-list').style.display='none';
   document.getElementById('view-detail').style.display='block';
-  renderDetailHeader(nome);
-  renderMonths(nome);
-  renderReunioes(nome);
+  [renderDetailHeader, renderMonths, renderReunioes].forEach(fn => { try { fn(nome); } catch (e) { avisoErroTela(fn.name, e); } });
+}
+function seg(fn, vazio = '') { try { return fn(); } catch (e) { console.error(e); return vazio; } }
+function avisoErroTela(onde, e) {
+  console.error(onde, e);
+  let el = document.getElementById('erroTela');
+  if (!el) { el = document.createElement('div'); el.id = 'erroTela'; el.style.cssText = 'background:var(--red-bg);border:1px solid var(--red);color:var(--red);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:12px'; document.getElementById('view-detail').prepend(el); }
+  el.textContent = `⚠ Parte da tela não carregou (${onde}): ${e && e.message}. Os dados não foram alterados. Envie esta mensagem ao suporte.`;
 }
 // ================= RELATÓRIOS =================
 function escHtml(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -4894,13 +4906,6 @@ async function verificarBackupSemanal() {
   banner.style.display = 'flex';
 }
 
-['bkpEspaco', 'bkpProtecao'].forEach(i => { document.getElementById(i).parentElement.style.display = 'none'; });
-atualizarBadgeAno();
-renderDashboard();
-renderTable();
-verificarBackupSemanal();
-setInterval(verificarBackupSemanal, 60*60*1000);
-if (!armazenamentoOk) mostrarAvisoArmazenamento();
 // ================= REUNIÕES E ANÁLISES =================
 const EXT_ANEXO = ['pdf','xlsx','xls','csv','doc','docx','ppt','pptx','txt','rtf','odt','ods','odp','png','jpg','jpeg','gif','webp','bmp'];
 const EXT_IMG = ['png','jpg','jpeg','gif','webp','bmp'];
@@ -5206,6 +5211,14 @@ function salvarFasesMes(m, nome, i) {
 }
 { const _ulp = updateLivePct; updateLivePct = function () { _ulp(); renderFasesModal(); }; }
 
+
+['bkpEspaco', 'bkpProtecao'].forEach(i => { document.getElementById(i).parentElement.style.display = 'none'; });
+atualizarBadgeAno();
+renderDashboard();
+renderTable();
+verificarBackupSemanal();
+setInterval(verificarBackupSemanal, 60*60*1000);
+if (!armazenamentoOk) mostrarAvisoArmazenamento();
 document.addEventListener('keydown', e => {   // Esc fecha a janela aberta (na edição do mês, descarta como o Cancelar)
   if (e.key !== 'Escape') return;
   if (document.getElementById('menuPanel').classList.contains('open')) { fecharMenu(); return; }
