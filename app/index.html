@@ -1130,6 +1130,7 @@
         <button class="menu-item" onclick="menuAcao('importar')">⬆ Importar dados</button>
         <button class="menu-item" onclick="menuAcao('backup')">☁ Backup automático</button>
         <button class="menu-item" onclick="menuAcao('relatorios')">📄 Relatórios</button>
+        <button class="menu-item" onclick="menuAcao('versoes')">↩ Restaurar versão</button>
         <div class="menu-sep"></div>
         <button class="menu-item danger" onclick="menuAcao('apagar')">🗑 Apagar dados do ano</button>
       </div>
@@ -1661,6 +1662,16 @@
   </div>
 </div>
 
+<!-- MODAL RESTAURAR VERSÃO -->
+<div class="modal-overlay" id="versoesModal">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-title">↩ Restaurar versão — exercício <span id="versoesAno"></span></div>
+    <p style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:12px">Escolha uma versão para voltar. Antes de restaurar, o aplicativo guarda uma cópia do estado atual, então dá para desfazer. Vale só para o exercício aberto.</p>
+    <div id="versoesLista" style="display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto"></div>
+    <div class="btn-row"><button class="btn btn-cancel" onclick="document.getElementById('versoesModal').classList.remove('open')">Fechar</button></div>
+  </div>
+</div>
+
 <!-- MODAL APAGAR DADOS DO ANO -->
 <div class="modal-overlay" id="apagarAnoModal">
   <div class="modal" style="max-width:480px">
@@ -2037,6 +2048,7 @@ function migrarDados(data) {
         const chEt  = [...etMes, ...(m.etapasExtras || []).map(t => 'extra:' + t)];
         const chDoc = [...docsMes.map(d => 'base:' + d.nome), ...bancos.filter(b => bancoAtivoM(b, mesIdx)).map(b => 'base:Extrato: ' + b.nome), ...(m.docsExtras || []).map(d => 'extra:' + d.nome)];
         const total = chEt.length + chDoc.length;
+        if (typeof m.itensAoSalvar !== 'number') m.itensAoSalvar = total;   // base: quantidade de itens quando o mês foi visto pela última vez
         if (total) m.pct = Math.round((chEt.filter(k => m.etapasMarcadas.includes(k)).length + chDoc.filter(k => m.docsMarcadas.includes(k)).length) / total * 100);
       }
     });
@@ -2168,7 +2180,7 @@ async function backupCompleto() {
     const json = JSON.stringify({ versao: 3, completo, exportadoEm: new Date().toISOString(), anoAtivo, relAssinatura: lsGet('relAssinatura') || '', exercicios, anexos: r.anexos, anexosFaltando: r.faltando, exerciciosIlegiveis: ilegiveis });
     const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
     const a = document.createElement('a');
-    if (!desk.op('salvarComo', `fechamentos_COMPLETO_${hojeISO()}${completo ? '' : '_INCOMPLETO'}.json`, json)) return;
+    if (!desk.op('salvarComo', `fechamentos_COMPLETO_${carimboBackup()}${completo ? '' : '_INCOMPLETO'}.json`, json)) return;
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     if (completo) { lsSet('ultimoBackup', new Date().toISOString()); document.getElementById('backupBanner').style.display = 'none'; }
     alert((completo ? '✅ Backup completo gerado. O arquivo foi salvo.' : '⚠ ATENÇÃO: o backup foi gerado, mas está INCOMPLETO.')
@@ -2186,10 +2198,17 @@ function ondeEstao(exercicios, faltando) {
   Object.entries(exercicios).forEach(([ano, d]) => Object.entries(d).forEach(([nome, e]) => (e.reunioes || []).forEach(r => (r.anexos || []).forEach(a => { if (f.has(a.id)) locais.add(`• ${nome} — reunião de ${fmtDataISO(r.data)}: ${a.nome}`); }))));
   return [...locais].slice(0, 15).join('\n');
 }
+// Guarda uma cópia do(s) exercício(s) antes de substituí-lo(s); se não conseguir, a operação é cancelada sem alterar nada
+function instantaneoAntes(anos, motivo) {
+  try { anos.forEach(a => desk.op('instantaneo', a, motivo)); return true; }
+  catch (e) { alert('⚠ Não foi possível guardar a cópia de segurança antes da alteração. Nada foi alterado.\n' + e.message); return false; }
+}
 async function importarCompleto(bkp) {
   const anos = Object.keys(bkp.exercicios).filter(a => /^\d{4}$/.test(a)).map(Number);
   if (!anos.length) throw new Error('O backup não tem nenhum exercício.');
   if (!confirm(`Importar backup COMPLETO com os exercícios ${anos.join(', ')}?\n\nOs dados desses anos serão substituídos.` + (bkp.completo ? '' : '\n\n⚠ Este backup está marcado como INCOMPLETO.'))) return;
+  save();   // grava o que está na tela, para a cópia de segurança refletir o estado atual
+  if (!instantaneoAntes(anos, 'importacao')) return;
   const anexos = Object.entries(bkp.anexos || {});
   if (anexos.length) await anexoDb();   // sem banco de anexos, para aqui sem alterar nada
   for (const [id, r] of anexos) { await putAnexo({ id, nome: r.nome, tipo: r.tipo, tam: r.tam, dados: r.dados }); anexoCache.delete(id); }
@@ -2197,6 +2216,7 @@ async function importarCompleto(bkp) {
   const prontos = {};
   anos.forEach(a => { prontos[a] = migrarDados(bkp.exercicios[a]); });
   for (const a of anos) {
+    desk.op('autorizarReducao', a);   // importar substitui o exercício de propósito (a cópia de segurança já foi feita)
     if (!lsSet(chaveAno(a), JSON.stringify(prontos[a]))) { mostrarAvisoArmazenamento(); throw new Error(`Não foi possível gravar o exercício ${a} neste navegador.`); }
     registrarAno(a);
   }
@@ -2364,7 +2384,13 @@ let avisouSalvar = false;
 function save() {
   if (!Object.keys(appData).length && !lsGet(chaveAno(anoAtivo))) return;
   registrarAno(anoAtivo);
-  const gravou = lsSet(chaveAno(anoAtivo), JSON.stringify(appData));
+  let gravou = lsSet(chaveAno(anoAtivo), JSON.stringify(appData));
+  if (!gravou && /^PERDA:/.test(desk.erro())) {   // a gravação reduziria muito os dados: pede confirmação
+    if (confirm('⚠ ' + desk.erro().replace(/^PERDA:\s*/, '') + '\n\nIsso só é normal ao excluir empresas, apagar ou importar dados. Se você não fez nada disso, CANCELE: os dados gravados continuam intactos e dá para voltar a uma versão anterior em Menu → Restaurar versão.\n\nGravar mesmo assim?')) {
+      desk.op('autorizarReducao', anoAtivo);
+      gravou = lsSet(chaveAno(anoAtivo), JSON.stringify(appData));
+    } else return false;
+  }
   if (!gravou) {
     mostrarAvisoArmazenamento();
     alert('⚠ NÃO foi gravado: ' + desk.erro());
@@ -2906,7 +2932,7 @@ function renderMonths(nome) {
           </span>
         </div>
         <div class="month-body">
-          <div class="deadline-row">${chipDoc}${chipFech}${seg(() => chipDono(nome, i))}${seg(() => chipPeriodo(appData[nome].info, i))}</div>
+          <div class="deadline-row">${chipDoc}${chipFech}${seg(() => chipNovosItens(nome, i))}${seg(() => chipDono(nome, i))}${seg(() => chipPeriodo(appData[nome].info, i))}</div>
           ${seg(() => faixaFases(nome, i))}
           <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:${m.pct}%;background:${pctColor}"></div></div><span class="progress-pct" style="color:${pctColor}">${m.pct}%</span></div>
           <div class="mc-grid">
@@ -2946,6 +2972,47 @@ function renderMonths(nome) {
   window.addEventListener('scroll', esconder, true);
 })();
 
+// Aviso no cartão: o cadastro ganhou itens depois da última edição do mês (o percentual muda, mas nada foi desmarcado)
+function chipNovosItens(nome, i) {
+  const m = appData[nome].meses[i];
+  if (m.status === 'Concluído' || typeof m.itensAoSalvar !== 'number') return '';
+  const tot = docsDoMes(nome, i).total + etapasDoMes(nome, i).length + (m.etapasExtras || []).length, n = tot - m.itensAoSalvar;
+  return n > 0 ? `<span class="deadline-chip deadline-future" title="O cadastro da empresa ganhou itens depois da última edição deste mês. O percentual mudou; nenhum item foi desmarcado.">＋ ${n} item(ns) novo(s) no cadastro</span>` : '';
+}
+// ---- Conferência depois de atualizar o app e restauração de versões ----
+function restaurarVersaoUI(ano, id) {
+  try { desk.op('restaurarVersao', ano, id); }
+  catch (e) { alert('Não foi possível restaurar: ' + e.message); return; }
+  alert('✅ Versão restaurada. O aplicativo vai recarregar os dados.');
+  location.reload();
+}
+function conferirAposAtualizacao(ano) {
+  try {
+    const r = desk.op('conferir', ano, JSON.stringify(appData));
+    if (r && !r.ok) {
+      const linhas = r.diffs.map(d => `• ${d.rotulo}: ${d.antes} → ${d.depois}`).join('\n');
+      if (confirm(`⚠ Conferência após a atualização — exercício ${ano}\n\nDepois da atualização há MENOS dados do que antes:\n${linhas}\n\nQuer restaurar a cópia de segurança feita antes da atualização?\n\nOK = restaurar a cópia · Cancelar = manter os dados atuais (a cópia continua guardada em Menu → Restaurar versão).`)) restaurarVersaoUI(ano, r.pasta);
+    }
+  } catch (e) { console.warn('Conferência:', e); }
+}
+function abrirVersoes() {
+  save();
+  document.getElementById('versoesAno').textContent = anoAtivo;
+  const lista = document.getElementById('versoesLista'); lista.innerHTML = '';
+  let v = [];
+  try { v = desk.op('versoes', anoAtivo) || []; } catch (e) { alert('Não foi possível listar as versões: ' + e.message); return; }
+  if (!v.length) lista.innerHTML = '<div style="font-size:13px;color:var(--text2)">Ainda não há versões anteriores guardadas para este exercício.</div>';
+  v.forEach(x => {
+    const r = x.resumo, b = document.createElement('button');
+    b.type = 'button'; b.className = 'ano-item';
+    b.innerHTML = `<b style="min-width:128px;font-size:12px">${escHtml(new Date(x.quando).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }))}</b><span>${escHtml(x.rotulo)}<br><small>${r.empresas} empresa(s) · ${r.mesesConcluidos} mês(es) concluído(s) · ${r.docsMarcados + r.etapasMarcadas} marcações · ${r.reunioes} reunião(ões)</small></span>`;
+    b.onclick = () => { if (confirm(`Restaurar a versão de ${new Date(x.quando).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })} do exercício ${anoAtivo}?\n\n${x.rotulo}\n${r.empresas} empresa(s) · ${r.mesesConcluidos} mês(es) concluído(s) · ${r.docsMarcados + r.etapasMarcadas} marcações\n\nAntes de restaurar, o aplicativo guarda uma cópia do estado atual, então dá para desfazer.`)) restaurarVersaoUI(anoAtivo, x.id); };
+    lista.appendChild(b);
+  });
+  document.getElementById('versoesModal').classList.add('open');
+}
+// AAAA-MM-DD_HH-mm (hora local): nomes de backup únicos, sem sobrescrever o do mesmo dia
+function carimboBackup() { const d = new Date(), z = n => String(n).padStart(2, '0'); return hojeISO() + '_' + z(d.getHours()) + '-' + z(d.getMinutes()); }
 function showList() {
   currentEmpresa = null;
   document.getElementById('view-list').style.display='block';
@@ -3001,6 +3068,23 @@ function rebuildEtapasAuto(p) {
   const srcs = desejadas.map(x => x.src);
   const linhas = () => [...builder.querySelectorAll('.etapa-row')];
   const valorDe = row => ((row.querySelector('input') || {}).value || '');
+
+  // 0) documento/banco renomeado ou reclassificado: a etapa automática dele continua na MESMA posição
+  const srcDe = o => o.startsWith('Extrato: ') ? 'banco:' + o.slice(9) : 'doc:' + o;
+  const rotuloDe = sc => sc.startsWith('banco:') ? `🏦 Conciliar: ${sc.slice(6)}` : `📥 Lançar: ${sc.slice(4)}`;
+  linhasDocs(p + 'DocsBuilder').forEach(x => {
+    const atual = (x.tipo === 'banco' ? 'banco:' : 'doc:') + x.nome;
+    const antes = x.row.dataset.srcPrev || (x.row.dataset.orig ? srcDe(x.row.dataset.orig) : '');
+    if (antes && antes !== atual) {
+      const et = linhas().find(r => r.dataset.src === antes);
+      if (et && !linhas().some(r => r.dataset.src === atual)) {
+        const inp = et.querySelector('input');
+        if (inp.value.trim() === rotuloDe(antes)) inp.value = rotuloDe(atual);   // só troca o texto se ainda for o padrão (nome editado à mão é respeitado)
+        et.dataset.src = atual;
+      }
+    }
+    x.row.dataset.srcPrev = atual;
+  });
 
   // 1) remove automáticas cujo banco/documento não existe mais
   linhas().forEach(row => { const sc = row.dataset.src; if (sc && !srcs.includes(sc)) row.remove(); });
@@ -3593,14 +3677,22 @@ function buildDocChecklist(nome, mesIdx) {
 }
 
 // Salva o estado atual dos checkboxes no appData ANTES de reconstruir a lista
+// Mantém as marcações de itens que não aparecem na tela (nome mudou, banco inativo no mês, item tirado do cadastro) e aplica as da tela
+function mesclarMarcas(antigas, exibidas, marcadas) {
+  const ex = new Set(exibidas);
+  return [...(antigas || []).filter(k => !ex.has(k)), ...marcadas];
+}
 function salvarMarcadasAtual() {
   if (!editTarget) return;
   const m = appData[editTarget.nome].meses[editTarget.mesIdx];
   const docItems = [...document.querySelectorAll('#fDocChecklist .doc-check-item')];
-  m.docsMarcadas = docItems
-    .filter(el => el.querySelector('input[type=checkbox]')?.checked)
-    .map(el => el.dataset.key);
-  m.docsDatas = lerDatasDocs();
+  m.docsMarcadas = mesclarMarcas(m.docsMarcadas, docItems.map(el => el.dataset.key), docItems.filter(el => el.querySelector('input[type=checkbox]')?.checked).map(el => el.dataset.key));
+  m.docsDatas = datasMescladas(m.docsDatas, docItems);
+}
+function datasMescladas(antigas, docItems) {
+  const ex = new Set(docItems.map(el => el.dataset.key)), out = {};
+  Object.keys(antigas || {}).forEach(k => { if (!ex.has(k)) out[k] = antigas[k]; });
+  return { ...out, ...lerDatasDocs() };
 }
 
 // Adicionar documento avulso no mês atual em edição
@@ -3696,9 +3788,8 @@ function buildChecklist(nome, mesIdx) {
 function salvarEtapasMarcadasAtual() {
   if (!editTarget) return;
   const m = appData[editTarget.nome].meses[editTarget.mesIdx];
-  m.etapasMarcadas = [...document.querySelectorAll('#fChecklist .checklist-item')]
-    .filter(el => el.querySelector('input')?.checked)
-    .map(el => el.dataset.key);
+  const its = [...document.querySelectorAll('#fChecklist .checklist-item')];
+  m.etapasMarcadas = mesclarMarcas(m.etapasMarcadas, its.map(el => el.dataset.key), its.filter(el => el.querySelector('input')?.checked).map(el => el.dataset.key));
 }
 
 // Adicionar etapa avulsa no mês atual em edição
@@ -3775,24 +3866,21 @@ async function saveModal() {
 
   // Salva docs marcados com chave estável (string)
   const docItems = [...document.querySelectorAll('#fDocChecklist .doc-check-item')];
-  m.docsMarcadas = docItems
-    .filter(el => el.querySelector('input[type=checkbox]')?.checked)
-    .map(el => el.dataset.key);
+  m.docsMarcadas = mesclarMarcas(m.docsMarcadas, docItems.map(el => el.dataset.key), docItems.filter(el => el.querySelector('input[type=checkbox]')?.checked).map(el => el.dataset.key));
 
   // Datas de recebimento por documento; a data geral do mês = a do último documento recebido
-  m.docsDatas = lerDatasDocs();
+  m.docsDatas = datasMescladas(m.docsDatas, docItems);
   const datasRecebidas = m.docsMarcadas.map(k => m.docsDatas[k]).filter(Boolean).sort();
   if (datasRecebidas.length) m.dataReceb = datasRecebidas[datasRecebidas.length - 1];
   else if (docItems.length) m.dataReceb = '';
 
   // Salva etapas marcadas com chave estável (texto da etapa)
   const etapaItems = [...document.querySelectorAll('#fChecklist .checklist-item')];
-  m.etapasMarcadas = etapaItems
-    .filter(el => el.querySelector('input')?.checked)
-    .map(el => el.dataset.key);
+  m.etapasMarcadas = mesclarMarcas(m.etapasMarcadas, etapaItems.map(el => el.dataset.key), etapaItems.filter(el => el.querySelector('input')?.checked).map(el => el.dataset.key));
 
   const { pct } = calcPctCombinado();
   m.pct = pct;
+  m.itensAoSalvar = docItems.length + etapaItems.length;   // base para avisar quando o cadastro ganhar itens depois
   salvarFasesMes(m, nome, mesIdx);
 
   m.etapasLiberadas = etapasLiberadaManual;
@@ -4054,6 +4142,7 @@ function confirmDeleteEmpresa(nome) {
 function executeDelete() {
   if (!deleteEmpresaTarget) return;
   delete appData[deleteEmpresaTarget];
+  desk.op('autorizarReducao', anoAtivo);   // excluir empresa é uma redução intencional
   save();
   document.getElementById('deleteModal').classList.remove('open');
   deleteEmpresaTarget = null;
@@ -4140,7 +4229,7 @@ async function exportarDados() {
   const blob = new Blob([json], {type:'application/json'});
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
-  if (!desk.op('salvarComo', `fechamentos_${anoAtivo}_backup_${hojeISO()}${p.anexosFaltando ? '_INCOMPLETO' : ''}.json`, json)) return;
+  if (!desk.op('salvarComo', `fechamentos_${anoAtivo}_backup_${carimboBackup()}${p.anexosFaltando ? '_INCOMPLETO' : ''}.json`, json)) return;
   setTimeout(() => URL.revokeObjectURL(url), 60000);
   if (p.anexosFaltando) { alert(`⚠ Backup INCOMPLETO: ${p.anexosFaltando.length} anexo(s) não foram encontrados neste navegador.`); return; }
   lsSet('ultimoBackup', new Date().toISOString());
@@ -4158,6 +4247,8 @@ function importarDados(evt) {
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Formato inválido');
       const anoDestino = /^\d{4}$/.test(anoBackup) ? parseInt(anoBackup) : anoAtivo;
       if (!confirm(`Importar backup do exercício ${anoDestino} com ${Object.keys(parsed).length} empresa(s)?\n\nOs dados de ${anoDestino} serão substituídos. Os outros exercícios não são alterados.`)) return;
+      save();   // grava o que está na tela, para a cópia de segurança refletir o estado atual
+      if (!instantaneoAntes([anoDestino], 'importacao')) return;
       let semAnexos = 0;
       if (anexosImp && typeof anexosImp === 'object') {
         for (const [id, r] of Object.entries(anexosImp)) {
@@ -4190,19 +4281,20 @@ function depoisDeTrocarDados() {
 function aplicarDadosNoAno(ano, dados) {
   save();                                   // guarda o exercício que estava aberto
   anoAtivo = ano; lsSet('anoAtual', String(ano));
-  appData = dados; registrarAno(ano); save();
+  appData = dados; registrarAno(ano); desk.op('autorizarReducao', ano); save();
   depoisDeTrocarDados();
 }
 function trocarAno(novo) {
   novo = parseInt(novo);
   if (!(novo >= 2000 && novo <= 2100)) return;
   if (novo === anoAtivo) { document.getElementById('anoModal').classList.remove('open'); return; }
-  const raw = lsGet(chaveAno(novo));
+  const raw = desk.op('carregarAno', novo);   // leitura que passa a valer como a versão aberta (conferência de alterações por fora)
   if (!raw) return;
   save();                                   // guarda o exercício que estava aberto
   anoAtivo = novo; lsSet('anoAtual', String(novo));
   appData = migrarDados(JSON.parse(raw));
   depoisDeTrocarDados();
+  conferirAposAtualizacao(novo);
 }
 // Cria um exercício novo: vazio, ou com o cadastro das empresas de outro ano (andamento zerado)
 function criarExercicio(ano, origemAno) {
@@ -4254,8 +4346,11 @@ function openApagarAno() {
 function executarApagarAno() {
   if (!document.getElementById('apagarConfirma').checked) { alert('Marque a caixa de confirmação para prosseguir.'); return; }
   const modo = document.querySelector('input[name="apagarModo"]:checked').value;
+  save();   // grava o que está na tela, para a cópia de segurança refletir o estado atual
+  if (!instantaneoAntes([anoAtivo], 'apagar')) return;
   if (modo === 'tudo') appData = {};
   else Object.keys(appData).forEach(nome => { appData[nome].meses = MESES.map((_, i) => ({ ...defaultMes(i) })); });
+  desk.op('autorizarReducao', anoAtivo);
   save();
   document.getElementById('apagarAnoModal').classList.remove('open');
   depoisDeTrocarDados();
@@ -4279,6 +4374,7 @@ function menuAcao(acao) {
   else if (acao === 'backup') abrirModalBackup();
   else if (acao === 'relatorios') abrirRelatorios();
   else if (acao === 'apagar') openApagarAno();
+  else if (acao === 'versoes') abrirVersoes();
 }
 document.addEventListener('click', e => { if (!e.target.closest('.menu-wrap')) fecharMenu(); });
 
@@ -4775,9 +4871,9 @@ async function limparBackupsAntigos(dir) {
   try {
     for await (const [nome, h] of dir.entries()) {
       if (!h || h.kind !== 'file') continue;
-      const m = /^fechamentos_(\d{4})_backup_(\d{4}-\d{2}-\d{2})\.json$/.exec(nome);
+      const m = /^fechamentos_(\d{4})_backup_(\d{4}-\d{2}-\d{2})(?:_(\d{2}-\d{2}))?\.json$/.exec(nome);   // com ou sem a hora no nome
       if (!m) continue;
-      (grupos[m[1]] = grupos[m[1]] || []).push({ nome, data: m[2] });
+      (grupos[m[1]] = grupos[m[1]] || []).push({ nome, data: m[2] + '_' + (m[3] || '00-00') });
     }
   } catch (e) { return 0; }
   let apagados = 0;
@@ -4796,7 +4892,7 @@ async function salvarBackupNaPasta(dir) {
     const p = await payloadComAnexos(ano);
     const n = (p.anexosFaltando || []).length;
     faltas += n;
-    const nome = `fechamentos_${ano}_backup_${hojeISO()}${n ? '_INCOMPLETO' : ''}.json`;
+    const nome = `fechamentos_${ano}_backup_${carimboBackup()}${n ? '_INCOMPLETO' : ''}.json`;
     const fh = await dir.getFileHandle(nome, { create: true });
     const w = await fh.createWritable();
     await w.write(JSON.stringify(p, null, 2));
@@ -5314,6 +5410,7 @@ function salvarFasesMes(m, nome, i) {
 atualizarBadgeAno();
 renderDashboard();
 renderTable();
+setTimeout(() => conferirAposAtualizacao(anoAtivo), 400);
 verificarBackupSemanal();
 setInterval(verificarBackupSemanal, 60*60*1000);
 if (!armazenamentoOk) mostrarAvisoArmazenamento();
