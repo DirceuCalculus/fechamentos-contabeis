@@ -1,7 +1,7 @@
 {
   "name": "fechamentos-contabeis",
   "productName": "Fechamentos Contabeis",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "description": "Controle de Fechamentos Contábeis",
   "author": "Departamento Contábil",
   "main": "main.js",

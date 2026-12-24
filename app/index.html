@@ -1099,6 +1099,62 @@
   .rel .an-tit { font-weight:700; color:#fff; margin:2px 0 4px; }
   .rel .an-txt { color:#dbe7f5; }
   .rel .an-grp { margin-left:10px; }
+  .et-painel { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .et-bloco { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .et-tit { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text3); margin-bottom: 8px; }
+  .et-tit small { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 4px; }
+  .et-botoes { display: flex; gap: 8px; flex-wrap: wrap; }
+  .et-botoes .add-etapa-btn { flex: 1 1 200px; justify-content: center; }
+  .et-modelo { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border2); font-size: 12px; color: var(--text2); }
+  .et-modelo select { flex: 1 1 160px; min-width: 0; }
+  .et-nova { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .et-nova .et-nome { grid-column: 1 / -1; }
+  .et-nova input, .et-nova select { width: 100%; min-width: 0; background: var(--bg); border: 1px solid var(--border2); border-radius: 7px; color: var(--text); padding: 8px 10px; font-size: 12px; font-family: 'Space Grotesk', sans-serif; }
+  .et-nova .et-add { grid-column: 1 / -1; justify-self: end; }
+  .et-dica { font-size: 11px; color: var(--text3); margin-top: 6px; }
+  .reu-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .reu-pchip { display: inline-flex; gap: 6px; align-items: center; background: var(--surface2); border: 1px solid var(--border2); border-radius: 999px; padding: 3px 6px 3px 11px; font-size: 12px; }
+  .reu-pchip small { color: var(--text3); }
+  .reu-pchip button { background: none; border: none; color: var(--red); cursor: pointer; font-size: 15px; line-height: 1; padding: 0 3px; }
+  .reu-painel { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .reu-pc { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.5; }
+  .reu-pc b { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--text3); margin-bottom: 4px; }
+  .base-row { display: grid; grid-template-columns: minmax(180px,1fr) 78px 150px 170px 54px 34px; gap: 8px; align-items: center; padding: 8px 10px; margin-bottom: 6px; background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; font-size: 13px; }
+  .base-row.nova { border-color: rgba(245,158,11,.45); }
+  .base-row select { background: var(--bg); border: 1px solid var(--border2); border-radius: 7px; color: var(--text); font-size: 12px; padding: 5px 6px; font-family: 'Space Grotesk', sans-serif; width: 100%; }
+  .base-row .nm { overflow-wrap: anywhere; }
+  .base-row .nm small { color: var(--amber); font-size: 10px; margin-left: 6px; }
+  .base-ren { display: flex; gap: 6px; margin: -2px 0 8px; }
+  .base-ren input { flex: 1; background: var(--bg); border: 1px solid var(--border2); border-radius: 7px; color: var(--text); padding: 6px 9px; font-size: 12px; font-family: 'Space Grotesk', sans-serif; }
+  .base-sug { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 7px 10px; margin-bottom: 5px; background: var(--amber-bg); border: 1px solid rgba(245,158,11,.3); border-radius: 8px; font-size: 12px; }
+  .base-sug button { background: var(--surface2); border: 1px solid var(--border2); color: var(--text); border-radius: 6px; padding: 3px 8px; font-size: 11px; cursor: pointer; font-family: 'Space Grotesk', sans-serif; }
+  @media (max-width: 760px) { .base-row { grid-template-columns: 1fr 1fr; } }
+  .col-toggle { background: var(--surface2); border: 1px solid var(--border2); color: var(--text2); border-radius: 6px; padding: 0 8px; font-size: 12px; cursor: pointer; margin-left: 6px; font-family: inherit; }
+  .etapa-fase-tag { font-size: 10px; font-weight: 700; color: var(--accent-text); background: var(--accent-bg); border: 1px solid rgba(90,168,240,.25); border-radius: 5px; padding: 2px 7px; white-space: nowrap; flex-shrink: 0; }
+  .bd-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .bd-novo { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 12px; margin-bottom: 14px; background: var(--surface); border: 1px dashed var(--border2); border-radius: 10px; }
+  .bd-novo input, .bd-novo select, .bd-toolbar select { background: var(--bg); border: 1px solid var(--border2); border-radius: 7px; color: var(--text); padding: 7px 10px; font-size: 12px; font-family: 'Space Grotesk', sans-serif; }
+  .bd-novo input[type=text] { flex: 1; min-width: 180px; }
+  .bd-row { display: grid; grid-template-columns: minmax(200px,1fr) 90px 160px 190px 74px; gap: 8px; align-items: center; padding: 8px 10px; margin-bottom: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; font-size: 13px; }
+  .bd-row.doc { grid-template-columns: minmax(200px,1fr) 100px 190px 74px; }
+  .bd-row.nova { border-color: rgba(245,158,11,.45); }
+  .bd-row select { background: var(--bg); border: 1px solid var(--border2); border-radius: 7px; color: var(--text); font-size: 12px; padding: 5px 6px; font-family: 'Space Grotesk', sans-serif; width: 100%; }
+  .bd-row .nm { overflow-wrap: anywhere; } .bd-row .nm small { color: var(--amber); font-size: 10px; margin-left: 6px; }
+  .bd-btn { background: var(--surface2); border: 1px solid var(--border2); color: var(--text2); border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer; font-family: 'Space Grotesk', sans-serif; }
+  .bd-btn.perigo { color: var(--red); border-color: rgba(248,113,113,.3); }
+  .bd-modelo { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .bd-modelo .topo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .bd-modelo .corpo { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .bd-modelo .lista { columns: 2; column-gap: 18px; max-height: 40vh; overflow: auto; margin-top: 8px; }
+  .bd-modelo .lista label { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; padding: 3px 0; break-inside: avoid; cursor: pointer; }
+  .pk-row { display: flex; gap: 10px; align-items: center; padding: 7px 10px; margin-bottom: 5px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; font-size: 13px; cursor: pointer; }
+  .pk-row.ja { opacity: .5; cursor: default; }
+  .pk-row small { color: var(--text3); margin-left: auto; white-space: nowrap; }
+  .enc-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11px; padding-top: 6px; margin-top: 2px; border-top: 1px solid var(--border); flex-shrink: 0; }
+  .enc-btn { background: var(--accent-bg); border: 1px solid rgba(90,168,240,.4); color: var(--accent-text); border-radius: 6px; padding: 3px 9px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: 'Space Grotesk', sans-serif; }
+  .enc-ok { color: var(--green); font-weight: 700; }
+  .enc-desf { background: none; border: none; color: var(--text3); text-decoration: underline; cursor: pointer; font-size: 10px; font-family: inherit; }
+  @media (max-width: 760px) { .bd-row, .bd-row.doc { grid-template-columns: 1fr 1fr; } .bd-modelo .lista { columns: 1; } }
 </style>
 </head>
 <body>
@@ -1118,6 +1174,7 @@
   <div class="tabs-left">
     <div class="tab active" onclick="showTab('dashboard')">📈 Dashboard</div>
     <div class="tab" onclick="showTab('empresas')">🏢 Empresas</div>
+    <div class="tab" onclick="showTab('banco')">🗄 Banco de Dados</div>
     <div class="tab" onclick="showTab('alertas')">🔔 Alertas</div>
   </div>
   <div class="tabs-right">
@@ -1237,7 +1294,7 @@
             <tr>
               <th>Empresa</th>
               <th>Prioridade</th>
-              <th title="Periodicidade contratada. O acompanhamento é sempre mensal.">Periodicidade contratada</th>
+              <th title="Frequência de acompanhamento: a sua rotina interna de trabalho. O encerramento do período contábil é outro campo.">Frequência de acompanhamento</th>
               <th>Meses Concluídos</th>
               <th>Progresso</th>
               <th>Status Atual</th>
@@ -1274,6 +1331,18 @@
   </div>
 
   <!-- ALERTAS -->
+  <!-- BANCO DE DADOS -->
+  <div id="tab-banco" class="section">
+    <div class="dash-toolbar">
+      <div class="dash-seg">
+        <button type="button" id="bdBtnDocs" onclick="setBancoAba('docs')">📄 Documentos</button>
+        <button type="button" id="bdBtnEtapas" class="ativo" onclick="setBancoAba('etapas')">🧩 Etapas</button>
+      </div>
+    </div>
+    <div id="bancoDocs" style="display:none"></div>
+    <div id="bancoEtapas"></div>
+  </div>
+
   <div id="tab-alertas" class="section">
     <div id="alertsContent"></div>
   </div>
@@ -1387,6 +1456,14 @@
     <!-- Status e data de conclusão são calculados automaticamente e aparecem só no card do mês -->
     <input type="hidden" id="fStatus">
     <input type="hidden" id="fDataConclusao">
+    <div class="form-group" id="fEncGrupo" style="display:none">
+      <label class="form-label">🔒 Encerramento</label>
+      <div class="form-row">
+        <div id="fEncPerWrap"><div style="font-size:11px;color:var(--text3);margin-bottom:3px">Encerramento do período</div><input type="date" class="form-control" id="fEncPeriodo" style="color-scheme:dark"></div>
+        <div id="fEncExWrap"><div style="font-size:11px;color:var(--text3);margin-bottom:3px" id="fEncExRot">Encerramento do exercício</div><input type="date" class="form-control" id="fEncExercicio" style="color-scheme:dark"></div>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-top:4px">Data em que o encerramento foi feito. Vazio = ainda não encerrado. Também dá para encerrar com o botão do cartão do mês.</div>
+    </div>
     <div class="form-group">
       <label class="form-label">Pendências</label>
       <input type="text" class="form-control" id="fPendencias" placeholder="Deixe em branco se não houver pendência">
@@ -1436,19 +1513,25 @@
       <label class="form-label">Nome da Empresa</label>
       <input type="text" class="form-control" id="newNome" placeholder="Ex: Empresa XYZ">
     </div>
-    <div class="form-group">
-      <label class="form-label">🧾 CNPJ</label>
-      <input type="text" class="form-control" id="newCnpj" placeholder="00.000.000/0000-00" inputmode="numeric" autocomplete="off" maxlength="18" oninput="mascaraCnpj(this)">
-    </div>
     <div class="form-row">
+      <div>
+        <div class="form-group">
+          <label class="form-label">Responsável</label>
+          <input type="text" class="form-control" id="newResp" placeholder="Nome">
+        </div>
       <div class="form-group">
-        <label class="form-label">Responsável</label>
-        <input type="text" class="form-control" id="newResp" placeholder="Nome">
+        <label class="form-label">🧾 CNPJ</label>
+        <input type="text" class="form-control" id="newCnpj" placeholder="00.000.000/0000-00" inputmode="numeric" autocomplete="off" maxlength="18" oninput="mascaraCnpj(this)">
+      </div>
       </div>
       <div class="form-group">
-        <label class="form-label">Periodicidade contratada</label>
+        <label class="form-label" title="Com que frequência você pretende trabalhar e atualizar o balanço desta empresa. Só organiza a sua rotina.">Frequência de Acompanhamento</label>
         <select class="form-control" id="newPeriod">
           <option>Mensal</option><option>Bimestral</option><option>Trimestral</option><option>Semestral</option><option>Anual</option>
+        </select>
+        <label class="form-label" style="margin-top:10px" title="Período em que o balanço é oficialmente encerrado e apresentado. Define os meses de fechamento e os avisos de encerramento.">Encerramento do Período</label>
+        <select class="form-control" id="newEncerr">
+          <option value="">— a definir —</option><option value="Trimestral">Trimestral</option><option value="Anual">Anual</option>
         </select>
       </div>
     </div>
@@ -1500,24 +1583,41 @@
       <input type="text" class="form-control" id="newObs" placeholder="Ex: Balanço de Análise">
     </div>
     <div class="form-group">
-      <label class="form-label">📂 Documentos da Empresa <span style="color:var(--text3);font-weight:400;text-transform:none">(cada item vira checklist no mês e gera uma etapa automática: banco → conciliação; demais → lançamento)</span></label>
-      <div class="bancos-section">
+      <label class="form-label">📂 Documentos da Empresa <button type="button" class="col-toggle" onclick="alternarSecao(this)" title="Minimizar / maximizar">▾</button> <span style="color:var(--text3);font-weight:400;text-transform:none">(cada item vira checklist no mês e gera uma etapa automática: banco → conciliação; demais → lançamento)</span></label>
+      <div class="bancos-section sec-corpo">
         <div id="newDocsBuilder"></div>
         <button type="button" class="add-etapa-btn" style="margin-top:4px" onclick="addDocRow('newDocsBuilder')">＋ Adicionar documento</button>
+        <button type="button" class="add-etapa-btn" style="margin-top:4px;border-color:rgba(90,168,240,.3);color:#8cc4fa" onclick="abrirPicker('docs','newDocsBuilder')">🗄 Adicionar documento do Banco de Dados</button>
       </div>
     </div>
     <div class="form-group">
-      <label class="form-label">Etapas do Fechamento <span style="color:var(--text3);font-weight:400;text-transform:none">(bancos e documentos geram etapas automáticas — você pode renomeá-las)</span></label>
-      <div class="etapas-builder" id="newEtapasBuilder"></div>
-      <div class="etapas-toolbar">
-        <button type="button" class="add-etapa-btn" onclick="addEtapaRow('newEtapasBuilder')">＋ Adicionar ao final</button>
-        <button type="button" class="add-etapa-btn" style="border-color:rgba(90,168,240,.3);color:#8cc4fa" onclick="openImportEtapas('newEtapasBuilder')">📥 Importar de outra empresa</button>
-      </div>
-      <div class="add-etapa-pos-row">
-        <span style="font-size:11px;color:var(--text3);white-space:nowrap">Inserir após etapa nº</span>
-        <input type="number" id="newPosNum" min="0" placeholder="0" style="width:54px">
-        <input type="text" id="newPosTexto" placeholder="Texto da nova etapa…">
-        <button type="button" class="btn-xs" onclick="addEtapaNaPosicao('newEtapasBuilder','newPosNum','newPosTexto')">Inserir</button>
+      <label class="form-label">Etapas do Fechamento <button type="button" class="col-toggle" onclick="alternarSecao(this)" title="Minimizar / maximizar">▾</button> <span style="color:var(--text3);font-weight:400;text-transform:none">(bancos e documentos geram etapas automáticas — você pode renomeá-las; a fase de cada etapa é definida no Banco de Dados)</span></label>
+      <div class="sec-corpo">
+        <div class="etapas-builder" id="newEtapasBuilder"></div>
+        <div class="et-painel">
+          <div class="et-bloco">
+            <div class="et-tit">➕ Adicionar etapas que já existem</div>
+            <div class="et-botoes">
+              <button type="button" class="add-etapa-btn" style="border-color:rgba(90,168,240,.3);color:#8cc4fa" onclick="abrirPicker('etapas','newEtapasBuilder')">🗄 Escolher no Banco de Dados</button>
+              <button type="button" class="add-etapa-btn" style="border-color:rgba(90,168,240,.3);color:#8cc4fa" onclick="openImportEtapas('newEtapasBuilder')">📥 Importar de outra empresa</button>
+            </div>
+        <div class="et-modelo"><span>Ou aplicar um modelo completo:</span>
+          <select id="newModeloSel" class="doc-tipo-sel" title="Modelo de etapas"></select>
+          <button type="button" class="add-etapa-btn" style="border-color:rgba(90,168,240,.3);color:#8cc4fa" onclick="aplicarModelo('newEtapasBuilder','newModeloSel')">🧩 Aplicar modelo</button>
+        </div>
+          </div>
+          <div class="et-bloco">
+            <div class="et-tit">✨ Criar etapa nova <small>(entra também no Banco de Dados)</small></div>
+            <div class="et-nova">
+              <input type="text" class="et-nome" id="newNovaTexto" placeholder="Nome da nova etapa…">
+              <select id="newNovaFase" title="Tipo (fase) da nova etapa"></select>
+              <select id="newNovaNivel" title="Nível da nova etapa"></select>
+              <input type="number" id="newNovaPos" min="0" placeholder="Após a etapa nº (vazio = no fim)" title="Posição: depois de qual etapa; vazio coloca no fim; 0 coloca no início">
+              <button type="button" class="btn-xs et-add" onclick="addEtapaNova('new')">＋ Adicionar etapa</button>
+            </div>
+            <div class="et-dica">O tipo (fase) é escolhido agora e só pode ser mudado depois no Banco de Dados.</div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="btn-row">
@@ -1536,20 +1636,26 @@
       <input type="text" class="form-control" id="eeNome" placeholder="Nome da empresa">
     </div>
     <div class="form-row">
+      <div>
+        <div class="form-group">
+          <label class="form-label">Responsável</label>
+          <input type="text" class="form-control" id="eeResp" placeholder="Nome do responsável">
+        </div>
       <div class="form-group">
-        <label class="form-label">Responsável</label>
-        <input type="text" class="form-control" id="eeResp" placeholder="Nome do responsável">
+        <label class="form-label">🧾 CNPJ</label>
+        <input type="text" class="form-control" id="eeCnpj" placeholder="00.000.000/0000-00" inputmode="numeric" autocomplete="off" maxlength="18" oninput="mascaraCnpj(this)">
+      </div>
       </div>
       <div class="form-group">
-        <label class="form-label">Periodicidade contratada</label>
+        <label class="form-label" title="Com que frequência você pretende trabalhar e atualizar o balanço desta empresa. Só organiza a sua rotina.">Frequência de Acompanhamento</label>
         <select class="form-control" id="eePeriod">
           <option>Mensal</option><option>Bimestral</option><option>Trimestral</option><option>Semestral</option><option>Anual</option>
         </select>
+        <label class="form-label" style="margin-top:10px" title="Período em que o balanço é oficialmente encerrado e apresentado. Define os meses de fechamento e os avisos de encerramento.">Encerramento do Período</label>
+        <select class="form-control" id="eeEncerr">
+          <option value="">— a definir —</option><option value="Trimestral">Trimestral</option><option value="Anual">Anual</option>
+        </select>
       </div>
-    </div>
-    <div class="form-group">
-      <label class="form-label">🧾 CNPJ</label>
-      <input type="text" class="form-control" id="eeCnpj" placeholder="00.000.000/0000-00" inputmode="numeric" autocomplete="off" maxlength="18" oninput="mascaraCnpj(this)">
     </div>
     <div class="form-group">
       <label class="form-label">📅 Início da Escrituração Contábil <span style="color:var(--text3);font-weight:400;text-transform:none">(a partir de quando o balanço será feito)</span></label>
@@ -1599,24 +1705,37 @@
       </div>
     </div>
     <div class="form-group">
-      <label class="form-label">📂 Documentos da Empresa <span style="color:var(--text3);font-weight:400;text-transform:none">(cada item vira checklist no mês e gera uma etapa automática: banco → conciliação; demais → lançamento)</span></label>
-      <div class="bancos-section">
+      <label class="form-label">📂 Documentos da Empresa <button type="button" class="col-toggle" onclick="alternarSecao(this)" title="Minimizar / maximizar">▾</button> <span style="color:var(--text3);font-weight:400;text-transform:none">(cada item vira checklist no mês e gera uma etapa automática: banco → conciliação; demais → lançamento)</span></label>
+      <div class="bancos-section sec-corpo">
         <div id="eeDocsBuilder"></div>
         <button type="button" class="add-etapa-btn" style="margin-top:4px" onclick="addDocRow('eeDocsBuilder')">＋ Adicionar documento</button>
+        <button type="button" class="add-etapa-btn" style="margin-top:4px;border-color:rgba(90,168,240,.3);color:#8cc4fa" onclick="abrirPicker('docs','eeDocsBuilder')">🗄 Adicionar documento do Banco de Dados</button>
       </div>
     </div>
     <div class="form-group">
-      <label class="form-label">Etapas do Fechamento <span style="color:var(--text3);font-weight:400;text-transform:none">(bancos e documentos geram etapas automáticas — você pode renomeá-las)</span></label>
-      <div class="etapas-builder" id="eeEtapasBuilder"></div>
-      <div class="etapas-toolbar">
-        <button type="button" class="add-etapa-btn" onclick="addEtapaRow('eeEtapasBuilder')">＋ Adicionar ao final</button>
-        <button type="button" class="add-etapa-btn" style="border-color:rgba(90,168,240,.3);color:#8cc4fa" onclick="openImportEtapas('eeEtapasBuilder')">📥 Importar de outra empresa</button>
-      </div>
-      <div class="add-etapa-pos-row">
-        <span style="font-size:11px;color:var(--text3);white-space:nowrap">Inserir após etapa nº</span>
-        <input type="number" id="eePosNum" min="0" placeholder="0" style="width:54px">
-        <input type="text" id="eePosTexto" placeholder="Texto da nova etapa…">
-        <button type="button" class="btn-xs" onclick="addEtapaNaPosicao('eeEtapasBuilder','eePosNum','eePosTexto')">Inserir</button>
+      <label class="form-label">Etapas do Fechamento <button type="button" class="col-toggle" onclick="alternarSecao(this)" title="Minimizar / maximizar">▾</button> <span style="color:var(--text3);font-weight:400;text-transform:none">(bancos e documentos geram etapas automáticas — você pode renomeá-las; a fase de cada etapa é definida no Banco de Dados)</span></label>
+      <div class="sec-corpo">
+        <div class="etapas-builder" id="eeEtapasBuilder"></div>
+        <div class="et-painel">
+          <div class="et-bloco">
+            <div class="et-tit">➕ Adicionar etapas que já existem</div>
+            <div class="et-botoes">
+              <button type="button" class="add-etapa-btn" style="border-color:rgba(90,168,240,.3);color:#8cc4fa" onclick="abrirPicker('etapas','eeEtapasBuilder')">🗄 Escolher no Banco de Dados</button>
+              <button type="button" class="add-etapa-btn" style="border-color:rgba(90,168,240,.3);color:#8cc4fa" onclick="openImportEtapas('eeEtapasBuilder')">📥 Importar de outra empresa</button>
+            </div>
+          </div>
+          <div class="et-bloco">
+            <div class="et-tit">✨ Criar etapa nova <small>(entra também no Banco de Dados)</small></div>
+            <div class="et-nova">
+              <input type="text" class="et-nome" id="eeNovaTexto" placeholder="Nome da nova etapa…">
+              <select id="eeNovaFase" title="Tipo (fase) da nova etapa"></select>
+              <select id="eeNovaNivel" title="Nível da nova etapa"></select>
+              <input type="number" id="eeNovaPos" min="0" placeholder="Após a etapa nº (vazio = no fim)" title="Posição: depois de qual etapa; vazio coloca no fim; 0 coloca no início">
+              <button type="button" class="btn-xs et-add" onclick="addEtapaNova('ee')">＋ Adicionar etapa</button>
+            </div>
+            <div class="et-dica">O tipo (fase) é escolhido agora e só pode ser mudado depois no Banco de Dados.</div>
+          </div>
+        </div>
       </div>
     </div>
     <div id="eeRenameWrap" style="display:none">
@@ -1659,6 +1778,19 @@
       <button class="btn btn-save" onclick="criarExercicioUI()">Criar e abrir</button>
     </div>
     <div class="btn-row"><button class="btn btn-cancel" onclick="document.getElementById('anoModal').classList.remove('open')">Fechar</button></div>
+  </div>
+</div>
+
+<!-- MODAL SELETOR (etapas e documentos do Banco de Dados) -->
+<div class="modal-overlay" id="pickerModal">
+  <div class="modal" style="max-width:780px">
+    <div class="modal-title" id="pickerTitulo"></div>
+    <div class="bd-toolbar" id="pickerFiltros"></div>
+    <div id="pickerLista" style="max-height:46vh;overflow:auto"></div>
+    <div class="btn-row">
+      <button class="btn btn-cancel" onclick="document.getElementById('pickerModal').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-save" onclick="pickerConfirmar()">Adicionar selecionados</button>
+    </div>
   </div>
 </div>
 
@@ -1802,18 +1934,44 @@
         <input type="date" class="form-control" id="reuData" style="color-scheme:dark">
       </div>
     </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Horário</label>
+        <input type="time" class="form-control" id="reuHora" style="color-scheme:dark">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Status</label>
+        <select class="form-control" id="reuStatus"><option value="agendada">📅 Agendada</option><option value="realizada">✅ Realizada</option><option value="cancelada">⛔ Cancelada</option></select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">👥 Participantes</label>
+      <div id="reuPartLista" class="reu-chips"></div>
+      <div class="reu-prow"><input type="text" class="form-control" id="reuPartNome" placeholder="Nome de um participante" onkeydown="if (event.key === 'Enter') { event.preventDefault(); reuAddPart(); }"><select class="form-control" id="reuPartLado" style="flex:0 0 140px"><option value="cliente">Cliente</option><option value="escritorio">Escritório</option><option value="">Outro</option></select><button type="button" class="reu-mini" onclick="reuAddPart()">＋ Adicionar</button></div>
+      <div style="font-size:11px;color:var(--text3);margin-top:4px">Adicione uma pessoa de cada vez (Enter também adiciona). Para tirar, clique no ×.</div>
+    </div>
     <div class="form-group">
       <label class="form-label">Título (opcional)</label>
       <input type="text" class="form-control" id="reuTit" placeholder="Ex: Análise dos resultados do trimestre">
     </div>
     <div class="form-group">
-      <label class="form-label">✅ Pontos da reunião e melhorias</label>
+      <label class="form-label">📋 Pauta e pontos da reunião</label>
       <div id="reuPontos"></div>
       <div class="reu-prow"><select class="form-control" id="reuNovoTipo" style="flex:0 0 190px" title="Tipo do ponto"><option value="abordar">📌 Ponto a abordar</option><option value="abordado">🗣 Abordado na reunião</option><option value="melhoria">🚀 Melhoria</option></select><input type="text" class="form-control" id="reuNovoPonto" placeholder="Descreva o ponto (Enter para adicionar)" onkeydown="if(event.key==='Enter'){event.preventDefault();reuAddPonto();}"><button type="button" class="reu-mini" onclick="reuAddPonto()">＋ Adicionar</button></div>
     </div>
     <div class="form-group">
-      <label class="form-label">💡 Insights e observações</label>
-      <textarea class="form-control" id="reuInsights" rows="5" placeholder="O que foi percebido, decidido ou combinado na análise..."></textarea>
+      <label class="form-label">📌 Tarefas e pendências desta reunião</label>
+      <div id="reuTarefas"></div>
+      <div class="reu-prow"><input type="text" class="form-control" id="reuNovaTarefa" placeholder="Nova tarefa…"><input type="text" class="form-control" id="reuNovaResp" placeholder="Responsável" style="flex:0 0 150px"><input type="date" class="form-control" id="reuNovaPrazo" style="flex:0 0 150px;color-scheme:dark" title="Prazo"><button type="button" class="reu-mini" onclick="reuAddTarefa()">＋ Adicionar</button></div>
+      <div style="font-size:11px;color:var(--text3);margin-top:4px">Dica: em um ponto da pauta, o botão "→ tarefa" transforma o assunto em tarefa.</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">💬 O que foi discutido (insights e observações)</label>
+      <textarea class="form-control" id="reuInsights" rows="5" placeholder="O que foi discutido, percebido ou combinado na reunião..."></textarea>
+      <label class="form-label" style="margin-top:10px">✅ Decisões tomadas</label>
+      <textarea class="form-control" id="reuDecisoes" rows="3" placeholder="Decisões tomadas na reunião..."></textarea>
+      <label class="form-label" style="margin-top:10px">🧭 Orientações repassadas</label>
+      <textarea class="form-control" id="reuOrient" rows="3" placeholder="Orientações dadas ao cliente ou à equipe..."></textarea>
       <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);margin-top:8px;cursor:pointer"><input type="checkbox" id="reuRel" checked style="accent-color:var(--accent)"> Mostrar esta reunião no relatório de controle</label>
     </div>
     <div class="form-group">
@@ -1951,13 +2109,70 @@ function normalizarPonto(x) {   // só "a abordar" é marcável; ao marcar vira 
   if (tipo === 'abordar' && x.feito) tipo = 'abordado';
   return { id: x.id || novoId('p'), texto: String(x.texto || ''), tipo, feito: tipo === 'abordado' };
 }
+function normalizarParticipantes(p) {   // aceita a lista nova ou o texto antigo ("Nome (cliente); Nome (escritório)")
+  const lerLado = t => { const m = /\(([^)]*)\)\s*$/.exec(t); if (!m) return { nome: t.trim(), lado: '' }; const k = normTxt(m[1]); const lado = k.startsWith('client') ? 'cliente' : k.startsWith('escrit') ? 'escritorio' : ''; return lado ? { nome: t.replace(/\([^)]*\)\s*$/, '').trim(), lado } : { nome: t.trim(), lado: '' }; };
+  let arr = p;
+  if (!Array.isArray(p)) arr = String(p || '').replace(/\)\s+(?=[A-Za-zÀ-ú])/g, ');').split(/[;\n]+/).flatMap(x => x.includes(',') ? x.split(',') : [x]);
+  return arr.map(x => x && typeof x === 'object' ? { nome: String(x.nome || '').trim(), lado: ['cliente', 'escritorio'].includes(x.lado) ? x.lado : '' } : lerLado(String(x))).filter(x => x.nome);
+}
+function participantesTxt(r) { return (r.participantes || []).map(x => x.nome + (x.lado ? ` (${x.lado === 'cliente' ? 'cliente' : 'escritório'})` : '')).join(', '); }
+function renderReuPart() {
+  document.getElementById('reuPartLista').innerHTML = reuEdit.dados.participantes.map((x, i) => `<span class="reu-pchip">${escHtml(x.nome)}${x.lado ? `<small>${x.lado === 'cliente' ? 'cliente' : 'escritório'}</small>` : ''}<button type="button" title="Remover" onclick="reuEdit.dados.participantes.splice(${i}, 1); renderReuPart()">×</button></span>`).join('') || '<span style="font-size:12px;color:var(--text3)">Nenhum participante adicionado.</span>';
+}
+function reuAddPart() {
+  const n = document.getElementById('reuPartNome').value.trim(); if (!n) { document.getElementById('reuPartNome').focus(); return; }
+  reuEdit.dados.participantes.push({ nome: n, lado: document.getElementById('reuPartLado').value });
+  document.getElementById('reuPartNome').value = ''; renderReuPart(); document.getElementById('reuPartNome').focus();
+}
+function normalizarTarefa(t) { return { id: t.id || novoId('t'), texto: String(t.texto || ''), responsavel: String(t.responsavel || ''), prazo: /^\d{4}-\d{2}-\d{2}$/.test(t.prazo || '') ? t.prazo : '', feita: !!t.feita }; }
 function normalizarReuniao(r) {
   const data = /^\d{4}-\d{2}-\d{2}$/.test(r.data || '') ? r.data : '';
   let mes = parseInt(r.mes); if (!(mes >= 0 && mes <= 11)) mes = data ? parseInt(data.slice(5, 7)) - 1 : 0;
   return { ...r, id: r.id || novoId('r'), mes, data, titulo: String(r.titulo || ''), insights: String(r.insights || ''), noRelatorio: r.noRelatorio !== false,
+    hora: /^\d{2}:\d{2}$/.test(r.hora || '') ? r.hora : '', participantes: normalizarParticipantes(r.participantes), decisoes: String(r.decisoes || ''), orientacoes: String(r.orientacoes || ''),
+    status: ['agendada', 'realizada', 'cancelada'].includes(r.status) ? r.status : (data && data > hojeISO() ? 'agendada' : 'realizada'),
+    tarefas: (Array.isArray(r.tarefas) ? r.tarefas : []).filter(x => x && typeof x === 'object').map(normalizarTarefa),
     pontos: (Array.isArray(r.pontos) ? r.pontos : []).filter(x => x && typeof x === 'object').map(normalizarPonto),
     anexos: (Array.isArray(r.anexos) ? r.anexos : []).filter(a => a && a.id).map(a => ({ id: String(a.id), nome: String(a.nome || 'arquivo'), tipo: a.tipo || '', tam: a.tam || 0 })) };
 }
+// ---- BASE DE ETAPAS e NÍVEIS (entrega do mês · fechamento do período · encerramento do exercício) ----
+// Etapa sem classificação continua valendo como "entrega do mês" (igual ao comportamento anterior).
+let _cad = null;
+function cad() {
+  if (!_cad) {
+    try { _cad = JSON.parse(lsGet('cadastros') || '{}') || {}; } catch (e) { _cad = {}; }
+    if (!Array.isArray(_cad.etapasBase)) _cad.etapasBase = [];
+  }
+  return _cad;
+}
+function cadSalvar() { return lsSet('cadastros', JSON.stringify(cad())); }
+const NIVEIS = { mes: 'Entrega do mês', periodo: 'Fechamento do período', exercicio: 'Encerramento do exercício' };
+const NIVEL_ORDEM = { mes: 0, periodo: 1, exercicio: 2 };
+const ENCERRAMENTOS = { Trimestral: i => i % 3 === 2, Anual: i => i === 11 };   // meses (0-11) em que o período contábil é encerrado
+function baseDaEtapa(info, t) {   // entrada da base ligada à etapa da empresa: pelo vínculo (nome próprio) ou pelo nome igual
+  const meta = (info.etapasMeta || {})[t], lista = cad().etapasBase;
+  if (meta && meta.baseId) return lista.find(x => x.id === meta.baseId) || null;
+  return lista.find(x => x.nome === t) || null;
+}
+function nivelDaEtapa(info, t) {
+  if (etapaAutoInfo(info, t)) return 'mes';
+  const b = baseDaEtapa(info, t);
+  return b && NIVEL_ORDEM[b.nivel] !== undefined ? b.nivel : 'mes';
+}
+function faseExplicita(info, t) {   // fase escolhida por você (na empresa ou na base); vazio = o programa deduz pelo nome
+  const meta = (info.etapasMeta || {})[t];
+  if (meta && meta.fase) return meta.fase;
+  const b = baseDaEtapa(info, t);
+  return b && b.fase ? b.fase : null;
+}
+function mesFechaPeriodo(info, i) {   // meses em que o período contábil é encerrado (campo "Encerramento do Período"); a definir: todo mês, como antes
+  const f = ENCERRAMENTOS[info.encerramento];
+  return f ? f(i) : true;
+}
+function nomePeriodo(info, i) { return info.encerramento === 'Anual' ? 'exercício' : `${Math.floor(i / 3) + 1}º trimestre`; }
+const dataIsoOk = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
+function nivelVisivelNoMes(info, nivel, i) { return nivel === 'mes' || (nivel === 'periodo' && mesFechaPeriodo(info, i)) || (nivel === 'exercicio' && i === 11); }
+
 function migrarDados(data) {
   const MESES_M = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 
@@ -2029,7 +2244,7 @@ function migrarDados(data) {
 
       // Mês concluído = tudo concluído: etapas e documentos criados depois também ficam marcados
       if (m.status === 'Concluído') {
-        const etapasMes = etapasPadrao.filter(t => etapaAtivaM(t, mesIdx));
+        const etapasMes = etapasPadrao.filter(t => etapaAtivaM(t, mesIdx) && nivelVisivelNoMes(empresa.info, nivelDaEtapa(empresa.info, t), mesIdx));
         etapasMes.forEach(t => { if (!m.etapasMarcadas.includes(t)) m.etapasMarcadas.push(t); });
         (m.etapasExtras || []).forEach(t => { if (!m.etapasMarcadas.includes('extra:' + t)) m.etapasMarcadas.push('extra:' + t); });
         const chavesDocs = [
@@ -2044,7 +2259,7 @@ function migrarDados(data) {
 
       // Percentual sempre coerente com o cadastro atual (documentos + etapas), quando já existem marcações no mês
       if (m.docsMarcadas.length || m.etapasMarcadas.length) {
-        const etMes = etapasPadrao.filter(t => etapaAtivaM(t, mesIdx));
+        const etMes = etapasPadrao.filter(t => etapaAtivaM(t, mesIdx) && nivelVisivelNoMes(empresa.info, nivelDaEtapa(empresa.info, t), mesIdx));
         const chEt  = [...etMes, ...(m.etapasExtras || []).map(t => 'extra:' + t)];
         const chDoc = [...docsMes.map(d => 'base:' + d.nome), ...bancos.filter(b => bancoAtivoM(b, mesIdx)).map(b => 'base:Extrato: ' + b.nome), ...(m.docsExtras || []).map(d => 'extra:' + d.nome)];
         const total = chEt.length + chDoc.length;
@@ -2177,7 +2392,7 @@ async function backupCompleto() {
     }
     const r = await coletarAnexos(ids);
     const completo = !r.faltando.length && !ilegiveis.length;
-    const json = JSON.stringify({ versao: 3, completo, exportadoEm: new Date().toISOString(), anoAtivo, relAssinatura: lsGet('relAssinatura') || '', exercicios, anexos: r.anexos, anexosFaltando: r.faltando, exerciciosIlegiveis: ilegiveis });
+    const json = JSON.stringify({ versao: 3, completo, exportadoEm: new Date().toISOString(), anoAtivo, relAssinatura: lsGet('relAssinatura') || '', cadastros: cad(), exercicios, anexos: r.anexos, anexosFaltando: r.faltando, exerciciosIlegiveis: ilegiveis });
     const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
     const a = document.createElement('a');
     if (!desk.op('salvarComo', `fechamentos_COMPLETO_${carimboBackup()}${completo ? '' : '_INCOMPLETO'}.json`, json)) return;
@@ -2213,6 +2428,7 @@ async function importarCompleto(bkp) {
   if (anexos.length) await anexoDb();   // sem banco de anexos, para aqui sem alterar nada
   for (const [id, r] of anexos) { await putAnexo({ id, nome: r.nome, tipo: r.tipo, tam: r.tam, dados: r.dados }); anexoCache.delete(id); }
   save();
+  if (bkp.cadastros && Array.isArray(bkp.cadastros.etapasBase)) { _cad = bkp.cadastros; cadSalvar(); }   // a base de etapas volta antes da migração dos meses
   const prontos = {};
   anos.forEach(a => { prontos[a] = migrarDados(bkp.exercicios[a]); });
   for (const a of anos) {
@@ -2483,10 +2699,11 @@ function showTab(t) {
   document.querySelectorAll('.tab').forEach(s=>s.classList.remove('active'));
   document.getElementById('tab-'+t).classList.add('active');
   const tabs = document.querySelectorAll('.tab');
-  const map = {dashboard:0, empresas:1, alertas:2};
+  const map = {dashboard:0, empresas:1, banco:2, alertas:3};
   tabs[map[t]].classList.add('active');
   if (t==='dashboard') renderDashboard();
   if (t==='empresas') renderTable();
+  if (t==='banco') renderBanco();
   if (t==='alertas') renderAlertas();
 }
 
@@ -2828,7 +3045,7 @@ function renderTable() {
           ${e.info.cnpj ? `<div class="empresa-resp mono" style="font-size:11px;color:var(--text3);white-space:nowrap">${escHtml(e.info.cnpj)}</div>` : ''}
         </td>
         <td>${getPrioBadge(prio)}</td>
-        <td><span class="empresa-period">${e.info.periodicidade}</span></td>
+        <td><span class="empresa-period">${e.info.periodicidade}</span><div style="font-size:10px;color:var(--text3);margin-top:3px">🔒 Encerramento: ${escHtml(e.info.encerramento || 'a definir')}</div></td>
         <td style="font-weight:600;color:var(--green)">${s.concluidos} / ${s.nAtivos}</td>
         <td>
           <div class="progress-wrap">
@@ -2932,7 +3149,7 @@ function renderMonths(nome) {
           </span>
         </div>
         <div class="month-body">
-          <div class="deadline-row">${chipDoc}${chipFech}${seg(() => chipNovosItens(nome, i))}${seg(() => chipDono(nome, i))}${seg(() => chipPeriodo(appData[nome].info, i))}</div>
+          <div class="deadline-row">${chipDoc}${chipFech}${seg(() => chipFaixas(nome, i))}${seg(() => chipNovosItens(nome, i))}${seg(() => chipDono(nome, i))}${seg(() => chipPeriodo(appData[nome].info, i))}</div>
           ${seg(() => faixaFases(nome, i))}
           <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:${m.pct}%;background:${pctColor}"></div></div><span class="progress-pct" style="color:${pctColor}">${m.pct}%</span></div>
           <div class="mc-grid">
@@ -2941,6 +3158,7 @@ function renderMonths(nome) {
             <div class="mc-cell" style="grid-column:1 / -1"><div class="mc-lbl">Pendências</div><div class="mc-val" style="color:var(--amber)" title="${esc(m.pendencias||'')}">${esc(m.pendencias)||'—'}</div></div>
           </div>
           <div class="mc-steps">${stepsHTML}</div>
+          ${seg(() => blocoEncerramento(nome, i))}
           <button class="month-edit-btn" data-nome="${escHtml(nome)}" onclick="openEdit(this.dataset.nome,${i})">✏ Editar fechamento</button>
         </div>
       </div>`;
@@ -2972,6 +3190,21 @@ function renderMonths(nome) {
   window.addEventListener('scroll', esconder, true);
 })();
 
+// Andamento de cada faixa do mês: entrega do mês, fechamento do período, encerramento do exercício
+function faixasDoMes(nome, i) {
+  const e = appData[nome], info = e.info, m = e.meses[i], marc = m.etapasMarcadas || [], concl = m.status === 'Concluído';
+  const out = { mes: { t: 0, d: 0 }, periodo: { t: 0, d: 0 }, exercicio: { t: 0, d: 0 } };
+  const d = docsDoMes(nome, i); out.mes.t += d.total; out.mes.d += concl ? d.total : d.done;
+  etapasDoMes(nome, i).forEach(t => { const n = nivelDaEtapa(info, t); out[n].t++; if (concl || marc.includes(t)) out[n].d++; });
+  (m.etapasExtras || []).forEach(t => { out.mes.t++; if (concl || marc.includes('extra:' + t)) out.mes.d++; });
+  return out;
+}
+function chipFaixas(nome, i) {
+  const f = faixasDoMes(nome, i);
+  if (!f.periodo.t && !f.exercicio.t) return '';
+  const chip = (rot, x, tip) => x.t ? `<span class="deadline-chip ${x.d === x.t ? 'deadline-ok' : 'deadline-future'}" title="${tip}">${x.d === x.t ? '✓' : '◔'} ${rot} ${x.d}/${x.t}</span>` : '';
+  return chip('Entrega', f.mes, 'Entrega do mês') + chip('Período', f.periodo, 'Fechamento do período') + chip('Exercício', f.exercicio, 'Encerramento do exercício');
+}
 // Aviso no cartão: o cadastro ganhou itens depois da última edição do mês (o percentual muda, mas nada foi desmarcado)
 function chipNovosItens(nome, i) {
   const m = appData[nome].meses[i];
@@ -2979,6 +3212,504 @@ function chipNovosItens(nome, i) {
   const tot = docsDoMes(nome, i).total + etapasDoMes(nome, i).length + (m.etapasExtras || []).length, n = tot - m.itensAoSalvar;
   return n > 0 ? `<span class="deadline-chip deadline-future" title="O cadastro da empresa ganhou itens depois da última edição deste mês. O percentual mudou; nenhum item foi desmarcado.">＋ ${n} item(ns) novo(s) no cadastro</span>` : '';
 }
+// ---- BASE DE ETAPAS: tela de classificação ----
+function garantirBase() {   // uma entrada da base para cada etapa manual que as empresas já têm
+  const lista = cad().etapasBase; let novo = false;
+  Object.values(appData).forEach(emp => (emp.info.etapas || []).forEach(t => {
+    if (etapaAutoInfo(emp.info, t) || baseDaEtapa(emp.info, t)) return;
+    lista.push({ id: novoId('eb'), nome: t, fase: null, nivel: 'mes', revisada: false, padrao: false }); novo = true;
+  }));
+  if (novo) cadSalvar();
+}
+function empresasDaBase(entry) { return Object.keys(appData).filter(n => (appData[n].info.etapas || []).some(t => baseDaEtapa(appData[n].info, t) === entry)); }
+function similaridade(a, b) {   // coeficiente de Dice sobre pares de letras (0 a 1)
+  const par = t => { t = normTxt(t).replace(/[^a-z0-9 ]/g, ''); const r = new Map(); for (let i = 0; i < t.length - 1; i++) { const p = t.slice(i, i + 2); r.set(p, (r.get(p) || 0) + 1); } return r; };
+  const A = par(a), B = par(b); let inter = 0, ta = 0, tb = 0;
+  A.forEach((n, p) => { ta += n; if (B.has(p)) inter += Math.min(n, B.get(p)); }); B.forEach(n => { tb += n; });
+  return ta + tb ? 2 * inter / (ta + tb) : 0;
+}
+function previaRenomeacao(entry) {
+  let n = 0, proprios = 0, meses = 0;
+  Object.values(appData).forEach(emp => {
+    const info = emp.info, meta = info.etapasMeta || {}, tem = (info.etapas || []).includes(entry.nome);
+    if (tem && !(meta[entry.nome] && meta[entry.nome].baseId && meta[entry.nome].baseId !== entry.id)) { n++; meses += emp.meses.filter(m => (m.etapasMarcadas || []).includes(entry.nome)).length; }
+    else if ((info.etapas || []).some(t => meta[t] && meta[t].baseId === entry.id && t !== entry.nome)) proprios++;
+  });
+  return { n, proprios, meses };
+}
+function renomearEtapaBase(entry, novo) {   // vale para as empresas do exercício aberto que ainda usam o nome da base
+  const velho = entry.nome, destino = cad().etapasBase.find(x => x.nome === novo && x !== entry);
+  Object.values(appData).forEach(emp => {
+    const info = emp.info, meta = info.etapasMeta || {}, i = (info.etapas || []).indexOf(velho);
+    if (i === -1 || (meta[velho] && meta[velho].baseId && meta[velho].baseId !== entry.id)) return;
+    const j = info.etapas.indexOf(novo);   // quem já tem as duas fica com uma só, na posição da que vinha primeiro
+    if (j === -1) info.etapas[i] = novo; else if (i < j) { info.etapas[i] = novo; info.etapas.splice(j, 1); } else info.etapas.splice(i, 1);
+    if (meta[velho]) { if (!meta[novo]) meta[novo] = meta[velho]; delete meta[velho]; }
+    emp.meses.forEach(m => remapearEtapa(m, velho, novo));
+  });
+  if (destino) { destino.fase = destino.fase || entry.fase; cad().etapasBase = cad().etapasBase.filter(x => x !== entry); (cad().modelos || []).forEach(m => { m.etapas = [...new Set(m.etapas.map(x => x === entry.id ? destino.id : x))]; }); Object.values(appData).forEach(emp => Object.values(emp.info.etapasMeta || {}).forEach(m => { if (m.baseId === entry.id) m.baseId = destino.id; })); }
+  else entry.nome = novo;
+  cadSalvar(); migrarDados(appData); save();
+}
+
+// ---- BANCO DE DADOS: documentos, etapas e modelos ----
+let bancoAba = 'etapas', bancoVisao = 'etapas', modeloAberto = null, infoEdicaoAtual = null;
+const bancoFiltro = { q: '', fase: '', nivel: '', status: '' }, bancoFiltroDoc = { q: '', tipo: '' };
+const REGIMES = ['Simples Nacional', 'Lucro Presumido', 'Lucro Real'];
+function rotuloFase(k) { const f = FASES.find(x => x.k === k); return f ? f.curto : 'Revisão'; }
+function rotuloFaseEtapa(texto) {
+  const info = infoEdicaoAtual || {};
+  return rotuloFase(faseExplicita(info, texto) || faseAuto(texto, info) || 'rev');
+}
+function registrarEtapasNaBase(info) {   // etapa nova de uma empresa entra sozinha no Banco de Dados
+  const c = cad(); let novo = false;
+  (info.etapas || []).forEach(t => { if (etapaAutoInfo(info, t) || baseDaEtapa(info, t)) return; c.etapasBase.push({ id: novoId('eb'), nome: t, fase: null, nivel: 'mes', revisada: false }); novo = true; });
+  if (novo) cadSalvar();
+}
+function garantirDocsBase() {
+  const c = cad(); if (!Array.isArray(c.documentosBase)) c.documentosBase = [];
+  const tem = n => c.documentosBase.some(x => normTxt(x.nome) === normTxt(n)); let novo = false;
+  Object.values(appData).forEach(emp => {
+    (emp.info.docs || []).forEach(d => { if (d.nome && !tem(d.nome)) { c.documentosBase.push({ id: novoId('db'), nome: d.nome, tipo: catDocNormal(d.tipo || 'fiscal') }); novo = true; } });
+    (emp.info.bancos || []).forEach(b => { if (b.nome && !tem(b.nome)) { c.documentosBase.push({ id: novoId('db'), nome: b.nome, tipo: 'banco' }); novo = true; } });
+  });
+  return novo;
+}
+function garantirModelos() {
+  const c = cad(); if (Array.isArray(c.modelos) && c.modelos.length) return false;
+  const marcadas = c.etapasBase.filter(e => e.padrao).map(e => e.id), ids = marcadas.length ? marcadas : c.etapasBase.filter(e => e.revisada).map(e => e.id);
+  c.modelos = REGIMES.map(r => ({ id: novoId('m'), nome: r, regime: r, etapas: [...ids] }));
+  return true;
+}
+function montarBancos() {   // na primeira vez, monta o Banco a partir do que as empresas já têm
+  const c = cad(); let mudou = false;
+  if (!c.etapasMontadas) { if (!c.etapasBase.length) garantirBase(); c.etapasMontadas = true; mudou = true; }
+  if (!c.docsMontados) { garantirDocsBase(); c.docsMontados = true; mudou = true; }
+  if (garantirModelos()) mudou = true;
+  if (mudou) cadSalvar();
+}
+function setBancoAba(a) { bancoAba = a; renderBanco(); }
+function setBancoVisao(v) { bancoVisao = v; renderBanco(); }
+function renderBanco() {
+  montarBancos();
+  document.getElementById('bdBtnDocs').classList.toggle('ativo', bancoAba === 'docs');
+  document.getElementById('bdBtnEtapas').classList.toggle('ativo', bancoAba === 'etapas');
+  document.getElementById('bancoDocs').style.display = bancoAba === 'docs' ? '' : 'none';
+  document.getElementById('bancoEtapas').style.display = bancoAba === 'etapas' ? '' : 'none';
+  if (bancoAba === 'docs') renderBancoDocs(); else renderBancoEtapas();
+}
+const optsFase = sel => `<option value="">Automática pelo nome</option>${FASES.map(f => `<option value="${f.k}" ${sel === f.k ? 'selected' : ''}>${f.curto}</option>`).join('')}`;
+const optsNivel = sel => Object.keys(NIVEIS).map(k => `<option value="${k}" ${sel === k ? 'selected' : ''}>${NIVEIS[k]}</option>`).join('');
+
+// ----- Documentos -----
+function usoDoc(d) { return Object.keys(appData).filter(n => { const i = appData[n].info; return (i.docs || []).some(x => normTxt(x.nome) === normTxt(d.nome)) || (d.tipo === 'banco' && (i.bancos || []).some(b => normTxt(b.nome) === normTxt(d.nome))); }); }
+function renderBancoDocs() {
+  const box = document.getElementById('bancoDocs');
+  box.innerHTML = `<div class="bd-toolbar">
+      <input type="text" class="search-input" placeholder="🔍 Buscar documento..." value="${escHtml(bancoFiltroDoc.q)}" oninput="bancoFiltroDoc.q=this.value;renderBdListaDocs()">
+      <select class="filter-select" onchange="bancoFiltroDoc.tipo=this.value;renderBdListaDocs()"><option value="">Todos os tipos</option>${CATEGORIAS_DOC.map(c => `<option value="${c.v}" ${bancoFiltroDoc.tipo === c.v ? 'selected' : ''}>${c.l}</option>`).join('')}</select>
+      <button type="button" class="add-etapa-btn" onclick="bdBuscarDocs()" title="Traz para o Banco os documentos que as empresas já têm e ainda não estão nele">↻ Buscar nas empresas</button>
+    </div>
+    <div class="bd-novo"><input type="text" id="bdDocNome" placeholder="Nome do novo documento (qualquer natureza)…"><select id="bdDocTipo">${CATEGORIAS_DOC.map(c => `<option value="${c.v}">${c.l}</option>`).join('')}</select><button type="button" class="btn btn-save" style="padding:7px 14px;font-size:12px" onclick="bdAddDoc()">＋ Adicionar ao Banco</button></div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:10px">Os documentos do Banco podem ser usados na criação e na edição das empresas (botão "Adicionar documento do Banco de Dados"). Renomear ou juntar documentos vale para todas as empresas que os usam (só no exercício aberto), com a etapa automática e os recebimentos acompanhando. Excluir do Banco não altera as empresas.</div>
+    <div id="bdSugDocs"></div>
+    <div id="bdListaDocs"></div>`;
+  renderBdListaDocs();
+}
+function renderBdListaDocs() {
+  const lista = document.getElementById('bdListaDocs'); if (!lista) return;
+  const q = normTxt(bancoFiltroDoc.q), docs = cad().documentosBase.filter(d => (!q || normTxt(d.nome).includes(q)) && (!bancoFiltroDoc.tipo || d.tipo === bancoFiltroDoc.tipo))
+    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const sug = document.getElementById('bdSugDocs'); if (sug) {   // nomes parecidos: sugere juntar
+    sug.innerHTML = '';
+    if (!bancoFiltroDoc.q && !bancoFiltroDoc.tipo) {
+      const todos = cad().documentosBase.filter(d => usoDoc(d).length), pares = [];
+      for (let i = 0; i < todos.length; i++) for (let j = i + 1; j < todos.length; j++) { if ((todos[i].tipo === 'banco') !== (todos[j].tipo === 'banco')) continue; const r = similaridade(todos[i].nome, todos[j].nome); if (r >= 0.82) pares.push([r, todos[i], todos[j]]); }
+      pares.sort((a, b) => b[0] - a[0]).slice(0, 6).forEach(([r, a, b]) => {
+        const dv = document.createElement('div'); dv.className = 'base-sug';
+        dv.innerHTML = `<span>Nomes parecidos (${Math.round(r * 100)}%): <b>${escHtml(a.nome)}</b> e <b>${escHtml(b.nome)}</b></span><button type="button" onclick="bdDocJuntar('${a.id}','${b.id}')">Manter o 1º</button><button type="button" onclick="bdDocJuntar('${b.id}','${a.id}')">Manter o 2º</button>`;
+        sug.appendChild(dv);
+      });
+    }
+  }
+  lista.innerHTML = docs.map(d => `<div class="bd-row doc"><span class="nm" id="bdDocNm_${d.id}">${escHtml(d.nome)}</span>
+      <span style="color:var(--text2);font-size:12px" title="${escHtml(usoDoc(d).join(', '))}">${usoDoc(d).length} empresa(s)</span>
+      <select onchange="bdDocTipo('${d.id}',this.value)">${CATEGORIAS_DOC.map(c => `<option value="${c.v}" ${d.tipo === c.v ? 'selected' : ''}>${c.l}</option>`).join('')}</select>
+      <span style="display:flex;gap:6px"><button type="button" class="bd-btn" title="Renomear" onclick="bdDocRenomear('${d.id}')">✏</button><button type="button" class="bd-btn perigo" title="Excluir do Banco" onclick="bdDocExcluir('${d.id}')">🗑</button></span></div>`).join('')
+    || '<div style="font-size:13px;color:var(--text2);padding:10px">Nenhum documento encontrado.</div>';
+}
+function bdAddDoc() {
+  const nome = document.getElementById('bdDocNome').value.trim(), tipo = document.getElementById('bdDocTipo').value;
+  if (!nome) { document.getElementById('bdDocNome').focus(); return; }
+  if (cad().documentosBase.some(d => normTxt(d.nome) === normTxt(nome))) { alert('Esse documento já existe no Banco.'); return; }
+  cad().documentosBase.push({ id: novoId('db'), nome, tipo }); cadSalvar(); renderBancoDocs();
+}
+function bdDocTipo(id, v) { const d = cad().documentosBase.find(x => x.id === id); if (d) { d.tipo = v; cadSalvar(); } }
+// ----- juntar e renomear documentos em todas as empresas (exercício aberto) -----
+function etapaAutoDe(info, tipo, ref) { return (info.etapas || []).find(t => { const a = etapaAutoInfo(info, t); return a && a.tipo === tipo && a.ref === ref; }); }
+function previaDoc(entry) {
+  let n = 0, meses = 0, ambas = 0;
+  Object.values(appData).forEach(emp => {
+    const lista = entry.tipo === 'banco' ? (emp.info.bancos || []) : (emp.info.docs || []);
+    if (!lista.some(x => x.nome === entry.nome)) return;
+    n++; const chave = 'base:' + (entry.tipo === 'banco' ? 'Extrato: ' : '') + entry.nome;
+    meses += emp.meses.filter(m => (m.docsMarcadas || []).includes(chave)).length;
+  });
+  return { n, meses };
+}
+function aplicarNomeDoc(emp, tipoBanco, velho, novo) {   // uma empresa: renomeia ou une, mantendo o item no lugar em que estava
+  const info = emp.info, lista = tipoBanco ? (info.bancos = info.bancos || []) : (info.docs = info.docs || []);
+  const iV = lista.findIndex(x => x.nome === velho); if (iV === -1) return false;
+  const iN = lista.findIndex(x => x.nome === novo), pref = tipoBanco ? 'Extrato: ' : '', tp = tipoBanco ? 'banco' : 'doc';
+  const rotulo = r => tipoBanco ? `🏦 Conciliar: ${r}` : `📥 Lançar: ${r}`;
+  const eV = etapaAutoDe(info, tp, velho), eN = etapaAutoDe(info, tp, novo);
+  let eFinal = eN || null;
+  if (iN === -1) {   // só tinha o antigo: renomeia no mesmo lugar
+    lista[iV].nome = novo;
+    if (eV) {
+      eFinal = eV === rotulo(velho) ? rotulo(novo) : eV;
+      const k = info.etapas.indexOf(eV); if (k !== -1) info.etapas[k] = eFinal;
+      info.etapasAuto = (info.etapasAuto || []).map(a => a.texto === eV && a.tipo === tp ? { ...a, texto: eFinal, ref: novo } : a);
+      if (info.etapasMeta && info.etapasMeta[eV] && eFinal !== eV) { info.etapasMeta[eFinal] = info.etapasMeta[eV]; delete info.etapasMeta[eV]; }
+    }
+  } else {   // tinha os dois: fica um só, na posição do que vinha primeiro
+    const mantido = lista[iN];
+    if (iV < iN) { lista[iV] = mantido; lista.splice(iN, 1); } else lista.splice(iV, 1);
+    if (eV && eN) {
+      const pV = info.etapas.indexOf(eV), pN = info.etapas.indexOf(eN);
+      if (pV !== -1 && pN !== -1) { if (pV < pN) { info.etapas[pV] = eN; info.etapas.splice(pN, 1); } else info.etapas.splice(pV, 1); }
+      info.etapasAuto = (info.etapasAuto || []).filter(a => a.texto !== eV);
+    } else if (eV && !eN) {   // só o antigo tinha a etapa: passa a ser a do documento mantido
+      const nova = eV === rotulo(velho) ? rotulo(novo) : eV, k = info.etapas.indexOf(eV); if (k !== -1) info.etapas[k] = nova;
+      info.etapasAuto = (info.etapasAuto || []).map(a => a.texto === eV && a.tipo === tp ? { ...a, texto: nova, ref: novo } : a); eFinal = nova;
+    }
+  }
+  emp.meses.forEach(m => { remapearDoc(m, pref + velho, pref + novo); if (eV && eFinal && eV !== eFinal) remapearEtapa(m, eV, eFinal); });
+  return true;
+}
+function renomearDocBase(entry, novo) {   // renomeia (ou une com outro documento do Banco) em todas as empresas do exercício aberto
+  const velho = entry.nome, banco = entry.tipo === 'banco', destino = cad().documentosBase.find(x => x !== entry && normTxt(x.nome) === normTxt(novo));
+  if (destino) novo = destino.nome;
+  Object.values(appData).forEach(emp => aplicarNomeDoc(emp, banco, velho, novo));
+  if (destino) cad().documentosBase = cad().documentosBase.filter(x => x !== entry); else entry.nome = novo;
+  cadSalvar(); migrarDados(appData); save();
+}
+function bdDocJuntar(manterId, sairId) {
+  const m = cad().documentosBase.find(x => x.id === manterId), x = cad().documentosBase.find(y => y.id === sairId); if (!m || !x) return;
+  if ((m.tipo === 'banco') !== (x.tipo === 'banco')) { alert('Banco só pode ser juntado com banco, e documento com documento.'); return; }
+  const p = previaDoc(x);
+  if (!confirm(`Juntar "${x.nome}" em "${m.nome}"?\n\n${p.n} empresa(s) usam "${x.nome}" (${p.meses} mês(es) com documento recebido, que acompanham o novo nome). Empresas que já têm os dois ficam com um só, na posição do que vinha primeiro, e as etapas automáticas e as marcações são unidas.\nSó vale para o exercício aberto (${anoAtivo}).\n\nFaça um backup antes se ainda não fez.`)) return;
+  renomearDocBase(x, m.nome);
+  if (currentEmpresa) renderMonths(currentEmpresa);
+  renderBancoDocs();
+}
+function bdDocRenomear(id) {
+  const d = cad().documentosBase.find(x => x.id === id), el = document.getElementById('bdDocNm_' + id); if (!d || !el) return;
+  el.innerHTML = `<input type="text" id="bdDocIn_${id}" value="${escHtml(d.nome)}" style="width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:5px 8px;font-size:13px"><button type="button" class="bd-btn" style="margin-top:4px" onclick="bdDocSalvarNome('${id}')">Salvar nome</button>`;
+}
+function bdDocSalvarNome(id) {
+  const d = cad().documentosBase.find(x => x.id === id), v = (document.getElementById('bdDocIn_' + id).value || '').trim(); if (!d || !v || v === d.nome) { renderBdListaDocs(); return; }
+  const outro = cad().documentosBase.find(x => x !== d && normTxt(x.nome) === normTxt(v));
+  if (outro) { bdDocJuntar(outro.id, d.id); return; }   // nome que já existe no Banco = juntar
+  const p = previaDoc(d);
+  if (!confirm(`Renomear "${d.nome}" para "${v}"?\n\nVale para ${p.n} empresa(s) (${p.meses} mês(es) com documento recebido acompanham o novo nome; a etapa automática também é renomeada).\nSó vale para o exercício aberto (${anoAtivo}).\n\nFaça um backup antes se ainda não fez.`)) return;
+  renomearDocBase(d, v);
+  if (currentEmpresa) renderMonths(currentEmpresa);
+  renderBancoDocs();
+}
+function bdDocExcluir(id) {
+  const d = cad().documentosBase.find(x => x.id === id); if (!d) return;
+  if (!confirm(`Excluir "${d.nome}" do Banco de Dados?\n\nAs ${usoDoc(d).length} empresa(s) que já usam este documento não mudam.`)) return;
+  cad().documentosBase = cad().documentosBase.filter(x => x !== d); cadSalvar(); renderBdListaDocs();
+}
+function bdBuscarDocs() { const n = garantirDocsBase(); if (n) cadSalvar(); renderBancoDocs(); alert(n ? 'Documentos das empresas trazidos para o Banco.' : 'Nada novo: todos os documentos das empresas já estão no Banco.'); }
+
+// ----- Etapas -----
+function renderBancoEtapas() {
+  const box = document.getElementById('bancoEtapas');
+  const seg = `<div class="dash-seg" style="margin-bottom:12px"><button type="button" class="${bancoVisao === 'etapas' ? 'ativo' : ''}" onclick="setBancoVisao('etapas')">🧩 Etapas</button><button type="button" class="${bancoVisao === 'modelos' ? 'ativo' : ''}" onclick="setBancoVisao('modelos')">📚 Modelos</button></div>`;
+  if (bancoVisao === 'modelos') { box.innerHTML = seg + '<div id="bdModelos"></div>'; renderBdModelos(); return; }
+  box.innerHTML = seg + `<div class="bd-toolbar">
+      <input type="text" class="search-input" placeholder="🔍 Buscar etapa..." value="${escHtml(bancoFiltro.q)}" oninput="bancoFiltro.q=this.value;renderBdListaEtapas()">
+      <select class="filter-select" onchange="bancoFiltro.fase=this.value;renderBdListaEtapas()"><option value="">Todas as fases</option><option value="auto" ${bancoFiltro.fase === 'auto' ? 'selected' : ''}>Automática pelo nome</option>${FASES.map(f => `<option value="${f.k}" ${bancoFiltro.fase === f.k ? 'selected' : ''}>${f.curto}</option>`).join('')}</select>
+      <select class="filter-select" onchange="bancoFiltro.nivel=this.value;renderBdListaEtapas()"><option value="">Todos os níveis</option>${optsNivel(bancoFiltro.nivel)}</select>
+      <select class="filter-select" onchange="bancoFiltro.status=this.value;renderBdListaEtapas()"><option value="">Todas</option><option value="nova" ${bancoFiltro.status === 'nova' ? 'selected' : ''}>Sem revisar</option><option value="semuso" ${bancoFiltro.status === 'semuso' ? 'selected' : ''}>Sem uso nas empresas</option></select>
+      <button type="button" class="add-etapa-btn" onclick="bdBuscarEtapas()" title="Traz para o Banco as etapas que as empresas já têm e ainda não estão nele">↻ Buscar nas empresas</button>
+    </div>
+    <div class="bd-novo"><input type="text" id="bdEtNome" placeholder="Nome da nova etapa…"><select id="bdEtFase">${FASES.map(f => `<option value="${f.k}">${f.curto}</option>`).join('')}</select><select id="bdEtNivel">${optsNivel('mes')}</select><button type="button" class="btn btn-save" style="padding:7px 14px;font-size:12px" onclick="bdAddEtapa()">＋ Adicionar ao Banco</button></div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:10px">A <b>fase</b> e o <b>nível</b> valem para todas as empresas que usam a etapa. Etapa sem nível especial é "Entrega do mês". "Fechamento do período" só aparece nos meses de encerramento da empresa; "Encerramento do exercício" só em dezembro. Renomear vale para as empresas que ainda usam o nome do Banco, só no exercício aberto.</div>
+    <div id="bdResumoEtapas" style="font-size:12px;color:var(--text2);margin-bottom:6px"></div>
+    <div id="bdSugestoes"></div>
+    <div id="bdListaEtapas"></div>`;
+  renderBdListaEtapas();
+}
+function renderBdListaEtapas() {
+  const lista = document.getElementById('bdListaEtapas'); if (!lista) return;
+  const q = normTxt(bancoFiltro.q), todas = cad().etapasBase;
+  const itens = todas.filter(e => {
+    if (q && !normTxt(e.nome).includes(q)) return false;
+    if (bancoFiltro.fase === 'auto' ? !!e.fase === true : (bancoFiltro.fase && e.fase !== bancoFiltro.fase)) return false;
+    if (bancoFiltro.nivel && e.nivel !== bancoFiltro.nivel) return false;
+    if (bancoFiltro.status === 'nova' && e.revisada) return false;
+    if (bancoFiltro.status === 'semuso' && empresasDaBase(e).length) return false;
+    return true;
+  }).sort((a, b) => (a.revisada - b.revisada) || empresasDaBase(b).length - empresasDaBase(a).length || a.nome.localeCompare(b.nome, 'pt-BR'));
+  document.getElementById('bdResumoEtapas').textContent = `${itens.length} de ${todas.length} etapa(s) no Banco · ${todas.filter(e => !e.revisada).length} sem revisar (em laranja) · ${Object.keys(appData).length} empresa(s) no exercício ${anoAtivo}.`;
+  lista.innerHTML = itens.map(e => { const n = empresasDaBase(e).length, inf = rotuloFase(faseAuto(e.nome, {}) || 'rev');
+    return `<div class="bd-row${e.revisada ? '' : ' nova'}"><span class="nm" id="bdEtNm_${e.id}">${escHtml(e.nome)}${e.revisada ? '' : '<small>sem revisar</small>'}</span>
+      <span style="color:var(--text2);font-size:12px" title="${escHtml(empresasDaBase(e).join(', '))}">${n} empresa(s)</span>
+      <select onchange="bdEtMudar('${e.id}','fase',this.value)"><option value="">Automática (${inf})</option>${FASES.map(f => `<option value="${f.k}" ${e.fase === f.k ? 'selected' : ''}>${f.curto}</option>`).join('')}</select>
+      <select onchange="bdEtMudar('${e.id}','nivel',this.value)">${optsNivel(e.nivel)}</select>
+      <span style="display:flex;gap:6px"><button type="button" class="bd-btn" title="Renomear em todas as empresas" onclick="bdEtRenomear('${e.id}')">✏</button><button type="button" class="bd-btn perigo" title="Excluir do Banco" onclick="bdEtExcluir('${e.id}')">🗑</button></span></div>`; }).join('')
+    || '<div style="font-size:13px;color:var(--text2);padding:10px">Nenhuma etapa encontrada com esses filtros.</div>';
+  const sug = document.getElementById('bdSugestoes'); sug.innerHTML = '';
+  if (!bancoFiltro.q && !bancoFiltro.fase && !bancoFiltro.nivel && !bancoFiltro.status) {   // nomes parecidos: sugere juntar
+    const usadas = todas.filter(e => empresasDaBase(e).length), pares = [];
+    for (let i = 0; i < usadas.length; i++) for (let j = i + 1; j < usadas.length; j++) { const r = similaridade(usadas[i].nome, usadas[j].nome); if (r >= 0.82) pares.push([r, usadas[i], usadas[j]]); }
+    pares.sort((a, b) => b[0] - a[0]).slice(0, 6).forEach(([r, a, b]) => {
+      const d = document.createElement('div'); d.className = 'base-sug';
+      d.innerHTML = `<span>Nomes parecidos (${Math.round(r * 100)}%): <b>${escHtml(a.nome)}</b> e <b>${escHtml(b.nome)}</b></span><button type="button" onclick="bdJuntar('${a.id}','${b.id}')">Manter o 1º</button><button type="button" onclick="bdJuntar('${b.id}','${a.id}')">Manter o 2º</button>`;
+      sug.appendChild(d);
+    });
+  }
+}
+function bdEtMudar(id, campo, valor) {
+  const e = cad().etapasBase.find(x => x.id === id); if (!e) return;
+  if (campo === 'fase') e.fase = valor || null; else e.nivel = valor;
+  e.revisada = true; cadSalvar();
+  if (campo === 'nivel') { migrarDados(appData); save(); }   // a visão de cada mês muda com o nível
+  if (currentEmpresa) renderMonths(currentEmpresa);
+  renderBdListaEtapas();
+}
+function bdAddEtapa() {
+  const nome = document.getElementById('bdEtNome').value.trim(), fase = document.getElementById('bdEtFase').value, nivel = document.getElementById('bdEtNivel').value;
+  if (!nome) { document.getElementById('bdEtNome').focus(); return; }
+  if (cad().etapasBase.some(x => x.nome === nome)) { alert('Já existe uma etapa com esse nome no Banco.'); return; }
+  cad().etapasBase.push({ id: novoId('eb'), nome, fase, nivel, revisada: true }); cadSalvar(); renderBancoEtapas();
+}
+function bdBuscarEtapas() { const antes = cad().etapasBase.length; garantirBase(); renderBancoEtapas(); alert(cad().etapasBase.length > antes ? `${cad().etapasBase.length - antes} etapa(s) das empresas trazida(s) para o Banco.` : 'Nada novo: todas as etapas das empresas já estão no Banco.'); }
+function bdEtRenomear(id) {
+  const e = cad().etapasBase.find(x => x.id === id), el = document.getElementById('bdEtNm_' + id); if (!e || !el) return;
+  el.innerHTML = `<input type="text" id="bdEtIn_${id}" value="${escHtml(e.nome)}" style="width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:5px 8px;font-size:13px"><button type="button" class="bd-btn" style="margin-top:4px" onclick="bdEtAplicarNome('${id}')">Aplicar a todas as empresas</button>`;
+}
+function bdEtAplicarNome(id) {
+  const e = cad().etapasBase.find(x => x.id === id), novo = (document.getElementById('bdEtIn_' + id).value || '').trim();
+  if (!e || !novo || novo === e.nome) { renderBdListaEtapas(); return; }
+  const p = previaRenomeacao(e);
+  if (!confirm(`Renomear "${e.nome}" para "${novo}"?\n\nVale para ${p.n} empresa(s) (${p.meses} mês(es) com marcação, que acompanham o novo nome).` + (p.proprios ? `\n${p.proprios} empresa(s) com nome próprio não mudam.` : '') + `\nSó vale para o exercício aberto (${anoAtivo}).\n\nFaça um backup antes se ainda não fez.`)) return;
+  renomearEtapaBase(e, novo);
+  if (currentEmpresa) renderMonths(currentEmpresa);
+  renderBancoEtapas();
+}
+function bdJuntar(manterId, sairId) {
+  const m = cad().etapasBase.find(x => x.id === manterId), x = cad().etapasBase.find(y => y.id === sairId); if (!m || !x) return;
+  const p = previaRenomeacao(x);
+  if (!confirm(`Juntar "${x.nome}" em "${m.nome}"?\n\n${p.n} empresa(s) passam a usar "${m.nome}" (${p.meses} mês(es) com marcação acompanham). Empresas que já têm as duas ficam com uma só.\nSó vale para o exercício aberto (${anoAtivo}).\n\nFaça um backup antes se ainda não fez.`)) return;
+  renomearEtapaBase(x, m.nome);
+  if (currentEmpresa) renderMonths(currentEmpresa);
+  renderBancoEtapas();
+}
+function bdEtExcluir(id) {
+  const e = cad().etapasBase.find(x => x.id === id); if (!e) return;
+  const n = empresasDaBase(e).length;
+  if (!confirm(`Excluir "${e.nome}" do Banco de Dados?` + (n ? `\n\n${n} empresa(s) continuam com a etapa, mas sem classificação: a fase volta a ser deduzida pelo nome e o nível passa a ser "Entrega do mês".` : '') + '\n\nA etapa também sai dos modelos.')) return;
+  cad().etapasBase = cad().etapasBase.filter(x => x !== e);
+  (cad().modelos || []).forEach(m => { m.etapas = m.etapas.filter(x => x !== id); });
+  cadSalvar(); if (n) { migrarDados(appData); save(); }
+  if (currentEmpresa) renderMonths(currentEmpresa);
+  renderBdListaEtapas();
+}
+
+// ----- Modelos de etapas -----
+function renderBdModelos() {
+  const box = document.getElementById('bdModelos'); if (!box) return;
+  const c = cad(), q = normTxt(bancoFiltro.q);
+  const cartoes = c.modelos.map(m => {
+    const aberto = modeloAberto === m.id;
+    const corpo = aberto ? `<div class="corpo">
+        <div class="bd-toolbar"><input type="text" id="bdMdNome_${m.id}" value="${escHtml(m.nome)}" style="background:var(--bg);border:1px solid var(--border2);border-radius:7px;color:var(--text);padding:7px 10px;font-size:13px;min-width:220px"><button type="button" class="bd-btn" onclick="bdModeloNome('${m.id}')">Salvar nome</button>
+          <input type="text" class="search-input" placeholder="🔍 Filtrar etapas..." oninput="bdModeloFiltrar(this.value)" style="width:200px"></div>
+        <div style="font-size:11px;color:var(--text3)">Marque as etapas que fazem parte deste modelo. A ordem das etapas na empresa nova segue a ordem do Banco; depois dá para reordenar na própria empresa.</div>
+        <div class="lista" id="bdMdLista">${c.etapasBase.map(e => `<label data-nm="${escHtml(normTxt(e.nome))}"><input type="checkbox" ${m.etapas.includes(e.id) ? 'checked' : ''} onchange="bdModeloMarcar('${m.id}','${e.id}',this.checked)" style="accent-color:var(--accent);margin-top:2px"><span>${escHtml(e.nome)} <small style="color:var(--text3)">· ${rotuloFase(e.fase || faseAuto(e.nome, {}) || 'rev')} · ${NIVEIS[e.nivel] || NIVEIS.mes}</small></span></label>`).join('')}</div></div>` : '';
+    return `<div class="bd-modelo" id="bdMd_${m.id}"><div class="topo"><span style="font-size:15px;font-weight:700">${escHtml(m.nome)}</span>${m.regime ? `<span class="pill ok" style="font-size:11px">Padrão: ${escHtml(m.regime)}</span>` : '<span class="pill mu" style="font-size:11px">Personalizado</span>'}<span style="color:var(--text2);font-size:12px" id="bdMdCont_${m.id}">${m.etapas.length} etapa(s)</span>
+      <span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="bd-btn" onclick="bdModeloAbrir('${m.id}')">${aberto ? '▾ Fechar' : '✏ Editar etapas'}</button><button type="button" class="bd-btn" onclick="bdModeloDuplicar('${m.id}')">⧉ Duplicar</button>${m.regime ? '<span class="bd-btn" style="cursor:default;opacity:.6" title="Os modelos padrão dos regimes não podem ser excluídos (mas podem ser editados e renomeados)">🔒 padrão</span>' : `<button type="button" class="bd-btn perigo" title="Excluir este modelo" onclick="bdModeloExcluir('${m.id}')">🗑 Excluir</button>`}</span></div>${corpo}</div>`;
+  }).join('');
+  box.innerHTML = `<div class="bd-novo"><input type="text" id="bdMdNovoNome" placeholder="Nome do novo modelo (ex.: Clínicas, Comércio com licitação)…"><select id="bdMdCopia"><option value="">Começar vazio</option>${c.modelos.map(m => `<option value="${m.id}">Copiar de: ${escHtml(m.nome)}</option>`).join('')}</select><button type="button" class="btn btn-save" style="padding:7px 14px;font-size:12px" onclick="bdModeloNovo()">＋ Criar modelo</button></div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:10px">Há um modelo padrão para cada regime tributário (não podem ser excluídos, mas podem ser editados e renomeados). Crie quantos modelos personalizados quiser. Na empresa nova, escolha o modelo completo ou use o botão "Adicionar etapa do Banco de Dados" para escolher só algumas.</div>` + cartoes;
+}
+function bdModeloAbrir(id) { modeloAberto = modeloAberto === id ? null : id; renderBdModelos(); }
+function bdModeloMarcar(mid, eid, marcado) {
+  const m = cad().modelos.find(x => x.id === mid); if (!m) return;
+  m.etapas = marcado ? [...new Set([...m.etapas, eid])] : m.etapas.filter(x => x !== eid);
+  cadSalvar();
+  const c = document.getElementById('bdMdCont_' + mid); if (c) c.textContent = `${m.etapas.length} etapa(s)`;   // contador acompanha as marcações
+}
+function bdMostrarModelo(id) { const el = document.getElementById('bdMd_' + id); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+function bdModeloFiltrar(v) { const q = normTxt(v); document.querySelectorAll('#bdMdLista label').forEach(l => { l.style.display = !q || l.dataset.nm.includes(q) ? '' : 'none'; }); }
+function bdModeloNome(id) {
+  const m = cad().modelos.find(x => x.id === id), v = (document.getElementById('bdMdNome_' + id).value || '').trim(); if (!m || !v) return;
+  if (cad().modelos.some(x => x !== m && normTxt(x.nome) === normTxt(v))) { alert('Já existe um modelo com esse nome.'); return; }
+  m.nome = v; cadSalvar(); renderBdModelos();
+}
+function bdModeloNovo() {
+  const nome = document.getElementById('bdMdNovoNome').value.trim(), copia = document.getElementById('bdMdCopia').value;
+  if (!nome) { document.getElementById('bdMdNovoNome').focus(); alert('Escreva o nome do novo modelo.'); return; }
+  if (cad().modelos.some(x => normTxt(x.nome) === normTxt(nome))) { alert('Já existe um modelo com esse nome.'); return; }
+  const origem = cad().modelos.find(x => x.id === copia), novo = { id: novoId('m'), nome, regime: null, etapas: origem ? [...origem.etapas] : [] };
+  cad().modelos.push(novo); modeloAberto = novo.id; cadSalvar(); renderBdModelos(); bdMostrarModelo(novo.id);
+}
+function bdModeloDuplicar(id) {
+  const m = cad().modelos.find(x => x.id === id); if (!m) return;
+  let nome = m.nome + ' (cópia)', k = 2; while (cad().modelos.some(x => normTxt(x.nome) === normTxt(nome))) nome = `${m.nome} (cópia ${k++})`;
+  const novo = { id: novoId('m'), nome, regime: null, etapas: [...m.etapas] };
+  cad().modelos.push(novo); modeloAberto = novo.id; cadSalvar(); renderBdModelos(); bdMostrarModelo(novo.id);
+}
+function bdModeloExcluir(id) {
+  const m = cad().modelos.find(x => x.id === id); if (!m || m.regime) return;
+  if (!confirm(`Excluir o modelo "${m.nome}"?\n\nAs empresas já criadas com ele não mudam.`)) return;
+  cad().modelos = cad().modelos.filter(x => x !== m); if (modeloAberto === id) modeloAberto = null; cadSalvar(); renderBdModelos();
+}
+
+// ----- Usar o Banco ao criar e editar empresas -----
+function prepararNovaEtapa(p) {
+  document.getElementById(p + 'NovaFase').innerHTML = '<option value="">Tipo (fase)…</option>' + FASES.map(x => `<option value="${x.k}">${x.curto}</option>`).join('');
+  document.getElementById(p + 'NovaNivel').innerHTML = optsNivel('mes');
+  document.getElementById(p + 'NovaTexto').value = ''; document.getElementById(p + 'NovaPos').value = '';
+}
+function preencherModelos(selId) {
+  const trib = (document.querySelector('input[name="newTrib"]:checked') || {}).value, ms = cad().modelos || [];
+  document.getElementById(selId).innerHTML = ms.length ? ms.map(m => `<option value="${m.id}" ${m.regime && m.regime === trib ? 'selected' : ''}>${escHtml(m.nome)}</option>`).join('') : '<option value="">(sem modelos)</option>';
+}
+function aplicarModelo(builderId, selId) {
+  const m = (cad().modelos || []).find(x => x.id === document.getElementById(selId).value);
+  if (!m || !m.etapas.length) { alert('Esse modelo ainda não tem etapas. Monte-o em Banco de Dados → Etapas → Modelos.'); return; }
+  const atuais = getEtapasFromBuilder(builderId); let n = 0;
+  m.etapas.map(id => cad().etapasBase.find(e => e.id === id)).filter(Boolean).forEach(e => { if (!atuais.includes(e.nome)) { addEtapaRow(builderId, e.nome); n++; } });
+  alert(n ? `${n} etapa(s) do modelo "${m.nome}" adicionada(s).` : 'As etapas desse modelo já estão na lista.');
+}
+function addEtapaNova(p) {
+  const texto = document.getElementById(p + 'NovaTexto').value.trim(), fase = document.getElementById(p + 'NovaFase').value, nivel = document.getElementById(p + 'NovaNivel').value;
+  if (!texto) { document.getElementById(p + 'NovaTexto').focus(); alert('Informe o nome da nova etapa.'); return; }
+  if (!fase) { alert('Escolha o tipo (fase) da nova etapa: ele é definido agora e só pode ser mudado no Banco de Dados.'); return; }
+  const builder = document.getElementById(p + 'EtapasBuilder');
+  if (getEtapasFromBuilder(p + 'EtapasBuilder').includes(texto)) { alert('Essa empresa já tem uma etapa com esse nome.'); return; }
+  if (!cad().etapasBase.some(x => x.nome === texto)) { cad().etapasBase.push({ id: novoId('eb'), nome: texto, fase, nivel, revisada: true }); cadSalvar(); }   // entra sozinha no Banco de Dados
+  const rows = [...builder.querySelectorAll('.etapa-row')], pos = parseInt(document.getElementById(p + 'NovaPos').value), row = makeEtapaRow(p + 'EtapasBuilder', texto);
+  if (pos > 0 && pos <= rows.length) rows[pos - 1].after(row); else if (pos === 0) builder.prepend(row); else builder.appendChild(row);
+  renumerar(builder);
+  document.getElementById(p + 'NovaTexto').value = ''; document.getElementById(p + 'NovaPos').value = '';
+}
+function alternarSecao(btn) {
+  const g = btn.closest('.form-group'), c = g && g.querySelector('.sec-corpo'); if (!c) return;
+  const min = c.style.display !== 'none'; c.style.display = min ? 'none' : ''; btn.textContent = min ? '▸' : '▾';
+}
+let picker = null;
+function abrirPicker(tipo, builderId) {
+  montarBancos();
+  picker = { tipo, builderId, jaTem: new Set(tipo === 'etapas' ? getEtapasFromBuilder(builderId) : linhasDocs(builderId).map(x => x.nome)), sel: new Set(), q: '', fase: '', nivel: '', modelo: '', tipoDoc: '' };
+  document.getElementById('pickerTitulo').textContent = tipo === 'etapas' ? '🗄 Adicionar etapas do Banco de Dados' : '🗄 Adicionar documentos do Banco de Dados';
+  document.getElementById('pickerFiltros').innerHTML = `<input type="text" class="search-input" placeholder="🔍 Buscar..." oninput="picker.q=this.value;renderPickerLista()">` + (tipo === 'etapas'
+    ? `<select class="filter-select" onchange="picker.fase=this.value;renderPickerLista()"><option value="">Todas as fases</option>${FASES.map(f => `<option value="${f.k}">${f.curto}</option>`).join('')}</select>
+       <select class="filter-select" onchange="picker.nivel=this.value;renderPickerLista()"><option value="">Todos os níveis</option>${optsNivel('')}</select>
+       <select class="filter-select" onchange="picker.modelo=this.value;renderPickerLista()"><option value="">Qualquer modelo</option>${(cad().modelos || []).map(m => `<option value="${m.id}">Modelo: ${escHtml(m.nome)}</option>`).join('')}</select>`
+    : `<select class="filter-select" onchange="picker.tipoDoc=this.value;renderPickerLista()"><option value="">Todos os tipos</option>${CATEGORIAS_DOC.map(c => `<option value="${c.v}">${c.l}</option>`).join('')}</select>`)
+    + `<button type="button" class="bd-btn" onclick="pickerMarcarTodas(true)">Marcar filtradas</button><button type="button" class="bd-btn" onclick="pickerMarcarTodas(false)">Limpar</button>`;
+  renderPickerLista();
+  document.getElementById('pickerModal').classList.add('open');
+}
+function itensPicker() {
+  const q = normTxt(picker.q);
+  if (picker.tipo === 'etapas') {
+    const mod = (cad().modelos || []).find(m => m.id === picker.modelo);
+    return cad().etapasBase.filter(e => (!q || normTxt(e.nome).includes(q)) && (!picker.fase || (e.fase || faseAuto(e.nome, {}) || 'rev') === picker.fase) && (!picker.nivel || e.nivel === picker.nivel) && (!mod || mod.etapas.includes(e.id)))
+      .map(e => ({ id: e.id, nome: e.nome, sub: `${rotuloFase(e.fase || faseAuto(e.nome, {}) || 'rev')} · ${NIVEIS[e.nivel] || NIVEIS.mes}` }));
+  }
+  return cad().documentosBase.filter(d => (!q || normTxt(d.nome).includes(q)) && (!picker.tipoDoc || d.tipo === picker.tipoDoc)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
+    .map(d => ({ id: d.id, nome: d.nome, sub: (CATEGORIAS_DOC.find(c => c.v === d.tipo) || {}).l || '' }));
+}
+function renderPickerLista() {
+  const lista = document.getElementById('pickerLista'), itens = itensPicker();
+  lista.innerHTML = itens.map(x => { const ja = picker.jaTem.has(x.nome);
+    return `<label class="pk-row${ja ? ' ja' : ''}"><input type="checkbox" ${ja ? 'disabled' : ''} ${picker.sel.has(x.id) ? 'checked' : ''} onchange="pickerMarcar('${x.id}',this.checked)" style="accent-color:var(--accent)"><span>${escHtml(x.nome)}</span><small>${ja ? 'já na empresa' : escHtml(x.sub)}</small></label>`; }).join('')
+    || '<div style="font-size:13px;color:var(--text2);padding:10px">Nada encontrado. Cadastre em Banco de Dados.</div>';
+}
+function pickerMarcar(id, v) { v ? picker.sel.add(id) : picker.sel.delete(id); }
+function pickerMarcarTodas(v) { itensPicker().forEach(x => { if (!picker.jaTem.has(x.nome)) v ? picker.sel.add(x.id) : picker.sel.delete(x.id); }); renderPickerLista(); }
+function pickerConfirmar() {
+  if (!picker) return;
+  const sel = picker.sel, b = picker.builderId;
+  if (picker.tipo === 'etapas') cad().etapasBase.filter(e => sel.has(e.id) && !picker.jaTem.has(e.nome)).forEach(e => addEtapaRow(b, e.nome));
+  else { cad().documentosBase.filter(d => sel.has(d.id) && !picker.jaTem.has(d.nome)).forEach(d => addDocRow(b, d.nome, d.tipo)); rebuildEtapasAuto(b.replace('DocsBuilder', '')); }
+  document.getElementById('pickerModal').classList.remove('open'); picker = null;
+}
+
+// ---- ENCERRAMENTO DO PERÍODO E DO EXERCÍCIO (um clique para marcar que encerrou) ----
+function encerramentosDoMes(info, i) {   // o que dá para encerrar neste mês
+  const out = [];
+  if (info.encerramento === 'Trimestral' && i % 3 === 2 && i !== 11) out.push('periodo');
+  if (info.encerramento === 'Trimestral' && i === 11) out.push('periodo');
+  if (i === 11) out.push('exercicio');
+  return out;
+}
+function blocoEncerramento(nome, i) {
+  const info = appData[nome].info, m = appData[nome].meses[i], lista = encerramentosDoMes(info, i), ano = anoExercicio();
+  if (!lista.length) return '';
+  const prazo = ultimoDiaMes(ano, i + 1), esc = escHtml(nome).replace(/'/g, '&#39;');
+  const itens = lista.map(t => {
+    const campo = t === 'periodo' ? 'encPeriodo' : 'encExercicio', rot = t === 'periodo' ? `Encerrar ${nomePeriodo(info, i)}` : (info.encerramento === 'Anual' ? 'Encerrar exercício e período' : 'Encerrar exercício');
+    if (dataIsoOk(m[campo])) return `<span class="enc-ok">✓ ${t === 'periodo' ? `${nomePeriodo(info, i)} encerrado` : 'Exercício encerrado'} em ${fmtData(isoParaData(m[campo]))}</span><button type="button" class="enc-desf" onclick="desfazerEncerramento('${esc}',${i},'${t}')">desfazer</button>`;
+    return `<button type="button" class="enc-btn" onclick="encerrar('${esc}',${i},'${t}')">🔒 ${rot}</button>${deadlineChip(prazo, false, 'até ')}`;
+  });
+  return `<div class="enc-row">${itens.join('<span style="flex-basis:100%;height:0"></span>')}</div>`;
+}
+function encerrar(nome, i, tipo) {
+  const info = appData[nome].info, m = appData[nome].meses[i], f = faixasDoMes(nome, i), alvo = tipo === 'periodo' ? f.periodo : f.exercicio, pend = alvo.t - alvo.d;
+  const rot = tipo === 'periodo' ? `o ${nomePeriodo(info, i)}` : 'o exercício';
+  if (!confirm(`Encerrar ${rot} de ${nome}?` + (pend ? `\n\nHá ${pend} etapa(s) de "${NIVEIS[tipo === 'periodo' ? 'periodo' : 'exercicio']}" ainda pendente(s).` : '') + `\n\nA data de hoje (${fmtData(new Date())}) será registrada; dá para ajustar depois em Editar fechamento.`)) return;
+  const antes = { p: m.encPeriodo, e: m.encExercicio };
+  if (tipo === 'periodo') m.encPeriodo = hojeISO(); else { m.encExercicio = hojeISO(); if (info.encerramento === 'Anual') m.encPeriodo = m.encExercicio; }
+  if (save() === false) { m.encPeriodo = antes.p; m.encExercicio = antes.e; return; }
+  renderMonths(nome);
+}
+function desfazerEncerramento(nome, i, tipo) {
+  const m = appData[nome].meses[i];
+  if (!confirm(`Desfazer o encerramento ${tipo === 'periodo' ? 'do período' : 'do exercício'} de ${nome}?\n\nO mês volta a aparecer como não encerrado.`)) return;
+  const antes = { p: m.encPeriodo, e: m.encExercicio };
+  if (tipo === 'periodo') m.encPeriodo = ''; else { m.encExercicio = ''; if (appData[nome].info.encerramento === 'Anual') m.encPeriodo = ''; }
+  if (save() === false) { m.encPeriodo = antes.p; m.encExercicio = antes.e; return; }
+  renderMonths(nome);
+}
+function prepararEncerramentoModal(nome, mesIdx, m) {
+  const lista = encerramentosDoMes(appData[nome].info, mesIdx), anual = appData[nome].info.encerramento === 'Anual';
+  const per = lista.includes('periodo'), ex = lista.includes('exercicio');
+  document.getElementById('fEncGrupo').style.display = lista.length ? '' : 'none';
+  document.getElementById('fEncPerWrap').style.display = per ? '' : 'none';
+  document.getElementById('fEncExWrap').style.display = ex ? '' : 'none';
+  document.getElementById('fEncExRot').textContent = anual ? 'Encerramento do exercício e do período' : 'Encerramento do exercício';
+  document.getElementById('fEncPeriodo').value = m.encPeriodo || ''; document.getElementById('fEncExercicio').value = m.encExercicio || '';
+}
+function salvarEncerramentoModal(nome, mesIdx, m) {
+  if (document.getElementById('fEncGrupo').style.display === 'none') return;
+  const lista = encerramentosDoMes(appData[nome].info, mesIdx), anual = appData[nome].info.encerramento === 'Anual';
+  if (lista.includes('periodo')) m.encPeriodo = document.getElementById('fEncPeriodo').value || '';
+  if (lista.includes('exercicio')) { m.encExercicio = document.getElementById('fEncExercicio').value || ''; if (anual) m.encPeriodo = m.encExercicio; }
+}
+function alertasEncerramento(nome, hoje, lim) {   // períodos perto de encerrar ou com prazo vencido
+  const info = appData[nome].info, out = [], ano = anoExercicio();
+  for (let i = 0; i <= lim && i < 12; i++) {
+    if (!mesAtivoEscrit(info, i)) continue;
+    const m = appData[nome].meses[i];
+    encerramentosDoMes(info, i).forEach(t => {
+      const campo = t === 'periodo' ? 'encPeriodo' : 'encExercicio';
+      if (dataIsoOk(m[campo])) return;
+      const prazo = ultimoDiaMes(ano, i + 1), dd = difDias(prazo, hoje), rot = t === 'periodo' ? `${nomePeriodo(info, i)}` : 'exercício';
+      if (dd < 0) out.push({ atraso: true, txt: `🔐 <b>Encerramento do ${rot} em atraso</b> — venceu em ${fmtData(prazo)} (há ${-dd} dias)` });
+      else if (dd <= 15) out.push({ atraso: false, txt: `🔐 Encerramento do <b>${rot}</b> vence ${dd === 0 ? 'hoje' : 'em ' + dd + ' dia(s)'} (${fmtData(prazo)})` });
+    });
+  }
+  return out;
+}
+
 // ---- Conferência depois de atualizar o app e restauração de versões ----
 function restaurarVersaoUI(ano, id) {
   try { desk.op('restaurarVersao', ano, id); }
@@ -3140,9 +3871,10 @@ function makeEtapaRow(builderId, texto='', src='') {
     <input type="text" placeholder="Ex: Receber documentação"
       value="${texto.replace(/"/g,'&quot;')}"
       ${isBanco ? 'title="Etapa gerada automaticamente por um banco/documento — você pode renomeá-la" style="color:var(--blue);background:rgba(59,130,246,.07)"' : ''}>
+    <span class="etapa-fase-tag" title="Fase definida no Banco de Dados (a fase só pode ser alterada lá)">${rotuloFaseEtapa(texto)}</span>
     <button type="button" class="etapa-move-btn" title="Mover para cima" onclick="moverEtapa(this.closest('.etapa-row'),-1)">▲</button>
     <button type="button" class="etapa-move-btn" title="Mover para baixo" onclick="moverEtapa(this.closest('.etapa-row'),1)">▼</button>
-    <button type="button" class="etapa-remove" title="Remover" onclick="this.closest('.etapa-row').remove(); renumerar(this.closest('.etapas-builder'))">×</button>`;
+    <button type="button" class="etapa-remove" title="Remover" onclick="const b = this.closest('.etapas-builder'); this.closest('.etapa-row').remove(); renumerar(b)">×</button>`;
 
   // Drag events
   row.addEventListener('dragstart', e => { dragSrc = row; row.style.opacity='.4'; e.dataTransfer.effectAllowed='move'; });
@@ -3220,6 +3952,23 @@ function loadEtapasToBuilder(builderId, etapas, info) {
     builder.appendChild(row);
   });
   renumerar(builder);
+}
+// Fase só desta empresa e vínculo com a base quando a etapa foi renomeada só aqui (nome próprio)
+function getEtapasMetaFromBuilder(builderId, infoAntiga) {
+  const out = {}, metaAnt = (infoAntiga && infoAntiga.etapasMeta) || {};
+  document.querySelectorAll(`#${builderId} .etapa-row`).forEach(r => {
+    const texto = r.querySelector('input[type=text]').value.trim();
+    if (!texto) return;
+    const orig = r.dataset.orig, m = {};
+    if (orig && metaAnt[orig] && metaAnt[orig].fase) m.fase = metaAnt[orig].fase;   // fase só desta empresa, de versões anteriores, é mantida
+    if (orig) {
+      const antes = metaAnt[orig] || {};
+      if (antes.baseId) m.baseId = antes.baseId;
+      else if (orig !== texto && infoAntiga) { const b = baseDaEtapa(infoAntiga, orig); if (b) m.baseId = b.id; }
+    }
+    if (Object.keys(m).length) out[texto] = m;
+  });
+  return out;
 }
 
 // ---- IMPORTAR ETAPAS ----
@@ -3431,7 +4180,7 @@ function etapasDoMes(nome, mesIdx) {
   const info = appData[nome].info, bancos = info.bancos || [];
   return (info.etapas || []).filter(t => {
     const a = etapaAutoInfo(info, t);
-    if (!a || (a.tipo !== 'banco' && a.tipo !== 'doc')) return true;
+    if (!a || (a.tipo !== 'banco' && a.tipo !== 'doc')) return nivelVisivelNoMes(info, nivelDaEtapa(info, t), mesIdx);
     const it = (a.tipo === 'banco' ? bancos : (info.docs || [])).find(x => x.nome === a.ref);
     return it ? bancoAtivoNoMes(it, mesIdx) : true;
   });
@@ -3719,16 +4468,27 @@ function buildChecklist(nome, mesIdx) {
   const noEt = document.getElementById('fNoEtapas');
   wrap.innerHTML = '';
 
+  const infoE = appData[nome].info;
   const allEtapas = [
-    ...etapas.map(t => ({ texto: t, extra: false, key: t })),
-    ...etapasExtras.map(t => ({ texto: t, extra: true,  key: 'extra:' + t }))
+    ...etapas.map(t => ({ texto: t, extra: false, key: t, nivel: nivelDaEtapa(infoE, t) })),
+    ...etapasExtras.map(t => ({ texto: t, extra: true,  key: 'extra:' + t, nivel: 'mes' }))
   ];
+  const multiNivel = new Set(allEtapas.map(x => x.nivel)).size > 1;
+  if (multiNivel) allEtapas.sort((a, b) => NIVEL_ORDEM[a.nivel] - NIVEL_ORDEM[b.nivel]);   // ordem estável: mês, período, exercício
 
   if (!allEtapas.length) { noEt.style.display='block'; return; }
   noEt.style.display = 'none';
 
+  let nivelAtual = null;
   allEtapas.forEach((etapa, idx) => {
     const { texto, extra, key } = etapa;
+    if (multiNivel && etapa.nivel !== nivelAtual) {
+      nivelAtual = etapa.nivel;
+      const h = document.createElement('div');
+      h.style.cssText = 'font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-text);margin:10px 0 4px';
+      h.textContent = NIVEIS[nivelAtual];
+      wrap.appendChild(h);
+    }
     const checked = marcadasRaw.includes(key) || (!extra && marcadasRaw.includes(idx));
 
     const item = document.createElement('label');
@@ -3817,6 +4577,7 @@ function openEdit(nome, mesIdx) {
     document.getElementById('fDocImportada').value      = m.docImportada || 'Não';
     document.getElementById('fDataReceb').value         = m.dataReceb || '';
     document.getElementById('fPendencias').value        = m.pendencias || '';
+    prepararEncerramentoModal(nome, mesIdx, m);
     document.getElementById('fDocRecebidaHidden').value = m.docRecebida || 'Não';
     document.getElementById('fDataConclusao').value     = m.dataConclusao || '';
     statusAoAbrir = m.status || '';
@@ -3888,6 +4649,7 @@ async function saveModal() {
   m.dataConclusao = m.status === 'Concluído' ? (document.getElementById('fDataConclusao').value || '') : '';
   m.docImportada = document.getElementById('fDocImportada').value;
   m.pendencias   = document.getElementById('fPendencias').value;
+  salvarEncerramentoModal(nome, mesIdx, m);
 
   // docRecebida — calculado automaticamente via updateLivePct se há docs, senão usa campo hidden
   m.docRecebida = document.getElementById('fDocRecebidaHidden').value || 'Não';
@@ -3901,6 +4663,7 @@ async function saveModal() {
 
 // ---- ADD EMPRESA ----
 function openAddEmpresa() {
+  infoEdicaoAtual = null; montarBancos(); prepararNovaEtapa('new'); preencherModelos('newModeloSel'); document.getElementById('newEncerr').value = '';
   initInicioEsc('new', '');
   document.getElementById('addEmpresaModal').classList.add('open');
 }
@@ -3968,10 +4731,11 @@ function saveNewEmpresa() {
   const docs    = getDocsFromBuilder('newDocsBuilder');
   const etapasFinal = etapas.length ? etapas : gerarEtapasPadrao(bancos);
   appData[nome] = {
-    info: { nome, responsavel: document.getElementById('newResp').value, periodicidade: document.getElementById('newPeriod').value, obs: document.getElementById('newObs').value, cnpj: document.getElementById('newCnpj').value.trim(), inicioEscrituracao: getInicioEsc('new'), prioridade: prio, tributacao: trib, etapas: etapasFinal, etapasAuto: getEtapasAutoFromBuilder('newEtapasBuilder'), bancos, docs },
+    info: { nome, responsavel: document.getElementById('newResp').value, periodicidade: document.getElementById('newPeriod').value, encerramento: document.getElementById('newEncerr').value, obs: document.getElementById('newObs').value, cnpj: document.getElementById('newCnpj').value.trim(), inicioEscrituracao: getInicioEsc('new'), prioridade: prio, tributacao: trib, etapas: etapasFinal, etapasAuto: getEtapasAutoFromBuilder('newEtapasBuilder'), etapasMeta: getEtapasMetaFromBuilder('newEtapasBuilder', null), bancos, docs },
     reunioes: [],
     meses: MESES.map((_,i)=>({...defaultMes(i)}))
   };
+  registrarEtapasNaBase(appData[nome].info);
   save();
   document.getElementById('addEmpresaModal').classList.remove('open');
   document.getElementById('newNome').value=''; document.getElementById('newResp').value=''; document.getElementById('newObs').value=''; document.getElementById('newCnpj').value=''; initInicioEsc('new','');
@@ -4020,6 +4784,8 @@ function renderAlertas() {
     if (fechAtr.length) linhas.push(`🔒 <b>Fechamentos em atraso:</b> ${faixasMeses(fechAtr)} — ${fechAtr.length} mês(es); o mais antigo venceu em ${fmtData(fechAntigo)} (há ${difDias(hoje, fechAntigo)} dias)`);
     docsBreve.forEach(x => linhasBreve.push(`📋 Documentos de <b>${MESES[x.i]}</b>: ${x.qtd} pendente(s), prazo ${x.dd === 0 ? 'hoje' : 'em ' + x.dd + ' dia(s)'} (${fmtData(x.prazo)})`));
     fechBreve.forEach(x => linhasBreve.push(`🔒 Fechamento de <b>${MESES[x.i]}</b> vence ${x.dd === 0 ? 'hoje' : 'em ' + x.dd + ' dia(s)'} (${fmtData(x.prazo)})`));
+    alertasEncerramento(nome, hoje, lim).forEach(a => (a.atraso ? linhas : linhasBreve).push(a.txt));
+    alertasReunioes(nome, hoje).forEach(a => (a.atraso ? linhas : linhasBreve).push(a.txt));
     if (linhas.length) atraso.push(cartao('warn', '⚠️', nome, linhas));
     if (linhasBreve.length) breve.push(cartao('info', '⏰', nome, linhasBreve));
     if (!linhas.length) emDia.push(nome);
@@ -4056,6 +4822,7 @@ function openEditEmpresa(nome) {
     r.checked = r.value === prio;
     r.nextElementSibling.classList.toggle('prio-selected', r.checked);
   });
+  infoEdicaoAtual = info; montarBancos(); prepararNovaEtapa('ee'); document.getElementById('eeEncerr').value = info.encerramento || '';
   loadDocsToBuilder('eeDocsBuilder', info.docs || [], info.bancos || []);
   linhasDocs('eeDocsBuilder').forEach(x => { x.row.dataset.orig = (x.tipo === 'banco' ? 'Extrato: ' : '') + x.nome; });
   loadEtapasToBuilder('eeEtapasBuilder', info.etapas || [], info);
@@ -4078,10 +4845,12 @@ function saveEditEmpresa() {
   rebuildConciliacaoEtapas('eeBancosBuilder', 'eeEtapasBuilder');
   const etapasLista = getEtapasFromBuilder('eeEtapasBuilder');
   const renomeadas = getRenomeacoes('eeEtapasBuilder');
+  const metaEtapas = getEtapasMetaFromBuilder('eeEtapasBuilder', appData[nomeAntigo].info);
   const novoInfo = {
     nome: novoNome,
     responsavel: document.getElementById('eeResp').value.trim(),
     periodicidade: document.getElementById('eePeriod').value,
+    encerramento: document.getElementById('eeEncerr').value,
     cnpj: document.getElementById('eeCnpj').value.trim(),
     obs: document.getElementById('eeObs').value.trim(),
     inicioEscrituracao: getInicioEsc('ee'),
@@ -4090,7 +4859,8 @@ function saveEditEmpresa() {
     bancos: getBancosFromBuilder('eeBancosBuilder'),
     docs:   getDocsFromBuilder('eeDocsBuilder'),
     etapas: etapasLista.length ? etapasLista : gerarEtapasPadrao(getBancosFromBuilder('eeBancosBuilder')),
-    etapasAuto: getEtapasAutoFromBuilder('eeEtapasBuilder')
+    etapasAuto: getEtapasAutoFromBuilder('eeEtapasBuilder'),
+    etapasMeta: metaEtapas
   };
 
   // documentos renomeados ou reclassificados: [nome antigo, nome novo]
@@ -4118,6 +4888,7 @@ function saveEditEmpresa() {
     const velha = etapaDe(infoAntiga, separar(de)), nova = etapaDe(emp.info, separar(para));
     emp.meses.forEach(m => { remapearDoc(m, de, para); if (velha && nova) remapearEtapa(m, velha, nova); });
   });
+  registrarEtapasNaBase(appData[novoNome].info); infoEdicaoAtual = null;
   // Mês concluído = tudo concluído (inclui etapas/documentos que acabaram de ser criados)
   migrarDados(appData);
 
@@ -4402,7 +5173,8 @@ function renderDetailHeader(nome) {
   document.getElementById('detailMeta').innerHTML =
     item('🧾 CNPJ', info.cnpj ? `<span class="mono">${escHtml(info.cnpj)}</span>` : vazio('Não informado')) +
     item('👤 Responsável', resp && resp !== '-' ? escHtml(resp) : vazio('Não informado')) +
-    item('🔁 Periodicidade contratada', escHtml(info.periodicidade || '—')) +
+    item('🔁 Frequência de acompanhamento', escHtml(info.periodicidade || '—')) +
+    item('🔒 Encerramento do período', escHtml(info.encerramento || 'a definir')) +
     item('📆 Acompanhamento', 'Mensal — todos os meses') +
     (info.obs ? item('📝 Observações', escHtml(info.obs)) : '') +
     seg(() => { const pr = proximaReuniao(e); return pr ? item('🔎 Próxima reunião', fmtDataISO(pr.data) + ' · ' + MESES[pr.mes]) : ''; });
@@ -4750,7 +5522,7 @@ function relNoHtml(g, detalhar, detalharConcl) {
 function relEmpresaCascata(d, detalhar, detalharConcl, quebra) {
   const inf = appData[d.nome].info;
   const ini = inf.inicioEscrituracao ? ` · Escrituração desde ${inf.inicioEscrituracao.slice(5, 7)}/${inf.inicioEscrituracao.slice(0, 4)}` : '';
-  const sub = [inf.cnpj ? `CNPJ: ${inf.cnpj}` : '', (inf.tributacao || 'Simples Nacional').toUpperCase(), inf.periodicidade ? 'Periodicidade contratada: ' + inf.periodicidade + ' · acompanhamento mensal' : '', `Responsável: ${inf.responsavel || '—'}`].filter(Boolean).map(escHtml).join(' · ');
+  const sub = [inf.cnpj ? `CNPJ: ${inf.cnpj}` : '', (inf.tributacao || 'Simples Nacional').toUpperCase(), inf.periodicidade ? 'Frequência de acompanhamento: ' + inf.periodicidade + ' · acompanhamento mensal' : '', `Responsável: ${inf.responsavel || '—'}`].filter(Boolean).map(escHtml).join(' · ');
   let h = `<div class="rel-emp${quebra ? ' nova-pag' : ''}"><div class="emp-top">
     <div class="emp-title">🏢 ${escHtml(d.nome)}</div>
     <div class="emp-sub">${sub}${ini}</div>
@@ -5056,15 +5828,53 @@ function reunioesOrdenadas(lista, ordem) {
 }
 function proximaReuniao(e) {
   const hoje = new Date(); const iso = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
-  return reunioesOrdenadas((e.reunioes || []).filter(r => r.data && r.data >= iso), 'asc')[0] || null;
+  return reunioesOrdenadas((e.reunioes || []).filter(r => r.data && r.data >= iso && statusReu(r) === 'agendada'), 'asc')[0] || null;
 }
 function chipPrazoReu(r) {
+  if (statusReu(r) === 'cancelada') return '';
+  if (statusReu(r) === 'pendente') return `<span class="reu-chip hoje">Era para ${-difDias(isoParaData(r.data), hojeMeia())} dia(s) atrás</span>`;
   if (!r.data) return '<span class="reu-chip">Sem data</span>';
   const d = difDias(isoParaData(r.data), hojeMeia());
   if (d === 0) return '<span class="reu-chip hoje">Hoje</span>';
   if (d === 1) return '<span class="reu-chip prox">Amanhã</span>';
   if (d > 1) return `<span class="reu-chip prox">Em ${d} dias</span>`;
   return `<span class="reu-chip">Realizada há ${-d} dia(s)</span>`;
+}
+const STATUS_REU = { agendada: ['📅', 'Agendada', 'prox'], realizada: ['✅', 'Realizada', ''], cancelada: ['⛔', 'Cancelada', ''], pendente: ['⏳', 'Pendente de realização', 'hoje'] };
+let filtroStatusReu = '';
+function statusReu(r) { if (r.status === 'cancelada') return 'cancelada'; if (r.status === 'realizada') return 'realizada'; return r.data && r.data < hojeISO() ? 'pendente' : 'agendada'; }
+function chipStatusReu(r) { const [ic, t, cls] = STATUS_REU[statusReu(r)]; return `<span class="reu-chip ${cls}">${ic} ${t}</span>`; }
+function painelReunioes(nome) {
+  const lista = reunioesDe(nome), hoje = hojeISO(), f = d => d ? fmtDataISO(d) : 'sem data';
+  const real = reunioesOrdenadas(lista.filter(r => statusReu(r) === 'realizada'), 'desc')[0], prox = reunioesOrdenadas(lista.filter(r => statusReu(r) === 'agendada'), 'asc'), pend = lista.filter(r => statusReu(r) === 'pendente');
+  const tarefas = lista.flatMap(r => (r.tarefas || []).filter(t => !t.feita)), venc = tarefas.filter(t => t.prazo && t.prazo < hoje).length;
+  return `<div class="reu-painel">
+    <div class="reu-pc"><b>Última reunião realizada</b>${real ? `${f(real.data)}${real.titulo ? ' · ' + escHtml(real.titulo) : ''}` : 'Nenhuma ainda'}</div>
+    <div class="reu-pc"><b>Próximas agendadas</b>${prox.length ? prox.slice(0, 3).map(r => `${f(r.data)}${r.hora ? ' ' + escHtml(r.hora) : ''}${r.titulo ? ' · ' + escHtml(r.titulo) : ''}`).join('<br>') : 'Nenhuma agendada'}${pend.length ? `<br><span style="color:var(--amber)">⏳ ${pend.length} pendente(s) de realização</span>` : ''}</div>
+    <div class="reu-pc"><b>Tarefas e pendências</b>${tarefas.length ? `${tarefas.length} em aberto${venc ? ` · <span style="color:var(--red)">${venc} vencida(s)</span>` : ''}` : 'Nenhuma em aberto'}</div>
+    <div class="reu-pc"><b>Histórico</b><select class="filter-select" onchange="filtroStatusReu=this.value;renderReunioes(currentEmpresa)"><option value="">Todas as reuniões</option>${Object.keys(STATUS_REU).map(k => `<option value="${k}" ${filtroStatusReu === k ? 'selected' : ''}>${STATUS_REU[k][1]}</option>`).join('')}</select></div>
+  </div>`;
+}
+function alertasReunioes(nome, hoje) {
+  const out = [];
+  (appData[nome].reunioes || []).forEach(r => {
+    const st = statusReu(r), tit = r.titulo ? ' — ' + escHtml(r.titulo) : '';
+    if (st === 'agendada' && r.data) { const dd = difDias(isoParaData(r.data), hoje); if (dd === 0 || dd === 1) out.push({ atraso: false, txt: `📅 Reunião <b>${dd === 0 ? 'hoje' : 'amanhã'}</b>${r.hora ? ' às ' + escHtml(r.hora) : ''}${tit}` }); }
+    if (st === 'pendente') out.push({ atraso: true, txt: `⏳ Reunião de ${fmtDataISO(r.data)} <b>pendente de realização</b>${tit}` });
+    (r.tarefas || []).forEach(t => {
+      if (t.feita || !t.prazo) return;
+      const dd = difDias(isoParaData(t.prazo), hoje), resp = t.responsavel ? ` (${escHtml(t.responsavel)})` : '';
+      if (dd < 0) out.push({ atraso: true, txt: `📌 Tarefa <b>vencida</b> em ${fmtDataISO(t.prazo)}: ${escHtml(t.texto)}${resp}` });
+      else if (dd <= 3) out.push({ atraso: false, txt: `📌 Tarefa vence ${dd === 0 ? 'hoje' : 'em ' + dd + ' dia(s)'}: ${escHtml(t.texto)}${resp}` });
+    });
+  });
+  return out;
+}
+function alternarTarefaReu(rid, tid, marcado) {
+  const r = reunioesDe(currentEmpresa).find(x => x.id === rid), t = r && (r.tarefas || []).find(x => x.id === tid); if (!t) return;
+  const antes = t.feita; t.feita = marcado;
+  if (save() === false) t.feita = antes;
+  renderReunioes(currentEmpresa);
 }
 let detailAba = 'meses';
 const reuMin = new Set();
@@ -5089,7 +5899,7 @@ function minimizarTodasReu(min) {
 function renderReunioes(nome) {
   const box = document.getElementById('reunioesBox');
   if (!box || !appData[nome]) return;
-  const analise = empresaDeAnalise(appData[nome].info), lista = reunioesOrdenadas(reunioesDe(nome), ordemReu);
+  const analise = empresaDeAnalise(appData[nome].info), lista = reunioesOrdenadas(reunioesDe(nome), ordemReu).filter(r => !filtroStatusReu || statusReu(r) === filtroStatusReu);
   aplicarAbaDetalhe(lista.length);
   const grupo = (r, k, rotulo, comCheck) => {
     const itens = r.pontos.filter(p => p.tipo === k); if (!itens.length) return '';
@@ -5098,22 +5908,26 @@ function renderReunioes(nome) {
   const cards = lista.map(r => {
     const c = contaPontos(r), min = reuMin.has(r.id);
     const dia = r.data ? isoParaData(r.data).toLocaleDateString('pt-BR', { weekday: 'long' }) : '';
-    const resumo = [c.total ? `${c.ab}/${c.total} abordado(s)` : '', c.me ? `${c.me} melhoria(s)` : '', r.anexos.length ? `${r.anexos.length} arquivo(s)` : '', r.insights ? 'com insights' : ''].filter(Boolean).join(' · ');
+    const resumo = [c.total ? `${c.ab}/${c.total} abordado(s)` : '', c.me ? `${c.me} melhoria(s)` : '', r.anexos.length ? `${r.anexos.length} arquivo(s)` : '', r.insights ? 'com insights' : '', (r.tarefas || []).length ? `${r.tarefas.filter(t => t.feita).length}/${r.tarefas.length} tarefa(s)` : ''].filter(Boolean).join(' · ');
     return `<div class="reu-card${min ? ' min' : ''}" data-rid="${escHtml(r.id)}">
       <div class="reu-top"><button type="button" class="reu-mini" title="${min ? 'Maximizar' : 'Minimizar'}" onclick="alternarReu('${escHtml(r.id)}')">${min ? '▸' : '▾'}</button><span class="reu-data">📅 ${r.data ? fmtDataISO(r.data) : 'Sem data'}</span>${dia ? `<span style="font-size:12px;color:var(--text2)">${dia}</span>` : ''}${chipPrazoReu(r)}
-        <span class="reu-chip">Competência: ${MESES[r.mes]}/${anoExercicio()}</span>${r.noRelatorio ? '<span class="reu-chip">📄 no relatório</span>' : ''}
+        ${chipStatusReu(r)}${r.hora ? `<span class="reu-chip">🕒 ${escHtml(r.hora)}</span>` : ''}<span class="reu-chip">Competência: ${MESES[r.mes]}/${anoExercicio()}</span>${r.noRelatorio ? '<span class="reu-chip">📄 no relatório</span>' : ''}
         <span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="reu-mini" title="Editar" onclick="abrirReuniao('${escHtml(r.id)}')">✏ Editar</button><button type="button" class="reu-mini" title="Excluir" onclick="excluirReuniao('${escHtml(r.id)}')">🗑</button></span></div>
       ${r.titulo ? `<div style="font-weight:600;margin-bottom:4px">${escHtml(r.titulo)}</div>` : ''}
       <div class="reu-resumo">${resumo || 'Sem pontos, insights ou arquivos.'}</div>
       <div class="reu-corpo">
         ${c.total || c.me ? `<div class="reu-sub">Pontos e melhorias — ${c.ab}/${c.total} abordado(s)${c.me ? ` · ${c.me} melhoria(s)` : ''}</div>${grupo(r, 'abordar', 'A abordar', true)}${grupo(r, 'abordado', 'Abordados na reunião', false)}${grupo(r, 'melhoria', 'Melhorias', false)}` : ''}
-        ${r.insights ? `<div class="reu-sub">💡 Insights e observações</div><div class="reu-txt">${escHtml(r.insights)}</div>` : ''}
+        ${(r.participantes || []).length ? `<div class="reu-sub">👥 Participantes</div><div class="reu-txt">${escHtml(participantesTxt(r))}</div>` : ''}
+        ${r.insights ? `<div class="reu-sub">💬 O que foi discutido</div><div class="reu-txt">${escHtml(r.insights)}</div>` : ''}
+        ${r.decisoes ? `<div class="reu-sub">✅ Decisões tomadas</div><div class="reu-txt">${escHtml(r.decisoes)}</div>` : ''}
+        ${r.orientacoes ? `<div class="reu-sub">🧭 Orientações repassadas</div><div class="reu-txt">${escHtml(r.orientacoes)}</div>` : ''}
+        ${(r.tarefas || []).length ? `<div class="reu-sub">📌 Tarefas e pendências — ${r.tarefas.filter(t => t.feita).length}/${r.tarefas.length}</div>${r.tarefas.map(t => `<label class="reu-ponto${t.feita ? ' feito' : ''}"><input type="checkbox" ${t.feita ? 'checked' : ''} onchange="alternarTarefaReu('${escHtml(r.id)}','${escHtml(t.id)}',this.checked)" style="accent-color:var(--accent)"><span>${escHtml(t.texto)}${t.responsavel ? ` · 👤 ${escHtml(t.responsavel)}` : ''}${t.prazo ? ` · ⏰ ${fmtDataISO(t.prazo)}${!t.feita && t.prazo < hojeISO() ? ' <b style="color:var(--red)">(vencida)</b>' : ''}` : ''}</span></label>`).join('')}` : ''}
         ${r.anexos.length ? `<div class="reu-sub">📎 Arquivos</div>${r.anexos.map(a => linhaAnexoReu(a, false)).join('')}` : ''}</div></div>`;
   }).join('');
-  box.innerHTML = `<div class="reu-head"><h3>🔎 Reuniões e Análises${analise ? ' <span style="font-size:11px;font-weight:500;color:var(--text3)">· empresa de análise</span>' : ''}</h3>
+  box.innerHTML = painelReunioes(nome) + `<div class="reu-head"><h3>🔎 Reuniões e Análises${analise ? ' <span style="font-size:11px;font-weight:500;color:var(--text3)">· empresa de análise</span>' : ''}</h3>
     ${lista.length > 1 ? `<button type="button" class="reu-mini" onclick="minimizarTodasReu(true)">⊟ Minimizar todas</button><button type="button" class="reu-mini" onclick="minimizarTodasReu(false)">⊞ Maximizar todas</button><button type="button" class="reu-mini" onclick="ordemReu = ordemReu === 'desc' ? 'asc' : 'desc'; renderReunioes(currentEmpresa)">↕ ${ordemReu === 'desc' ? 'Mais recentes primeiro' : 'Mais antigas primeiro'}</button>` : ''}
     <button type="button" class="add-btn" onclick="abrirReuniao()">+ Nova reunião</button></div>` +
-    (cards || `<div class="reu-card" style="color:var(--text2);font-size:13px">Nenhuma reunião registrada neste exercício.${analise ? '' : ' Pode ser usada em qualquer empresa.'}</div>`);
+    (cards || `<div class="reu-card" style="color:var(--text2);font-size:13px">${filtroStatusReu ? 'Nenhuma reunião com esse status.' : 'Nenhuma reunião registrada neste exercício.' + (analise ? '' : ' Pode ser usada em qualquer empresa.')}</div>`);
   verificarAnexosReu(box);
 }
 function linhaAnexoReu(a, comRemover) {
@@ -5170,13 +5984,28 @@ function abrirReuniao(rid) {
   document.getElementById('reuTit').value = dados.titulo;
   document.getElementById('reuInsights').value = dados.insights;
   document.getElementById('reuRel').checked = dados.noRelatorio;
+  document.getElementById('reuHora').value = dados.hora; document.getElementById('reuStatus').value = dados.status; document.getElementById('reuPartNome').value = '';
+  document.getElementById('reuDecisoes').value = dados.decisoes; document.getElementById('reuOrient').value = dados.orientacoes;
+  document.getElementById('reuNovaTarefa').value = ''; document.getElementById('reuNovaResp').value = ''; document.getElementById('reuNovaPrazo').value = '';
   document.getElementById('reuNovoPonto').value = ''; document.getElementById('reuNovoTipo').value = 'abordar';
-  renderReuPontos(); renderReuAnexos();
+  renderReuPontos(); renderReuTarefas(); renderReuPart(); renderReuAnexos();
   document.getElementById('reuniaoModal').classList.add('open');
 }
 function renderReuPontos() {
   const box = document.getElementById('reuPontos');
-  box.innerHTML = reuEdit.dados.pontos.map((p, i) => `<div class="reu-prow">${p.tipo === 'abordar' ? `<input type="checkbox" title="Marcar como abordado na reunião" onchange="reuMarcarAbordado(${i})" style="accent-color:var(--accent)">` : '<span class="reu-spacer"></span>'}<select class="form-control" style="flex:0 0 190px" title="Tipo do ponto" onchange="reuTrocaTipo(${i}, this.value)">${Object.entries(TIPOS_PONTO).map(([k, t]) => `<option value="${k}" ${p.tipo === k ? 'selected' : ''}>${t.ic} ${k === 'abordar' ? 'Ponto a abordar' : k === 'abordado' ? 'Abordado na reunião' : 'Melhoria'}</option>`).join('')}</select><input type="text" class="form-control" value="${escHtml(p.texto)}" oninput="reuEdit.dados.pontos[${i}].texto = this.value"><button type="button" class="reu-mini" title="Remover" onclick="reuEdit.dados.pontos.splice(${i}, 1); renderReuPontos()">×</button></div>`).join('');
+  box.innerHTML = reuEdit.dados.pontos.map((p, i) => `<div class="reu-prow">${p.tipo === 'abordar' ? `<input type="checkbox" title="Marcar como abordado na reunião" onchange="reuMarcarAbordado(${i})" style="accent-color:var(--accent)">` : '<span class="reu-spacer"></span>'}<select class="form-control" style="flex:0 0 190px" title="Tipo do ponto" onchange="reuTrocaTipo(${i}, this.value)">${Object.entries(TIPOS_PONTO).map(([k, t]) => `<option value="${k}" ${p.tipo === k ? 'selected' : ''}>${t.ic} ${k === 'abordar' ? 'Ponto a abordar' : k === 'abordado' ? 'Abordado na reunião' : 'Melhoria'}</option>`).join('')}</select><input type="text" class="form-control" value="${escHtml(p.texto)}" oninput="reuEdit.dados.pontos[${i}].texto = this.value"><button type="button" class="reu-mini" title="Transformar este assunto em tarefa" onclick="reuPontoTarefa(${i})">→ tarefa</button><button type="button" class="reu-mini" title="Remover" onclick="reuEdit.dados.pontos.splice(${i}, 1); renderReuPontos()">×</button></div>`).join('');
+}
+function renderReuTarefas() {
+  document.getElementById('reuTarefas').innerHTML = reuEdit.dados.tarefas.map((t, i) => `<div class="reu-prow"><input type="checkbox" title="Tarefa feita" ${t.feita ? 'checked' : ''} onchange="reuEdit.dados.tarefas[${i}].feita = this.checked" style="accent-color:var(--accent)"><input type="text" class="form-control" value="${escHtml(t.texto)}" oninput="reuEdit.dados.tarefas[${i}].texto = this.value"><input type="text" class="form-control" value="${escHtml(t.responsavel)}" placeholder="Responsável" style="flex:0 0 150px" oninput="reuEdit.dados.tarefas[${i}].responsavel = this.value"><input type="date" class="form-control" value="${escHtml(t.prazo)}" style="flex:0 0 150px;color-scheme:dark" onchange="reuEdit.dados.tarefas[${i}].prazo = this.value"><button type="button" class="reu-mini" title="Remover" onclick="reuEdit.dados.tarefas.splice(${i}, 1); renderReuTarefas()">×</button></div>`).join('');
+}
+function reuAddTarefa() {
+  const t = document.getElementById('reuNovaTarefa').value.trim(); if (!t) { document.getElementById('reuNovaTarefa').focus(); return; }
+  reuEdit.dados.tarefas.push(normalizarTarefa({ texto: t, responsavel: document.getElementById('reuNovaResp').value.trim(), prazo: document.getElementById('reuNovaPrazo').value }));
+  document.getElementById('reuNovaTarefa').value = ''; document.getElementById('reuNovaResp').value = ''; document.getElementById('reuNovaPrazo').value = ''; renderReuTarefas();
+}
+function reuPontoTarefa(i) {
+  const p = reuEdit.dados.pontos[i]; if (!p || !p.texto.trim()) return;
+  reuEdit.dados.tarefas.push(normalizarTarefa({ texto: p.texto.trim() })); renderReuTarefas();
 }
 function reuMarcarAbordado(i) { Object.assign(reuEdit.dados.pontos[i], { tipo: 'abordado', feito: true }); renderReuPontos(); }
 function reuTrocaTipo(i, tipo) { Object.assign(reuEdit.dados.pontos[i], { tipo, feito: tipo === 'abordado' }); renderReuPontos(); }
@@ -5219,6 +6048,11 @@ async function salvarReuniao() {
   d.mes = parseInt(document.getElementById('reuMes').value); d.data = data;
   d.titulo = document.getElementById('reuTit').value.trim(); d.insights = document.getElementById('reuInsights').value.trim();
   d.noRelatorio = document.getElementById('reuRel').checked;
+  d.hora = document.getElementById('reuHora').value || ''; d.status = document.getElementById('reuStatus').value; const pn = document.getElementById('reuPartNome').value.trim(); if (pn) d.participantes.push({ nome: pn, lado: document.getElementById('reuPartLado').value });
+  d.decisoes = document.getElementById('reuDecisoes').value.trim(); d.orientacoes = document.getElementById('reuOrient').value.trim();
+  const tn = document.getElementById('reuNovaTarefa').value.trim();
+  if (tn) d.tarefas.push(normalizarTarefa({ texto: tn, responsavel: document.getElementById('reuNovaResp').value.trim(), prazo: document.getElementById('reuNovaPrazo').value }));
+  d.tarefas = d.tarefas.filter(t => t.texto.trim());
   const novos = d.anexos.filter(a => anexosPend[a.id]);
   try { for (const a of novos) { const r = anexosPend[a.id]; await putAnexo({ id: a.id, nome: r.nome, tipo: r.tipo, tam: r.tam, dados: r.dados }); } }
   catch (e) { alert('Não foi possível gravar os arquivos: ' + (e && e.message || e) + '\n\nNada foi salvo.'); return; }
@@ -5272,14 +6106,25 @@ function relSecaoReunioes(nomes) {
       const k = contaPontos(r), tom = r.data > hoje ? 'n-mut' : k.aa ? 'n-warn' : 'n-ok';
       const dia = r.data ? isoParaData(r.data).toLocaleDateString('pt-BR', { weekday: 'long' }) : '';
       const bloco = (tipo, rotulo, marca) => { const it = r.pontos.filter(p => p.tipo === tipo); return it.length ? `<div class="mb-s">${TIPOS_PONTO[tipo].ic} ${rotulo} — ${it.length}</div><div class="its an-grp">${it.map(p => `<div class="it">${marca} ${escHtml(p.texto)}</div>`).join('')}</div>` : ''; };
-      h += `<div class="mb an-reu ${tom}"><div class="mb-h"><span>📅 ${r.data ? fmtDataISO(r.data) : 'Sem data'}${dia ? ' · ' + dia : ''}</span><span>Competência: ${MESES[r.mes]}/${anoExercicio()}</span>${k.total ? `<span class="pill ${k.aa ? 't-warn' : 't-ok'}">${k.ab}/${k.total} abordado(s)</span>` : ''}${k.me ? `<span class="pill t-info">${k.me} melhoria(s)</span>` : ''}</div>
+      h += `<div class="mb an-reu ${tom}"><div class="mb-h"><span>📅 ${r.data ? fmtDataISO(r.data) : 'Sem data'}${r.hora ? ' às ' + escHtml(r.hora) : ''}${dia ? ' · ' + dia : ''}</span><span class="pill ${statusReu(r) === 'realizada' ? 't-ok' : statusReu(r) === 'pendente' ? 't-warn' : statusReu(r) === 'cancelada' ? 't-bad' : 't-info'}">${STATUS_REU[statusReu(r)][1]}</span><span>Competência: ${MESES[r.mes]}/${anoExercicio()}</span>${k.total ? `<span class="pill ${k.aa ? 't-warn' : 't-ok'}">${k.ab}/${k.total} abordado(s)</span>` : ''}${k.me ? `<span class="pill t-info">${k.me} melhoria(s)</span>` : ''}</div>
         ${r.titulo ? `<div class="an-tit">${escHtml(r.titulo)}</div>` : ''}
         ${bloco('abordar', 'A abordar', '☐')}${bloco('abordado', 'Abordados na reunião', '✔')}${bloco('melhoria', 'Melhorias', '➜')}
-        ${r.insights ? `<div class="mb-s">💡 Insights e observações</div><div class="it an-txt">${quebra(r.insights)}</div>` : ''}
+        ${(r.participantes || []).length ? `<div class="mb-s">👥 Participantes</div><div class="it an-txt">${escHtml(participantesTxt(r))}</div>` : ''}
+        ${r.insights ? `<div class="mb-s">💬 O que foi discutido</div><div class="it an-txt">${quebra(r.insights)}</div>` : ''}
+        ${r.decisoes ? `<div class="mb-s">✅ Decisões tomadas</div><div class="it an-txt">${quebra(r.decisoes)}</div>` : ''}
+        ${r.orientacoes ? `<div class="mb-s">🧭 Orientações repassadas</div><div class="it an-txt">${quebra(r.orientacoes)}</div>` : ''}
+        ${(r.tarefas || []).length ? `<div class="mb-s">📌 Tarefas e pendências — ${r.tarefas.filter(t => t.feita).length}/${r.tarefas.length} concluída(s)</div><div class="its an-grp">${r.tarefas.map(t => `<div class="it">${t.feita ? '✔' : '☐'} ${escHtml(t.texto)}${t.responsavel ? ` · ${escHtml(t.responsavel)}` : ''}${t.prazo ? ` · prazo ${fmtDataISO(t.prazo)}${!t.feita && t.prazo < hoje ? ' <span class="bad">(vencida)</span>' : ''}` : ''}</div>`).join('')}</div>` : ''}
         ${r.anexos.length ? `<div class="mb-s">📎 Arquivos — ${r.anexos.length}</div><div class="its an-grp">${r.anexos.map(a => `<div class="it">${escHtml(a.nome)}${a.tam ? ` <span class="rel-tag">${fmtTam(a.tam)}</span>` : ''}</div>`).join('')}</div>` : ''}</div>`;
     });
     h += '</div>';
   });
+  const abertas = [];
+  nomes.forEach(n => (appData[n].reunioes || []).filter(r => r.noRelatorio && statusReu(r) !== 'cancelada').forEach(r => (r.tarefas || []).filter(t => !t.feita).forEach(t => abertas.push({ n, r, t }))));
+  if (abertas.length) {
+    h += `<h3 class="an-tit" style="margin-top:14px">📌 Pendências e tarefas em aberto das reuniões — ${abertas.length}</h3><table class="zebra"><thead><tr><th>Empresa</th><th>Tarefa</th><th>Responsável</th><th>Prazo</th><th>Reunião</th></tr></thead>`;
+    abertas.sort((a, b) => (a.t.prazo || '9999') < (b.t.prazo || '9999') ? -1 : 1).forEach(({ n, r, t }) => { h += `<tr><td>${escHtml(n)}</td><td>${escHtml(t.texto)}</td><td>${escHtml(t.responsavel || '—')}</td><td class="${t.prazo && t.prazo < hoje ? 'bad' : ''}">${t.prazo ? fmtDataISO(t.prazo) + (t.prazo < hoje ? ' (vencida)' : '') : '—'}</td><td>${fmtDataISO(r.data)}</td></tr>`; });
+    h += '</table>';
+  }
   if (!algum) h += '<p><i>Nenhuma reunião marcada para aparecer no relatório.</i></p>';
   if (semReu.length) h += `<p class="rel-meta">Empresas de análise sem reunião registrada no exercício: ${semReu.map(escHtml).join(', ')}.</p>`;
   return h;
@@ -5313,7 +6158,7 @@ function faseAuto(t, info) {
 }
 function fasesDasEtapas(info) {   // etapa sem pista no nome herda a fase da anterior
   let prev = 'rec'; const mapa = {};
-  (info.etapas || []).forEach(t => { const f = faseAuto(t, info) || prev; mapa[t] = f; prev = f; });
+  (info.etapas || []).forEach(t => { const f = faseExplicita(info, t) || faseAuto(t, info) || prev; mapa[t] = f; prev = f; });
   return mapa;
 }
 function estadoFases(nome, i, over) {
@@ -5352,10 +6197,7 @@ function chipDono(nome, i) {
   return s.dono === 'cliente' ? '<span class="deadline-chip deadline-warn">👤 Aguardando o cliente (documentos)</span>'
     : `<span class="deadline-chip deadline-future">🏢 No escritório · ${s.fase.ic} ${s.fase.curto}</span>`;
 }
-function chipPeriodo(info, i) {
-  const per = info.periodicidade, f = PERIODOS[per];
-  return f && f(i) ? `<span class="deadline-chip deadline-future">🔁 Fecha o período (${escHtml(per)})</span>` : '';
-}
+function chipPeriodo(info, i) { return ''; }   // o encerramento agora tem o seu próprio bloco no cartão do mês
 function chipEntrega(prazo, m) {
   if (m.docRecebida === 'Sim' && /^\d{4}-\d{2}-\d{2}$/.test(m.dataReceb || '')) {
     const dt = isoParaData(m.dataReceb), atraso = difDias(dt, prazo);
