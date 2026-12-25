@@ -1099,6 +1099,24 @@
   .rel .an-tit { font-weight:700; color:#fff; margin:2px 0 4px; }
   .rel .an-txt { color:#dbe7f5; }
   .rel .an-grp { margin-left:10px; }
+  .ob-grupo { font-size: 14px; font-weight: 700; margin: 18px 0 8px; color: var(--accent-text); }
+  .ob-cat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+  .ob-cat-h { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; font-size: 14px; }
+  .ob-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; padding: 8px 0; border-top: 1px solid var(--border); font-size: 12px; }
+  .ob-row .ob-base { flex: 0 0 120px; font-weight: 700; align-self: center; }
+  .ob-row label { display: flex; flex-direction: column; gap: 3px; color: var(--text3); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
+  .ob-row input[type=date], .ob-row input[type=text] { background: var(--bg); border: 1px solid var(--border2); border-radius: 6px; color: var(--text); padding: 5px 7px; font-size: 12px; font-family: 'Space Grotesk', sans-serif; color-scheme: dark; width: 132px; }
+  .ob-row input:disabled { opacity: .45; }
+  .ob-motivo { flex: 1 1 100%; color: var(--amber); font-size: 11px; }
+  .ob-bloqueada { background: rgba(245,158,11,.05); } .ob-atrasada { background: rgba(248,113,113,.06); }
+  .ob-resumo { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+  .ob-check { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 14px; }
+  .ob-check h4 { grid-column: 1 / -1; font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .06em; margin: 8px 0 2px; }
+  .ob-check label { display: flex; gap: 8px; align-items: center; font-size: 13px; cursor: pointer; }
+  .quadro { background: linear-gradient(155deg, rgba(255,255,255,.07), rgba(255,255,255,0) 45%), var(--surface); border: 1px solid rgba(245,158,11,.45); border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; }
+  .quadro h3 { font-size: 14px; margin: 0 0 8px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .quadro .qi { font-size: 12px; padding: 4px 0; border-top: 1px solid var(--border); color: var(--text2); } .quadro .qi b.e { color: var(--text); }
+  .quadro .qi.atraso { color: #fca5a5; }
   .et-painel { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
   .et-bloco { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
   .et-tit { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text3); margin-bottom: 8px; }
@@ -1155,12 +1173,53 @@
   .enc-ok { color: var(--green); font-weight: 700; }
   .enc-desf { background: none; border: none; color: var(--text3); text-decoration: underline; cursor: pointer; font-size: 10px; font-family: inherit; }
   @media (max-width: 760px) { .bd-row, .bd-row.doc { grid-template-columns: 1fr 1fr; } .bd-modelo .lista { columns: 1; } }
+  #btnSino.balanca { animation: sino 2.4s ease-in-out infinite; transform-origin: 50% 0; }
+  @keyframes sino { 0%,40%,100% { transform: rotate(0); } 5%,15%,25% { transform: rotate(14deg); } 10%,20%,30% { transform: rotate(-14deg); } }
+  .month-card .deadline-row { flex-direction:row; flex-wrap:wrap; }
+  .mc-prazos { display:flex; gap:4px; width:100%; }
+  .month-card .mc-prazos .deadline-chip { font-size:9px; padding:2px 5px; white-space:nowrap; min-width:0; overflow:hidden; letter-spacing:-.02em; }
+  .enc-linha { display:flex; align-items:center; gap:6px; flex-wrap:wrap; width:100%; }
+  .enc-linha .enc-btn + .deadline-chip { white-space:nowrap; }
+  .month-card:has(.enc-linha + .enc-linha) .mc-cell.vazio { display:none; }
+  .modal-x { float:right; position:sticky; top:0; z-index:5; width:30px; height:30px; margin:-12px -12px 0 8px; border-radius:8px; border:1px solid var(--border2); background:var(--surface2); color:var(--text); font-size:18px; cursor:pointer; }
+  .ob-cat.min .ob-row { display:none; }
+  .ob-cat.ob-amarela { border:2px solid var(--amber); }
+  .ob-cat.ob-vermelha { border:2px solid var(--red); }
+  /* colorido: azul mais claro, com contraste */
+  .rel-preview { background:linear-gradient(165deg,#1d4a7d,#173d69); }
+  .rel .card, .rel .mb { background:#24558c; } .rel td { background:#1f4b7d; } .rel table.zebra tr:nth-child(even) td { background:#25578c; }
+  .rel, .rel .rel-meta, .rel .rel-sub, .rel .kl, .rel .ks, .rel .emp-sub, .rel th, .rel .legenda, .rel .status-line, .rel .mb-h .qtd, .rel .tn-h .qtd, .rel .rel-foot { color:#eef5fd; }
+  .rel .ok, .rel td.c-ok { color:#86efac; } .rel .warn, .rel td.c-warn { color:#fde68a; } .rel .bad, .rel td.c-bad { color:#fecaca; }
+  /* impressão: fundo branco */
+  body.rel-claro .rel-preview { background:#fff; color:#14263d; }
+  body.rel-claro .rel, body.rel-claro .rel * { color:#14263d !important; text-shadow:none; }
+  body.rel-claro .rel h1, body.rel-claro .rel h2, body.rel-claro .rel .emp-title { color:#123e6b !important; border-color:#9db6d3; }
+  body.rel-claro .rel .card, body.rel-claro .rel .mb, body.rel-claro .rel td { background:#fff !important; border-color:#c9d6e6; }
+  body.rel-claro .rel th, body.rel-claro .rel table.zebra tr:nth-child(even) td { background:#eef3f9 !important; }
+  body.rel-claro .rel .mb { border:1px solid #c9d6e6; border-left:4px solid var(--c); }
+  body.rel-claro .rel .pill { border:1px solid currentColor; background:#fff !important; }
+  body.rel-claro .rel .ok, body.rel-claro .rel td.c-ok, body.rel-claro .rel .t-ok { color:#166534 !important; }
+  body.rel-claro .rel .warn, body.rel-claro .rel td.c-warn, body.rel-claro .rel .t-warn, body.rel-claro .rel .aviso { color:#92400e !important; }
+  body.rel-claro .rel .bad, body.rel-claro .rel td.c-bad, body.rel-claro .rel .t-bad { color:#b91c1c !important; }
+  @media print {
+    html { background-color:#173d69 !important; }
+    #printArea::before { background:linear-gradient(165deg,#1d4a7d,#173d69) !important; }
+    html:has(body.rel-claro), body.rel-claro #printArea::before { background:#fff !important; }
+  }
+  .header { position: relative; }
+  #sinoWrap { position: absolute; left: 14px; top: 12px; z-index: 450; }
+  #btnSino { background: none; border: 0; padding: 2px; font-size: 24px; cursor: pointer; line-height: 1; }
+  #sinoNum { font-size: 11px; font-weight: 700; color: #fff; vertical-align: top; }
+  .sino-painel { left: 0; right: auto; text-align: left; }
+  @media (max-width: 700px) { .header { padding-left: 56px; padding-right: 56px; } }
 </style>
 </head>
 <body>
 
 <div class="topbar">
 <div class="header">
+  <div class="menu-wrap" id="sinoWrap" style="display:none"><button type="button" id="btnSino" onclick="toggleSino(event)" title="Avisos" aria-label="Avisos">🔔<span id="sinoNum"></span></button>
+      <div class="menu-panel sino-painel" id="quadroEntrada" style="width:min(420px,88vw);max-height:70vh;overflow:auto" onclick="event.stopPropagation()"></div></div>
   <div class="header-top">
     <div class="header-icon">📊</div>
     <div class="header-title">
@@ -1187,6 +1246,7 @@
         <button class="menu-item" onclick="menuAcao('importar')">⬆ Importar dados</button>
         <button class="menu-item" onclick="menuAcao('backup')">☁ Backup automático</button>
         <button class="menu-item" onclick="menuAcao('relatorios')">📄 Relatórios</button>
+        <button class="menu-item" onclick="menuAcao('config')">⚙ Configurações</button>
         <button class="menu-item" onclick="menuAcao('versoes')">↩ Restaurar versão</button>
         <div class="menu-sep"></div>
         <button class="menu-item danger" onclick="menuAcao('apagar')">🗑 Apagar dados do ano</button>
@@ -1209,6 +1269,7 @@
 
   <!-- DASHBOARD -->
   <div id="tab-dashboard" class="section active">
+    
     <div class="dash-toolbar">
       <div class="dash-seg">
         <button type="button" id="dashBtnAnual" class="ativo" onclick="setDashModo('anual')">📆 Acompanhamento anual</button>
@@ -1323,9 +1384,11 @@
       </div>
       <div class="dash-toolbar" id="detailAbas"><div class="dash-seg">
         <button type="button" id="detBtnMeses" class="ativo" onclick="setDetailAba('meses')">🗓 Acompanhamento mensal</button>
+        <button type="button" id="detBtnObrig" onclick="setDetailAba('obrigacoes')">📑 Obrigações</button>
         <button type="button" id="detBtnAnalises" onclick="setDetailAba('analises')">🔎 Análises e reuniões</button>
       </div></div>
       <div class="reu-sec" id="reunioesBox"></div>
+      <div class="reu-sec" id="obrigBox" style="display:none"></div>
       <div class="months-grid" id="monthsGrid"></div>
     </div>
   </div>
@@ -1337,10 +1400,12 @@
       <div class="dash-seg">
         <button type="button" id="bdBtnDocs" onclick="setBancoAba('docs')">📄 Documentos</button>
         <button type="button" id="bdBtnEtapas" class="ativo" onclick="setBancoAba('etapas')">🧩 Etapas</button>
+        <button type="button" id="bdBtnObrig" onclick="setBancoAba('obrig')">📑 Obrigações</button>
       </div>
     </div>
     <div id="bancoDocs" style="display:none"></div>
     <div id="bancoEtapas"></div>
+    <div id="bancoObrig" style="display:none"></div>
   </div>
 
   <div id="tab-alertas" class="section">
@@ -1365,6 +1430,12 @@
       <div class="progress-bar" style="height:8px">
         <div id="fPctBar" class="progress-fill" style="width:0%;background:var(--green)"></div>
       </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">📨 Documentação solicitada ao cliente</label>
+      <div style="display:flex;gap:6px"><input type="date" class="form-control" id="fSolData" style="color-scheme:dark"><button type="button" class="add-doc-mes-btn" onclick="solAdd()">Registrar</button></div>
+      <div id="fSolLista" style="font-size:12px;margin-top:6px"></div>
     </div>
 
     <!-- PAINEL 1: Documentos -->
@@ -1464,6 +1535,7 @@
       </div>
       <div style="font-size:11px;color:var(--text3);margin-top:4px">Data em que o encerramento foi feito. Vazio = ainda não encerrado. Também dá para encerrar com o botão do cartão do mês.</div>
     </div>
+    
     <div class="form-group">
       <label class="form-label">Pendências</label>
       <input type="text" class="form-control" id="fPendencias" placeholder="Deixe em branco se não houver pendência">
@@ -1591,6 +1663,10 @@
       </div>
     </div>
     <div class="form-group">
+      <label class="form-label">📑 Obrigações e rotinas da empresa <button type="button" class="col-toggle" onclick="alternarSecao(this)" title="Minimizar / maximizar">▾</button> <span style="color:var(--text3);font-weight:400;text-transform:none">(marque as que se aplicam; prazos e datas ficam na aba Obrigações da empresa)</span></label>
+      <div class="sec-corpo"><div id="newObrigLista" class="ob-check"></div><div class="et-dica">O livro diário só é cobrado se a empresa não faz ECD. Quem distribui lucros marca a REINF.</div></div>
+    </div>
+    <div class="form-group">
       <label class="form-label">Etapas do Fechamento <button type="button" class="col-toggle" onclick="alternarSecao(this)" title="Minimizar / maximizar">▾</button> <span style="color:var(--text3);font-weight:400;text-transform:none">(bancos e documentos geram etapas automáticas — você pode renomeá-las; a fase de cada etapa é definida no Banco de Dados)</span></label>
       <div class="sec-corpo">
         <div class="etapas-builder" id="newEtapasBuilder"></div>
@@ -1713,6 +1789,10 @@
       </div>
     </div>
     <div class="form-group">
+      <label class="form-label">📑 Obrigações e rotinas da empresa <button type="button" class="col-toggle" onclick="alternarSecao(this)" title="Minimizar / maximizar">▾</button> <span style="color:var(--text3);font-weight:400;text-transform:none">(marque as que se aplicam; prazos e datas ficam na aba Obrigações da empresa)</span></label>
+      <div class="sec-corpo"><div id="eeObrigLista" class="ob-check"></div><div class="et-dica">O livro diário só é cobrado se a empresa não faz ECD. Quem distribui lucros marca a REINF.</div></div>
+    </div>
+    <div class="form-group">
       <label class="form-label">Etapas do Fechamento <button type="button" class="col-toggle" onclick="alternarSecao(this)" title="Minimizar / maximizar">▾</button> <span style="color:var(--text3);font-weight:400;text-transform:none">(bancos e documentos geram etapas automáticas — você pode renomeá-las; a fase de cada etapa é definida no Banco de Dados)</span></label>
       <div class="sec-corpo">
         <div class="etapas-builder" id="eeEtapasBuilder"></div>
@@ -1778,6 +1858,47 @@
       <button class="btn btn-save" onclick="criarExercicioUI()">Criar e abrir</button>
     </div>
     <div class="btn-row"><button class="btn btn-cancel" onclick="document.getElementById('anoModal').classList.remove('open')">Fechar</button></div>
+  </div>
+</div>
+
+<!-- MODAL SÓCIOS E LANÇAMENTOS DA REINF -->
+<div class="modal-overlay" id="sociosModal">
+  <div class="modal" style="max-width:720px">
+    <div class="modal-title" id="sociosTitulo">REINF</div>
+    <div class="form-group"><label class="form-label">👥 Sócios da empresa</label>
+      <div id="sociosLista" class="reu-chips"></div>
+      <div class="reu-prow"><input type="text" class="form-control" id="socNome" placeholder="Nome do sócio"><input type="text" class="form-control" id="socCpf" placeholder="CPF" style="flex:0 0 160px"><button type="button" class="reu-mini" onclick="socAdd()">＋ Sócio</button></div>
+    </div>
+    <div class="form-group"><label class="form-label">💰 Lançamentos desta competência</label>
+      <div id="lancLista"></div>
+      <div class="reu-prow"><select class="form-control" id="lancSocio"></select><select class="form-control" id="lancTipo" style="flex:0 0 160px"><option value="distribuicao">Distribuição de lucros</option><option value="antecipacao">Antecipação de lucros</option></select><input type="text" class="form-control" id="lancValor" placeholder="Valor (R$)" style="flex:0 0 120px"><input type="date" class="form-control" id="lancData" style="flex:0 0 150px;color-scheme:dark"><button type="button" class="reu-mini" onclick="lancAdd()">＋ Lançar</button></div>
+    </div>
+    <div class="btn-row"><button class="btn btn-cancel" onclick="fecharSocios()">Fechar</button></div>
+  </div>
+</div>
+
+<!-- MODAL RETIFICAÇÃO -->
+<div class="modal-overlay" id="retifModal">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-title" id="retifTitulo">Reabrir para retificação</div>
+    <p style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:10px">O encerramento volta a ficar em aberto e passa a constar como <b>Em retificação</b> (não conta como atraso). A data do encerramento original fica guardada. Ao encerrar de novo, fica como <b>Retificado</b>.</p>
+    <div id="retifAviso"></div>
+    <div class="form-group"><label class="form-label">Motivo da retificação</label><textarea class="form-control" id="retifMotivo" rows="3" placeholder="O que será corrigido…"></textarea></div>
+    <div class="btn-row"><button class="btn btn-cancel" onclick="document.getElementById('retifModal').classList.remove('open')">Cancelar</button><button class="btn btn-save" onclick="retifConfirmar()">Reabrir</button></div>
+  </div>
+</div>
+
+<!-- MODAL CONFIGURAÇÕES -->
+<div class="modal-overlay" id="configModal">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-title">⚙ Configurações do sistema</div>
+    <div class="form-group"><label class="form-label">Avisos de obrigações acessórias (dias antes do prazo de transmissão)</label>
+      <input type="text" class="form-control" id="cfgDias" placeholder="30, 15">
+      <div style="font-size:11px;color:var(--text3);margin-top:4px">Reuniões avisam no dia. Rotinas do setor e etapas só avisam quando atrasam.</div></div>
+    <label class="opcao-card"><input type="checkbox" id="cfgQuadro"><span><b>Sino de avisos balançando</b><br><small>O sino no alto balança quando há algo vencendo, atrasado ou marcado para hoje.</small></span></label>
+    <label class="opcao-card"><input type="checkbox" id="cfgNotif"><span><b>Notificação do aplicativo ao abrir</b><br><small>Uma notificação por dia com o resumo dos avisos.</small></span></label>
+    <label class="opcao-card" id="cfgWinWrap"><input type="checkbox" id="cfgWin"><span><b>Abrir o programa junto com o Windows</b><br><small>Só no aplicativo instalado. Assim o aviso aparece logo cedo. Vale só para este computador.</small></span></label>
+    <div class="btn-row"><button class="btn btn-cancel" onclick="testarNotificacao()">Testar notificação</button><button class="btn btn-cancel" onclick="document.getElementById('configModal').classList.remove('open')">Cancelar</button><button class="btn btn-save" onclick="salvarConfig()">Salvar</button></div>
   </div>
 </div>
 
@@ -1860,6 +1981,8 @@
       <button class="btn btn-cancel" id="relTab2" onclick="relTab(2)">📊 Relatório de controle</button>
     </div>
 
+    <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:10px">Visual do relatório <select class="doc-tipo-sel" style="width:260px" id="relTema" onchange="relTema(this.value)"><option value="cor">Colorido (tela e e-mail)</option><option value="claro">Para impressão (fundo branco)</option></select></label>
+
     <div id="relPane1">
       <p style="font-size:12px;color:var(--text2);margin-bottom:12px">Relatório por empresa para enviar ao cliente, com os documentos que ainda faltam nos meses escolhidos.</p>
       <div class="form-row">
@@ -1879,6 +2002,7 @@
         </label>
         <div id="relMeses" style="display:flex;flex-direction:column;gap:6px;max-height:170px;overflow:auto"></div>
       </div>
+      <label style="display:flex;gap:8px;font-size:13px;margin:8px 0;cursor:pointer"><input type="checkbox" id="relImpacto" onchange="relAtualizarPend()"> Incluir o impacto dos documentos pendentes</label>
       <div class="rel-preview" id="relPrev1"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <button class="btn btn-save" onclick="relCopiar()">📋 Copiar texto</button>
@@ -2392,7 +2516,7 @@ async function backupCompleto() {
     }
     const r = await coletarAnexos(ids);
     const completo = !r.faltando.length && !ilegiveis.length;
-    const json = JSON.stringify({ versao: 3, completo, exportadoEm: new Date().toISOString(), anoAtivo, relAssinatura: lsGet('relAssinatura') || '', cadastros: cad(), exercicios, anexos: r.anexos, anexosFaltando: r.faltando, exerciciosIlegiveis: ilegiveis });
+    const json = JSON.stringify({ versao: 3, completo, exportadoEm: new Date().toISOString(), anoAtivo, relAssinatura: lsGet('relAssinatura') || '', ...preferencias(), cadastros: cad(), exercicios, anexos: r.anexos, anexosFaltando: r.faltando, exerciciosIlegiveis: ilegiveis });
     const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
     const a = document.createElement('a');
     if (!desk.op('salvarComo', `fechamentos_COMPLETO_${carimboBackup()}${completo ? '' : '_INCOMPLETO'}.json`, json)) return;
@@ -2436,7 +2560,7 @@ async function importarCompleto(bkp) {
     if (!lsSet(chaveAno(a), JSON.stringify(prontos[a]))) { mostrarAvisoArmazenamento(); throw new Error(`Não foi possível gravar o exercício ${a} neste navegador.`); }
     registrarAno(a);
   }
-  if (bkp.relAssinatura) lsSet('relAssinatura', bkp.relAssinatura);
+  restaurarPreferencias(bkp);
   anoAtivo = anos.includes(bkp.anoAtivo) ? bkp.anoAtivo : anos.includes(anoAtivo) ? anoAtivo : Math.max(...anos);
   lsSet('anoAtual', String(anoAtivo));
   appData = prontos[anoAtivo] || initData();
@@ -2598,6 +2722,7 @@ let currentEmpresa = null;
 
 let avisouSalvar = false;
 function save() {
+  setTimeout(renderQuadroEntrada, 0);   // o sino aparece ou some conforme os avisos
   if (!Object.keys(appData).length && !lsGet(chaveAno(anoAtivo))) return;
   registrarAno(anoAtivo);
   let gravou = lsSet(chaveAno(anoAtivo), JSON.stringify(appData));
@@ -2709,6 +2834,7 @@ function showTab(t) {
 
 // ---- DASHBOARD ----
 function renderDashboard() {
+  renderQuadroEntrada();
   const names = Object.keys(appData);
   const totalEmpresas = names.length;
   const anoAtual = anoExercicio();
@@ -3064,6 +3190,7 @@ function renderTable() {
 }
 
 function renderMonths(nome) {
+  requestAnimationFrame(ajustarCartoes);
   const grid = document.getElementById('monthsGrid');
   grid.innerHTML = '';
   const hoje = new Date(); hoje.setHours(0,0,0,0);
@@ -3144,18 +3271,18 @@ function renderMonths(nome) {
         <div class="month-header">
           <span class="month-name">${MESES[i]}</span>
           <span class="month-hdr-right">
-            <span class="badge ${getStatusClass(m.status)}">${m.status}</span>
+            ${badgeStatusMes(nome, i)}
             ${(m.obsLista||[]).length ? `<span class="obs-ico" tabindex="0" role="button" aria-label="Ver observações" data-obs="${esc(obsTooltip(m))}">🗨️</span>` : ''}
           </span>
         </div>
         <div class="month-body">
-          <div class="deadline-row">${chipDoc}${chipFech}${seg(() => chipFaixas(nome, i))}${seg(() => chipNovosItens(nome, i))}${seg(() => chipDono(nome, i))}${seg(() => chipPeriodo(appData[nome].info, i))}</div>
-          ${seg(() => faixaFases(nome, i))}
           <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:${m.pct}%;background:${pctColor}"></div></div><span class="progress-pct" style="color:${pctColor}">${m.pct}%</span></div>
+          <div class="deadline-row"><div class="mc-prazos">${compactar(chipDoc).replace(/ \(\d+d\)</, "<")}${compactar(chipFech).replace(/ \(\d+d\)</, "<")}</div>${seg(() => chipFaixas(nome, i))}${seg(() => chipNovosItens(nome, i))}${seg(() => chipDono(nome, i))}${seg(() => chipPeriodo(appData[nome].info, i))}</div>
+          
           <div class="mc-grid">
             <div class="mc-cell"><div class="mc-lbl">Doc. recebida</div><div class="mc-val">${okIcon(m.docRecebida)}${dataRec?` <span class="mono" style="color:var(--text3);font-size:11px">· ${dataRec}</span>`:''}</div></div>
             <div class="mc-cell"><div class="mc-lbl">Doc. importada</div><div class="mc-val">${okIcon(docImportadaCalc(nome, i))}</div></div>
-            <div class="mc-cell" style="grid-column:1 / -1"><div class="mc-lbl">Pendências</div><div class="mc-val" style="color:var(--amber)" title="${esc(m.pendencias||'')}">${esc(m.pendencias)||'—'}</div></div>
+            <div class="mc-cell${m.pendencias?'':' vazio'}" style="grid-column:1 / -1"><div class="mc-lbl">Pendências</div><div class="mc-val" style="color:var(--amber)" title="${esc(m.pendencias||'')}">${esc(m.pendencias)||'—'}</div></div>
           </div>
           <div class="mc-steps">${stepsHTML}</div>
           ${seg(() => blocoEncerramento(nome, i))}
@@ -3198,12 +3325,6 @@ function faixasDoMes(nome, i) {
   etapasDoMes(nome, i).forEach(t => { const n = nivelDaEtapa(info, t); out[n].t++; if (concl || marc.includes(t)) out[n].d++; });
   (m.etapasExtras || []).forEach(t => { out.mes.t++; if (concl || marc.includes('extra:' + t)) out.mes.d++; });
   return out;
-}
-function chipFaixas(nome, i) {
-  const f = faixasDoMes(nome, i);
-  if (!f.periodo.t && !f.exercicio.t) return '';
-  const chip = (rot, x, tip) => x.t ? `<span class="deadline-chip ${x.d === x.t ? 'deadline-ok' : 'deadline-future'}" title="${tip}">${x.d === x.t ? '✓' : '◔'} ${rot} ${x.d}/${x.t}</span>` : '';
-  return chip('Entrega', f.mes, 'Entrega do mês') + chip('Período', f.periodo, 'Fechamento do período') + chip('Exercício', f.exercicio, 'Encerramento do exercício');
 }
 // Aviso no cartão: o cadastro ganhou itens depois da última edição do mês (o percentual muda, mas nada foi desmarcado)
 function chipNovosItens(nome, i) {
@@ -3286,6 +3407,7 @@ function montarBancos() {   // na primeira vez, monta o Banco a partir do que as
   if (!c.etapasMontadas) { if (!c.etapasBase.length) garantirBase(); c.etapasMontadas = true; mudou = true; }
   if (!c.docsMontados) { garantirDocsBase(); c.docsMontados = true; mudou = true; }
   if (garantirModelos()) mudou = true;
+  if (garantirObrigacoes()) mudou = true;
   if (mudou) cadSalvar();
 }
 function setBancoAba(a) { bancoAba = a; renderBanco(); }
@@ -3296,7 +3418,9 @@ function renderBanco() {
   document.getElementById('bdBtnEtapas').classList.toggle('ativo', bancoAba === 'etapas');
   document.getElementById('bancoDocs').style.display = bancoAba === 'docs' ? '' : 'none';
   document.getElementById('bancoEtapas').style.display = bancoAba === 'etapas' ? '' : 'none';
-  if (bancoAba === 'docs') renderBancoDocs(); else renderBancoEtapas();
+  document.getElementById('bdBtnObrig').classList.toggle('ativo', bancoAba === 'obrig');
+  document.getElementById('bancoObrig').style.display = bancoAba === 'obrig' ? '' : 'none';
+  if (bancoAba === 'docs') renderBancoDocs(); else if (bancoAba === 'obrig') renderBancoObrig(); else renderBancoEtapas();
 }
 const optsFase = sel => `<option value="">Automática pelo nome</option>${FASES.map(f => `<option value="${f.k}" ${sel === f.k ? 'selected' : ''}>${f.curto}</option>`).join('')}`;
 const optsNivel = sel => Object.keys(NIVEIS).map(k => `<option value="${k}" ${sel === k ? 'selected' : ''}>${NIVEIS[k]}</option>`).join('');
@@ -3651,34 +3775,6 @@ function encerramentosDoMes(info, i) {   // o que dá para encerrar neste mês
   if (i === 11) out.push('exercicio');
   return out;
 }
-function blocoEncerramento(nome, i) {
-  const info = appData[nome].info, m = appData[nome].meses[i], lista = encerramentosDoMes(info, i), ano = anoExercicio();
-  if (!lista.length) return '';
-  const prazo = ultimoDiaMes(ano, i + 1), esc = escHtml(nome).replace(/'/g, '&#39;');
-  const itens = lista.map(t => {
-    const campo = t === 'periodo' ? 'encPeriodo' : 'encExercicio', rot = t === 'periodo' ? `Encerrar ${nomePeriodo(info, i)}` : (info.encerramento === 'Anual' ? 'Encerrar exercício e período' : 'Encerrar exercício');
-    if (dataIsoOk(m[campo])) return `<span class="enc-ok">✓ ${t === 'periodo' ? `${nomePeriodo(info, i)} encerrado` : 'Exercício encerrado'} em ${fmtData(isoParaData(m[campo]))}</span><button type="button" class="enc-desf" onclick="desfazerEncerramento('${esc}',${i},'${t}')">desfazer</button>`;
-    return `<button type="button" class="enc-btn" onclick="encerrar('${esc}',${i},'${t}')">🔒 ${rot}</button>${deadlineChip(prazo, false, 'até ')}`;
-  });
-  return `<div class="enc-row">${itens.join('<span style="flex-basis:100%;height:0"></span>')}</div>`;
-}
-function encerrar(nome, i, tipo) {
-  const info = appData[nome].info, m = appData[nome].meses[i], f = faixasDoMes(nome, i), alvo = tipo === 'periodo' ? f.periodo : f.exercicio, pend = alvo.t - alvo.d;
-  const rot = tipo === 'periodo' ? `o ${nomePeriodo(info, i)}` : 'o exercício';
-  if (!confirm(`Encerrar ${rot} de ${nome}?` + (pend ? `\n\nHá ${pend} etapa(s) de "${NIVEIS[tipo === 'periodo' ? 'periodo' : 'exercicio']}" ainda pendente(s).` : '') + `\n\nA data de hoje (${fmtData(new Date())}) será registrada; dá para ajustar depois em Editar fechamento.`)) return;
-  const antes = { p: m.encPeriodo, e: m.encExercicio };
-  if (tipo === 'periodo') m.encPeriodo = hojeISO(); else { m.encExercicio = hojeISO(); if (info.encerramento === 'Anual') m.encPeriodo = m.encExercicio; }
-  if (save() === false) { m.encPeriodo = antes.p; m.encExercicio = antes.e; return; }
-  renderMonths(nome);
-}
-function desfazerEncerramento(nome, i, tipo) {
-  const m = appData[nome].meses[i];
-  if (!confirm(`Desfazer o encerramento ${tipo === 'periodo' ? 'do período' : 'do exercício'} de ${nome}?\n\nO mês volta a aparecer como não encerrado.`)) return;
-  const antes = { p: m.encPeriodo, e: m.encExercicio };
-  if (tipo === 'periodo') m.encPeriodo = ''; else { m.encExercicio = ''; if (appData[nome].info.encerramento === 'Anual') m.encPeriodo = ''; }
-  if (save() === false) { m.encPeriodo = antes.p; m.encExercicio = antes.e; return; }
-  renderMonths(nome);
-}
 function prepararEncerramentoModal(nome, mesIdx, m) {
   const lista = encerramentosDoMes(appData[nome].info, mesIdx), anual = appData[nome].info.encerramento === 'Anual';
   const per = lista.includes('periodo'), ex = lista.includes('exercicio');
@@ -3694,20 +3790,437 @@ function salvarEncerramentoModal(nome, mesIdx, m) {
   if (lista.includes('periodo')) m.encPeriodo = document.getElementById('fEncPeriodo').value || '';
   if (lista.includes('exercicio')) { m.encExercicio = document.getElementById('fEncExercicio').value || ''; if (anual) m.encPeriodo = m.encExercicio; }
 }
-function alertasEncerramento(nome, hoje, lim) {   // períodos perto de encerrar ou com prazo vencido
+
+// ---- OBRIGAÇÕES ACESSÓRIAS, ROTINAS DO SETOR, DEPENDÊNCIAS, RETIFICAÇÃO, AVISOS E CONFIGURAÇÕES ----
+const GRUPOS_OBRIG = { acessoria: '📑 Obrigações acessórias (declarações)', rotina: '🧮 Rotinas do setor' };
+const FREQ = { anual: 'Anual', trimestral: 'Trimestral', mensal: 'Mensal' };
+const MARCOS = { mes: 'Mês entregue', periodo: 'Período encerrado', exercicio: 'Exercício encerrado' };
+const SIT_OBRIG = { bloqueada: ['Bloqueada', 'em-andamento'], liberada: ['Liberada', 'parcial'], cumprida: ['Cumprida', 'concluido'], transmitida: ['Transmitida', 'concluido'], atrasada: ['Atrasada', 'pendente'] };
+// Padrão do escritório: obrigações, dependências e modelos (só cadastro, sem dados de empresas)
+const OBRIG_PADRAO = [{"nome":"ECD","grupo":"acessoria","freq":"anual","aviso":true,"valor":false,"marcos":["mes","periodo","exercicio"],"deps":["DRE","DLPA","Índices","Encerramento do trimestre","Apuração do lucro","Apuração do CMV ou CSP"]},{"nome":"ECF","grupo":"acessoria","freq":"anual","aviso":true,"valor":false,"marcos":["exercicio","periodo","mes"],"deps":["Encerramento do trimestre","DRE","DLPA","Índices","Apuração do lucro","Apuração do CMV ou CSP"]},{"nome":"REINF","grupo":"acessoria","freq":"mensal","aviso":true,"valor":false,"marcos":["mes"],"socios":true,"deps":["Apuração do Lucro Distribuido/Antecipado"]},{"nome":"LALUR e LAX","grupo":"acessoria","freq":"trimestral","aviso":true,"valor":false,"marcos":["mes","periodo"],"deps":["Encerramento do trimestre","Apuração do lucro","Apuração do CMV ou CSP","DRE"]},{"nome":"Livro diário (Junta Comercial)","grupo":"acessoria","freq":"anual","aviso":true,"valor":false,"marcos":["mes","periodo","exercicio"],"soSePedido":true,"deps":["Apuração do lucro","Apuração do CMV ou CSP","DRE","DLPA","Índices"]},{"nome":"Apuração do CMV ou CSP","grupo":"rotina","freq":"mensal","aviso":false,"valor":true,"marcos":[],"deps":[]},{"nome":"Apuração do lucro","grupo":"rotina","freq":"trimestral","aviso":false,"valor":true,"marcos":["mes","periodo"],"deps":["Apuração do CMV ou CSP","Encerramento do trimestre","DRE"]},{"nome":"Encerramento do trimestre","grupo":"rotina","freq":"trimestral","aviso":false,"valor":false,"marcos":["mes","periodo"],"deps":["DRE","Apuração do CMV ou CSP"]},{"nome":"DRE","grupo":"rotina","freq":"trimestral","aviso":false,"valor":false,"marcos":["mes"],"deps":["Apuração do CMV ou CSP"]},{"nome":"DLPA","grupo":"rotina","freq":"anual","aviso":false,"valor":false,"marcos":["exercicio","periodo","mes"],"deps":["Apuração do CMV ou CSP","Apuração do lucro","Encerramento do trimestre","DRE"]},{"nome":"Índices","grupo":"rotina","freq":"anual","aviso":false,"valor":false,"marcos":["mes","periodo","exercicio"],"deps":["Encerramento do trimestre","Apuração do lucro","Apuração do CMV ou CSP","DRE"]},{"nome":"Apuração do Lucro Distribuido/Antecipado","grupo":"rotina","freq":"mensal","aviso":false,"valor":true,"marcos":["mes"],"deps":[]}];
+const MODELOS_OBRIG_PADRAO = [["Simples Nacional",["REINF","Livro diário (Junta Comercial)","Apuração do CMV ou CSP","Apuração do lucro","Encerramento do trimestre","DRE","DLPA","Índices","Apuração do Lucro Distribuido/Antecipado"]],["Lucro Presumido",["ECD","ECF","REINF"]],["Lucro Real",["ECD","ECF","REINF","LALUR e LAX","Encerramento do trimestre"]]];
+const chaveNome = t => String(t).trim().toLowerCase();
+function obrigPadroes() {
+  const lista = OBRIG_PADRAO.map(x => ({ ...x, id: novoId('o'), marcos: [...x.marcos] }));
+  lista.forEach(x => x.deps = x.deps.map(nm => (lista.find(y => y.nome === nm) || {}).id).filter(Boolean));
+  return lista;
+}
+function garantirObrigacoes() {
+  const c = cad();
+  if (!Array.isArray(c.obrigacoes) || !c.obrigacoes.length) { c.obrigacoes = obrigPadroes(); c.obrigPre = 1; return true; }
+  if (c.obrigPre) return false;
+  // cadastro que já existia: completa uma única vez, sem trocar o que foi marcado
+  const achar = nm => c.obrigacoes.find(x => chaveNome(x.nome) === chaveNome(nm));
+  const novo = OBRIG_PADRAO.find(x => /distribu/i.test(x.nome));
+  if (novo && !achar(novo.nome)) c.obrigacoes.push({ ...novo, id: novoId('o'), deps: [], marcos: [...novo.marcos] });
+  OBRIG_PADRAO.forEach(p => { const x = achar(p.nome); if (!x || (x.deps || []).length || (x.marcos || []).length) return; x.deps = p.deps.map(nm => (achar(nm) || {}).id).filter(Boolean); x.marcos = [...p.marcos]; });
+  c.obrigPre = 1; return true;
+}
+const freqDe = (info, c) => (info.obrigFreq || {})[c.id] || c.freq;
+function obrigDaEmpresa(nome) {   // livro diário não entra em quem faz ECD
+  const sel = appData[nome].info.obrigacoes || [], cats = cad().obrigacoes || [];
+  const temECD = cats.some(c => sel.includes(c.id) && /^ECD$/i.test(c.nome.trim()));
+  return cats.filter(c => sel.includes(c.id) && !(c.soSePedido && temECD)).map(c => ({ ...c, freq: freqDe(appData[nome].info, c) }));
+}
+function basesDe(freq) { return freq === 'anual' ? ['A'] : freq === 'trimestral' ? ['T1', 'T2', 'T3', 'T4'] : Array.from({ length: 12 }, (_, i) => 'M' + String(i + 1).padStart(2, '0')); }
+function rotuloBase(b) { return b === 'A' ? `Ano-base ${anoExercicio()}` : b[0] === 'T' ? `${b[1]}º trimestre` : MESES[parseInt(b.slice(1)) - 1]; }
+function mesesDaBase(b) { if (b === 'A') return [...Array(12).keys()]; if (b[0] === 'T') { const q = +b[1] - 1; return [q * 3, q * 3 + 1, q * 3 + 2]; } return [parseInt(b.slice(1)) - 1]; }
+function dataEncTri(nome, cat, base) {
+  if (!/encerramento do trimestre/i.test(cat.nome) || base[0] !== 'T') return '';
+  const m = appData[nome].meses[+base[1] * 3 - 1], rt = retifDe(m, 'periodo');
+  return dataIsoOk(m.encPeriodo) && !(rt && !rt.refeito) ? m.encPeriodo : '';
+}
+function recObrig(nome, cat, base) { const g = ((appData[nome].obrig || {})[`${cat.id}|${base}`]) || {}, d = dataEncTri(nome, cat, base); const r = { ...g }, k = cat.grupo === 'acessoria' ? 'pTransm' : 'pCump', pz = prazoPadrao(nome, cat, base);
+  if (pz && (cat.grupo !== 'acessoria' || !r[k])) r[k] = pz; if (d) r.dCump = d; return r; }
+const concluidaObrig = (cat, r) => cat.grupo === 'acessoria' ? !!r.dTransm : !!r.dCump;
+function parseValor(v) { const n = parseFloat(String(v).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.')); return isNaN(n) ? '' : n; }
+const fmtBRL = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+function valorObrig(cat, r) { return cat.socios ? (r.lanc || []).reduce((t, x) => t + (+x.valor || 0), 0) : (+r.valor || 0); }
+function pendenciasDeps(nome, cat, base) {
+  const emp = appData[nome], out = [], cats = cad().obrigacoes || [], sel = emp.info.obrigacoes || [], meses = mesesDaBase(base);
+  (cat.deps || []).forEach(did => {
+    const dc = cats.find(x => x.id === did); if (!dc || !sel.includes(dc.id)) return;
+    basesDe(freqDe(emp.info, dc)).filter(b => mesesDaBase(b).some(m => meses.includes(m))).forEach(b => { if (!concluidaObrig(dc, recObrig(nome, dc, b))) out.push(`${dc.nome} (${rotuloBase(b)})`); });
+  });
+  (cat.marcos || []).forEach(k => {
+    if (k === 'mes') { const falta = meses.filter(i => emp.meses[i].status !== 'Concluído'); if (falta.length) out.push(`Mês entregue (${falta.map(i => MESES[i].slice(0, 3)).join(', ')})`); }
+    else if (k === 'periodo') { const alvo = Math.max(...meses.map(i => emp.info.encerramento === 'Anual' || meses.length === 12 ? 11 : Math.floor(i / 3) * 3 + 2)); if (!dataIsoOk(emp.meses[alvo].encPeriodo)) out.push('Período encerrado'); }
+    else if (k === 'exercicio') { if (!dataIsoOk(emp.meses[11].encExercicio)) out.push('Exercício encerrado'); }
+  });
+  return out;
+}
+function situacaoObrig(nome, cat, base) {
+  const r = recObrig(nome, cat, base), prazo = (cat.grupo === 'acessoria' ? r.pTransm : r.pCump) || '', atraso = !!prazo && prazo < hojeISO();
+  if (concluidaObrig(cat, r)) return { k: cat.grupo === 'acessoria' ? 'transmitida' : 'cumprida', pend: [] };
+  const pend = pendenciasDeps(nome, cat, base);
+  if (pend.length && !r.liberado) return { k: 'bloqueada', pend, atraso };
+  return { k: atraso ? 'atrasada' : 'liberada', pend: r.liberado ? pend : [] };
+}
+function ordenarPorDependencia(cats) {
+  const nivel = (c, vistos = []) => vistos.includes(c.id) ? 0 : Math.max(0, ...(c.deps || []).map(id => cats.find(x => x.id === id)).filter(Boolean).map(d => 1 + nivel(d, [...vistos, c.id])));
+  const marco = c => Math.max(0, ...(c.marcos || []).map(k => ['mes', 'periodo', 'exercicio'].indexOf(k) + 1));
+  return [...cats].sort((a, b) => nivel(a) - nivel(b) || marco(a) - marco(b));
+}
+function renderObrigacoes(nome) {
+  const box = document.getElementById('obrigBox'); if (!box || !appData[nome]) return;
+  const cats = obrigDaEmpresa(nome);
+  if (!cats.length) { box.innerHTML = '<div class="reu-card" style="color:var(--text2);font-size:13px">Nenhuma obrigação ou rotina selecionada para esta empresa. Use <b>✏ Editar Cadastro → 📑 Obrigações e rotinas da empresa</b>.</div>'; return; }
+  let total = 0, concl = 0, html = '';
+  [ordenarPorDependencia(cats)].forEach(lista => {
+    lista.forEach((cat, ordem) => {
+      const linhas = basesDe(cat.freq).map(b => {
+        const r = recObrig(nome, cat, b), sit = situacaoObrig(nome, cat, b), bloq = sit.k === 'bloqueada', ac = cat.grupo === 'acessoria';
+        total++; if (concluidaObrig(cat, r)) concl++;
+        const [rot, cls] = SIT_OBRIG[sit.k], c = `'${cat.id}','${b}'`;
+        const dt = (rotulo, campo, dis) => `<label>${rotulo}<input type="date" value="${escHtml(r[campo] || '')}" ${dis ? 'disabled' : ''} onchange="obrigData(${c},'${campo}',this)" onblur="obrigSaiu()" onkeydown="if(event.key==='Enter')this.blur()"></label>`;
+        return `<div class="ob-row ob-${sit.k}"><span class="ob-base">${rotuloBase(b)}</span><span class="badge ${cls}">${rot}</span>
+          ${ac ? dt('Prazo de transmissão', 'pTransm') + dt('Data de transmissão', 'dTransm', bloq) : dt('Prazo (automático)', 'pCump', true) + dt('Cumprida em', 'dCump', bloq || !!dataEncTri(nome, cat, b))}${dataEncTri(nome, cat, b) ? '<span class="ob-motivo">🔗 Encerrado no cartão do mês</span>' : ''}
+          ${cat.valor && !cat.socios ? `<label>Valor (R$)<input type="text" inputmode="decimal" value="${r.valor !== undefined && r.valor !== '' ? escHtml(Number(r.valor).toLocaleString('pt-BR', { minimumFractionDigits: 2 })) : ''}" placeholder="0,00" onchange="obrigSet(${c},'valor',this.value)"></label>` : ''}
+          ${cat.socios ? `<button type="button" class="bd-btn" onclick="abrirSocios(${c})">👥 Sócios · ${(r.lanc || []).length} lançamento(s)${valorObrig(cat, r) ? ' · ' + fmtBRL(valorObrig(cat, r)) : ''}</button>` : ''}
+          ${bloq ? `<span class="ob-motivo">🔒 Aguardando: ${sit.pend.map(escHtml).join(' · ')}</span><button type="button" class="bd-btn" onclick="obrigSet(${c},'liberado',true)">Liberar mesmo assim</button>` : ''}
+          ${r.liberado && sit.pend.length ? `<span class="ob-motivo">⚠ Liberada manualmente (ainda falta: ${sit.pend.map(escHtml).join(' · ')})</span><button type="button" class="bd-btn" onclick="obrigSet(${c},'liberado',false)">Desfazer</button>` : ''}
+        </div>`;
+      }).join('');
+      const nv = Math.max(0, ...basesDe(cat.freq).map(b => { const r = recObrig(nome, cat, b), ac = cat.grupo === 'acessoria', pz = ac ? r.pTransm : r.pCump; if (!pz || (ac ? r.dTransm : r.dCump)) return 0; const d = difDias(isoParaData(pz), hojeMeia()); return d <= 0 ? 2 : d <= 5 ? 1 : 0; }));
+      html += `<div class="ob-cat ${['', 'ob-amarela', 'ob-vermelha'][nv]} ${obMin.has(cat.id) ? 'min' : ''}"><div class="ob-cat-h"><button type="button" class="bd-btn" title="Minimizar / maximizar" onclick="obMinimizar('${cat.id}')">${obMin.has(cat.id) ? '▸' : '▾'}</button>${nv ? `<span class="badge ${nv === 2 ? 'pendente' : 'em-andamento'}">${nv === 2 ? 'Vence hoje ou atrasada' : 'Prazo próximo'}</span>` : ''}<b>${ordem + 1}º · ${escHtml(cat.nome)}</b><span class="badge nao-iniciado">${GRUPOS_OBRIG[cat.grupo]}</span><span class="badge nao-iniciado">${FREQ[cat.freq]}</span>${cat.aviso ? '<span class="badge parcial">avisa antes do prazo</span>' : ''}${(cat.deps || []).length || (cat.marcos || []).length ? `<span style="font-size:11px;color:var(--text3)">depende de: ${[...(cat.deps || []).map(id => ((cad().obrigacoes || []).find(x => x.id === id) || {}).nome).filter(Boolean), ...(cat.marcos || []).map(k => MARCOS[k])].map(escHtml).join(' · ')}</span>` : ''}</div>${linhas}</div>`;
+    });
+  });
+  const pct = total ? Math.round(concl / total * 100) : 0;
+  box.innerHTML = `<div style="margin-bottom:8px"><button type="button" class="bd-btn" onclick="obTodas(true)">Minimizar todas</button> <button type="button" class="bd-btn" onclick="obTodas(false)">Maximizar todas</button></div><div class="ob-resumo"><b>Obrigações do ano-base ${anoExercicio()}</b><span>${concl} de ${total} concluídas</span><div class="progress-bar" style="width:160px"><div class="progress-fill" style="width:${pct}%;background:${getProgressColor(pct)}"></div></div><b style="color:${getProgressColor(pct)}">${pct}%</b></div><div style="font-size:11px;color:var(--text3);margin-bottom:6px">Concluída = rotina cumprida ou acessória transmitida. As datas dos prazos são suas (mudam de ano para ano). Este percentual é próprio e não altera o percentual dos meses.</div>` + html;
+}
+const obMin = new Set();
+function obMinimizar(id) { obMin.has(id) ? obMin.delete(id) : obMin.add(id); renderObrigacoes(currentEmpresa); }
+function obTodas(min) { obMin.clear(); if (min) obrigDaEmpresa(currentEmpresa).forEach(c => obMin.add(c.id)); renderObrigacoes(currentEmpresa); }
+let obrigMudou = false;
+function obrigData(catId, base, campo, el) {   // grava sem redesenhar, para não interromper a digitação
+  const v = el.value; if (v && v < '1900') return;   // ano ainda incompleto
+  obrigSet(catId, base, campo, v, true); obrigMudou = true;
+}
+function obrigSaiu() {
+  setTimeout(() => { const a = document.activeElement; if (!obrigMudou || (a && a.type === 'date' && a.closest('#obrigBox'))) return; obrigMudou = false; renderObrigacoes(currentEmpresa); renderQuadroEntrada(); }, 150);
+}
+function obrigSet(catId, base, campo, v, semDesenhar) {
+  const emp = appData[currentEmpresa]; emp.obrig = emp.obrig || {};
+  const k = `${catId}|${base}`, r = emp.obrig[k] = emp.obrig[k] || {}, antes = r[campo];
+  r[campo] = campo === 'valor' ? parseValor(v) : v;
+  if (save() === false) r[campo] = antes;
+  if (!semDesenhar) renderObrigacoes(currentEmpresa);
+}
+// ----- REINF: sócios e lançamentos -----
+let socCtx = null;
+function abrirSocios(catId, base) { socCtx = { catId, base }; renderSocios(); document.getElementById('sociosModal').classList.add('open'); }
+function fecharSocios() { document.getElementById('sociosModal').classList.remove('open'); socCtx = null; renderObrigacoes(currentEmpresa); }
+function renderSocios() {
+  const emp = appData[currentEmpresa], cat = (cad().obrigacoes || []).find(c => c.id === socCtx.catId), r = recObrig(currentEmpresa, cat, socCtx.base), socios = emp.info.socios || [];
+  document.getElementById('sociosTitulo').textContent = `${cat.nome} — ${rotuloBase(socCtx.base)} · ${currentEmpresa}`;
+  document.getElementById('sociosLista').innerHTML = socios.map(x => `<span class="reu-pchip">${escHtml(x.nome)}${x.cpf ? `<small>${escHtml(x.cpf)}</small>` : ''}<button type="button" title="Remover sócio" onclick="socDel('${x.id}')">×</button></span>`).join('') || '<span style="font-size:12px;color:var(--text3)">Nenhum sócio cadastrado.</span>';
+  document.getElementById('lancSocio').innerHTML = socios.map(x => `<option value="${x.id}">${escHtml(x.nome)}</option>`).join('') || '<option value="">(cadastre um sócio)</option>';
+  document.getElementById('lancLista').innerHTML = (r.lanc || []).map(x => `<div class="reu-prow" style="font-size:12px"><span style="flex:1">${escHtml(x.nome)}${x.cpf ? ' · ' + escHtml(x.cpf) : ''} — ${x.tipo === 'antecipacao' ? 'Antecipação' : 'Distribuição'} de lucros</span><span>${x.data ? fmtDataISO(x.data) : 'sem data'}</span><b>${fmtBRL(x.valor)}</b><button type="button" class="reu-mini" onclick="lancDel('${x.id}')">×</button></div>`).join('') + ((r.lanc || []).length ? `<div style="text-align:right;font-size:13px;margin-top:4px"><b>Total: ${fmtBRL(valorObrig(cat, r))}</b></div>` : '<div style="font-size:12px;color:var(--text3)">Nenhum lançamento.</div>');
+}
+function socAdd() {
+  const nome = document.getElementById('socNome').value.trim(); if (!nome) { document.getElementById('socNome').focus(); return; }
+  const info = appData[currentEmpresa].info; info.socios = info.socios || []; info.socios.push({ id: novoId('s'), nome, cpf: document.getElementById('socCpf').value.trim() });
+  document.getElementById('socNome').value = ''; document.getElementById('socCpf').value = ''; save(); renderSocios();
+}
+function socDel(id) { const info = appData[currentEmpresa].info; if (!confirm('Remover este sócio da lista? Os lançamentos já feitos continuam com o nome dele.')) return; info.socios = (info.socios || []).filter(x => x.id !== id); save(); renderSocios(); }
+function lancAdd() {
+  const emp = appData[currentEmpresa], soc = (emp.info.socios || []).find(x => x.id === document.getElementById('lancSocio').value), valor = parseValor(document.getElementById('lancValor').value);
+  if (!soc) { alert('Cadastre e escolha um sócio.'); return; }
+  if (valor === '' || valor <= 0) { alert('Informe o valor do lançamento.'); return; }
+  emp.obrig = emp.obrig || {}; const k = `${socCtx.catId}|${socCtx.base}`, r = emp.obrig[k] = emp.obrig[k] || {}; r.lanc = r.lanc || [];
+  r.lanc.push({ id: novoId('l'), socioId: soc.id, nome: soc.nome, cpf: soc.cpf || '', tipo: document.getElementById('lancTipo').value, valor, data: document.getElementById('lancData').value || '' });
+  document.getElementById('lancValor').value = ''; save(); renderSocios();
+}
+function lancDel(id) { const r = appData[currentEmpresa].obrig[`${socCtx.catId}|${socCtx.base}`]; r.lanc = (r.lanc || []).filter(x => x.id !== id); save(); renderSocios(); }
+
+// ----- Banco de Dados: catálogo de obrigações e dependências -----
+let obAberto = null;
+function dependeTransitivo(catId, alvoId, vis = new Set()) {   // catId depende (direta ou indiretamente) de alvoId?
+  if (vis.has(catId)) return false; vis.add(catId);
+  const c = (cad().obrigacoes || []).find(x => x.id === catId); if (!c) return false;
+  return (c.deps || []).some(d => d === alvoId || dependeTransitivo(d, alvoId, vis));
+}
+function renderBancoObrigBase() {
+  const box = document.getElementById('bancoObrig'), cats = cad().obrigacoes || [];
+  const sel = (opts, v, fn) => `<select onchange="${fn}(this.value)">${Object.keys(opts).map(k => `<option value="${k}" ${v === k ? 'selected' : ''}>${opts[k]}</option>`).join('')}</select>`;
+  const cartao = c => {
+    const aberto = obAberto === c.id, resumo = [...(c.deps || []).map(id => (cats.find(x => x.id === id) || {}).nome).filter(Boolean), ...(c.marcos || []).map(k => MARCOS[k])];
+    const corpo = aberto ? `<div class="corpo"><div style="font-size:12px;color:var(--text2);margin-bottom:6px">Esta ${c.grupo === 'acessoria' ? 'obrigação' : 'rotina'} só é liberada quando tudo o que estiver marcado abaixo estiver cumprido. Nada vem marcado de fábrica: você define.</div>
+      <div class="lista">${cats.filter(x => x.id !== c.id).map(x => `<label><input type="checkbox" ${(c.deps || []).includes(x.id) ? 'checked' : ''} onchange="bdObDep('${c.id}','${x.id}',this.checked)" style="accent-color:var(--accent);margin-top:2px"><span>${escHtml(x.nome)} <small style="color:var(--text3)">· ${FREQ[x.freq]}</small></span></label>`).join('')}</div>
+      <div style="margin-top:8px;font-size:12px;color:var(--text2)">Também depende de: ${Object.keys(MARCOS).map(k => `<label style="margin-right:12px;cursor:pointer"><input type="checkbox" ${(c.marcos || []).includes(k) ? 'checked' : ''} onchange="bdObMarco('${c.id}','${k}',this.checked)" style="accent-color:var(--accent)"> ${MARCOS[k]}</label>`).join('')}</div></div>` : '';
+    return `<div class="bd-modelo"><div class="topo"><input type="text" value="${escHtml(c.nome)}" onchange="bdObMudar('${c.id}','nome',this.value)" style="background:var(--bg);border:1px solid var(--border2);border-radius:7px;color:var(--text);padding:6px 9px;font-size:13px;min-width:190px">
+      ${sel(GRUPOS_OBRIG, c.grupo, `v => bdObMudar('${c.id}','grupo',v)`)}${sel(FREQ, c.freq, `v => bdObMudar('${c.id}','freq',v)`)}
+      <label style="font-size:12px"><input type="checkbox" ${c.aviso ? 'checked' : ''} onchange="bdObMudar('${c.id}','aviso',this.checked)" style="accent-color:var(--accent)"> avisa antes do prazo</label>
+      <label style="font-size:12px"><input type="checkbox" ${c.valor ? 'checked' : ''} onchange="bdObMudar('${c.id}','valor',this.checked)" style="accent-color:var(--accent)"> tem valor (R$)</label>
+      <span style="margin-left:auto;display:flex;gap:6px">${c.grupo === 'acessoria' ? `<button type="button" class="bd-btn" onclick="bdPrazoAbrir('${c.id}')">📅 Prazo</button>` : ''}<button type="button" class="bd-btn" onclick="bdObAbrir('${c.id}')">🔗 Dependências (${resumo.length})</button><button type="button" class="bd-btn perigo" title="Excluir" onclick="bdObExcluir('${c.id}')">🗑</button></span></div>
+      ${resumo.length && !aberto ? `<div class="et-dica">Depende de: ${resumo.map(escHtml).join(' · ')}</div>` : ''}${c.grupo === 'acessoria' && prazoAberto.has(c.id) ? `<div class="corpo"><div style="font-size:12px;color:var(--text2);margin-bottom:6px">Prazo em DD/MM. Em branco vale a regra geral, mostrada em cinza.</div>${linhaPrazoAcessoria(c)}</div>` : ''}${corpo}</div>`;
+  };
+  box.innerHTML = `<div class="bd-novo"><input type="text" id="bdObNome" placeholder="Nome da nova obrigação ou rotina…"><select id="bdObGrupo">${Object.keys(GRUPOS_OBRIG).map(k => `<option value="${k}">${GRUPOS_OBRIG[k]}</option>`).join('')}</select><select id="bdObFreq">${Object.keys(FREQ).map(k => `<option value="${k}">${FREQ[k]}</option>`).join('')}</select><button type="button" class="btn btn-save" style="padding:7px 14px;font-size:12px" onclick="bdObNovo()">＋ Adicionar ao Banco</button></div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:10px">Aqui ficam as obrigações acessórias (com prazos de cumprimento e transmissão) e as rotinas do setor. Cada empresa escolhe as que se aplicam no próprio cadastro. As <b>rotinas</b> têm prazo automático: último dia do mês seguinte ao fim do mês, trimestre ou exercício. As <b>dependências</b> definem o que precisa estar cumprido antes de liberar cada item. "Avisa antes do prazo" vale para as obrigações acessórias (30 e 15 dias, configurável em ⚙ Configurações).</div>` +
+    ['acessoria', 'rotina'].map(g => `<h3 class="ob-grupo">${GRUPOS_OBRIG[g]}</h3>` + cats.filter(c => c.grupo === g).map(cartao).join('')).join('');
+}
+function bdObAbrir(id) { obAberto = obAberto === id ? null : id; renderBancoObrig(); }
+function bdObNovo() {
+  const nome = document.getElementById('bdObNome').value.trim(); if (!nome) { document.getElementById('bdObNome').focus(); alert('Escreva o nome.'); return; }
+  if ((cad().obrigacoes || []).some(c => normTxt(c.nome) === normTxt(nome))) { alert('Já existe uma obrigação ou rotina com esse nome.'); return; }
+  const c = { id: novoId('o'), nome, grupo: document.getElementById('bdObGrupo').value, freq: document.getElementById('bdObFreq').value, aviso: false, valor: false, deps: [], marcos: [] };
+  cad().obrigacoes.push(c); obAberto = c.id; cadSalvar(); renderBancoObrig();
+}
+function bdObMudar(id, campo, v) {
+  const c = (cad().obrigacoes || []).find(x => x.id === id); if (!c) return;
+  if (campo === 'nome') { v = String(v).trim(); if (!v || cad().obrigacoes.some(x => x !== c && normTxt(x.nome) === normTxt(v))) { alert('Nome vazio ou já usado.'); renderBancoObrig(); return; } }
+  if (campo === 'freq' && v !== c.freq && Object.values(appData).some(e => Object.keys(e.obrig || {}).some(k => k.startsWith(id + '|'))) && !confirm('Já há datas preenchidas para esta obrigação. Ao mudar a frequência, elas ficam guardadas mas deixam de aparecer. Continuar?')) { renderBancoObrig(); return; }
+  c[campo] = v; cadSalvar(); renderBancoObrig();
+}
+function bdObDep(id, depId, marcado) {
+  const c = cad().obrigacoes.find(x => x.id === id); if (!c) return;
+  if (marcado && (depId === id || dependeTransitivo(depId, id))) { alert('Isso criaria uma dependência circular (uma depende da outra). Não é permitido.'); renderBancoObrig(); return; }
+  c.deps = marcado ? [...new Set([...(c.deps || []), depId])] : (c.deps || []).filter(x => x !== depId); cadSalvar(); renderBancoObrig();
+}
+function bdObMarco(id, k, marcado) { const c = cad().obrigacoes.find(x => x.id === id); if (!c) return; c.marcos = marcado ? [...new Set([...(c.marcos || []), k])] : (c.marcos || []).filter(x => x !== k); cadSalvar(); renderBancoObrig(); }
+function bdObExcluir(id) {
+  const c = cad().obrigacoes.find(x => x.id === id); if (!c) return;
+  const n = Object.values(appData).filter(e => (e.info.obrigacoes || []).includes(id)).length;
+  if (!confirm(`Excluir "${c.nome}" do Banco de Dados?` + (n ? `\n\n${n} empresa(s) a usam; ela deixa de aparecer nelas (as datas já preenchidas ficam guardadas).` : '') + '\n\nEla também sai das dependências dos outros itens.')) return;
+  cad().obrigacoes = cad().obrigacoes.filter(x => x !== c); cad().obrigacoes.forEach(x => { x.deps = (x.deps || []).filter(d => d !== id); });
+  Object.values(appData).forEach(e => { e.info.obrigacoes = (e.info.obrigacoes || []).filter(d => d !== id); });
+  cadSalvar(); save(); renderBancoObrig();
+}
+// ----- cadastro da empresa: quais obrigações se aplicam -----
+function renderObrigForm(p, sel) {
+  const el = document.getElementById(p + 'ObrigLista'), cats = cad().obrigacoes || []; let h = '';
+  ['acessoria', 'rotina'].forEach(g => { const l = cats.filter(c => c.grupo === g); if (l.length) h += `<h4>${GRUPOS_OBRIG[g]}</h4>` + l.map(c => `<label><input type="checkbox" value="${c.id}" ${sel.includes(c.id) ? 'checked' : ''} style="accent-color:var(--accent)">${escHtml(c.nome)} <select class="doc-tipo-sel" data-freq="${c.id}" style="margin-left:auto;width:160px"><option value="">Padrão (${FREQ[c.freq]})</option>${Object.keys(FREQ).map(k => `<option value="${k}" ${((appData[p === 'ee' ? editEmpresaTarget : ''] || {}).info?.obrigFreq || {})[c.id] === k ? 'selected' : ''}>${FREQ[k]}</option>`).join('')}</select>${(c.grupo === 'acessoria' ? ['dia', 'meses'] : []).map(k => `<input type="number" min="0" class="doc-tipo-sel" style="width:60px" placeholder="${k}" title="${k === 'dia' ? 'Dia do prazo' : 'Meses após o período'} (só desta empresa)" data-pz="${c.id}" data-k="${k}" value="${((((appData[p === 'ee' ? editEmpresaTarget : ''] || {}).info || {}).obrigPrazo || {})[c.id] || {})[k] ?? ''}">`).join('')}</label>`).join(''); });
+  el.innerHTML = h ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><select class="doc-tipo-sel" style="width:210px" onchange="aplicarModObr('${p}',this.value)"><option value="">Aplicar um modelo…</option>${modelosObr().map(m => `<option value="${m.id}">${escHtml(m.nome)}</option>`).join('')}</select><span style="font-size:11px;color:var(--text3)">Prazos: Banco de Dados → Obrigações. Modelos: aba 📚 Modelos. Dia/meses ao lado = prazo só desta empresa.</span></div>` + h : '<span style="color:var(--text3);font-size:12px">Nenhuma obrigação cadastrada no Banco de Dados.</span>';
+}
+function getObrigFreq(p) { return Object.fromEntries([...document.querySelectorAll(`#${p}ObrigLista select[data-freq]`)].filter(e => e.value).map(e => [e.dataset.freq, e.value])); }
+function modelosObr() {
+  const c = cad(); if (Array.isArray(c.modelosObrig)) return c.modelosObrig;
+  return c.modelosObrig = MODELOS_OBRIG_PADRAO.map(([nome, lista]) => ({ id: novoId('mo'), nome, obrig: (c.obrigacoes || []).filter(o => lista.some(n => chaveNome(n) === chaveNome(o.nome))).map(o => o.id) }));
+}
+function aplicarModObr(p, id) {
+  const m = modelosObr().find(x => x.id === id); if (!m) return;
+  document.querySelectorAll(`#${p}ObrigLista input[type=checkbox]`).forEach(c => c.checked = m.obrig.includes(c.value));
+  
+}
+let obrigVisao = 'obrig';
+const prazoAberto = new Set();
+function setObrigVisao(v) { obrigVisao = v; renderBancoObrig(); }
+function bdPrazoAbrir(id) { prazoAberto.has(id) ? prazoAberto.delete(id) : prazoAberto.add(id); renderBancoObrig(); }
+function renderBancoObrig() {
+  const box = document.getElementById('bancoObrig'), cats = cad().obrigacoes || [];
+  const seg = `<div class="dash-seg" style="margin-bottom:12px"><button type="button" class="${obrigVisao === 'obrig' ? 'ativo' : ''}" onclick="setObrigVisao('obrig')">📋 Obrigações</button><button type="button" class="${obrigVisao === 'modelos' ? 'ativo' : ''}" onclick="setObrigVisao('modelos')">📚 Modelos</button></div>`;
+  if (obrigVisao === 'modelos') { box.innerHTML = seg + `<div class="bd-modelo" style="padding:12px"><b>🧩 Modelos de obrigações</b>${modelosObr().map(m => `<details style="margin-top:8px" ${modAberto === m.id ? 'open' : ''} ontoggle="if(this.open)modAberto='${m.id}'"><summary style="cursor:pointer">${escHtml(m.nome)} (${m.obrig.length})</summary>${cats.map(c => `<label style="display:block;font-size:12px;margin:3px 0"><input type="checkbox" ${m.obrig.includes(c.id) ? 'checked' : ''} onchange="bdModMarcar('${m.id}','${c.id}',this.checked)"> ${escHtml(c.nome)}</label>`).join('')}<button type="button" class="bd-btn" onclick="bdModExcluir('${m.id}')">Excluir modelo</button></details>`).join('')}<div style="display:flex;gap:6px;margin-top:10px"><input class="doc-tipo-sel" style="width:220px" id="bdModNome" placeholder="Nome do novo modelo"><button type="button" class="bd-btn" onclick="bdModNovo()">＋ Criar modelo</button></div></div>`; return; }
+  renderBancoObrigBase();
+  box.insertAdjacentHTML('afterbegin', seg);
+}
+let modAberto = null;
+function bdPrazo(id, k, v) { const c = cad().obrigacoes.find(x => x.id === id); c.prazo = { ...(c.prazo || {}), [k]: v === '' ? '' : +v }; cadSalvar(); }
+function bdModMarcar(mid, cid, on) { const m = modelosObr().find(x => x.id === mid); m.obrig = on ? [...new Set([...m.obrig, cid])] : m.obrig.filter(x => x !== cid); cadSalvar(); }
+function bdModExcluir(id) { const l = modelosObr(), i = l.findIndex(x => x.id === id); if (i < 0 || !confirm(`Excluir o modelo "${l[i].nome}"? As empresas não mudam.`)) return; l.splice(i, 1); cadSalvar(); renderBancoObrig(); }
+function bdModNovo() { const nome = document.getElementById('bdModNome').value.trim(); if (!nome) return alert('Escreva o nome do modelo.'); const id = novoId('mo'); modelosObr().push({ id, nome, obrig: [] }); modAberto = id; cadSalvar(); renderBancoObrig(); }
+// Regra geral de prazos (documento do escritório): [nome, dia, meses após o período, ajuste se não for dia útil]
+const REGRAS_PRAZO = [[/^ecd|livro di[áa]rio/i, 31, 6, 'antecipa'], [/^ecf/i, 31, 7, 'antecipa'], [/lalur/i, 31, 1, 'antecipa'], [/reinf/i, 15, 1, 'prorroga'], [/cmv|csp|apura[çc][ãa]o do lucro|encerramento do trimestre/i, 31, 1, '']];
+function prazoPadrao(nome, cat, base) {
+  if (cat.grupo !== 'acessoria') {   // rotinas: acompanham o fechamento do mês, trimestre ou exercício
+    const d = ultimoDiaMes(anoExercicio(), mesesDaBase(base).slice(-1)[0] + 1);
+    while (/irpj/i.test(cat.nome) && isFeriadoOuFimDeSemana(d)) d.setDate(d.getDate() - 1);
+    return isoLocal(d);
+  }
+  const emp = (appData[nome].info.obrigPrazo || {})[cat.id] || {}, regra = REGRAS_PRAZO.find(r => r[0].test(cat.nome));
+  const bd = cat.prazo || {}, geral = regra ? { dia: regra[1], meses: regra[2] } : {};
+  const fim = regra && regra[4] ? 11 : mesesDaBase(base).slice(-1)[0], ano = anoExercicio(), ajuste = regra ? regra[3] : '';
+  const meu = emp.dia ? '' : (cat.ddmm || {})[base];
+  if (meu) { const [d, m] = meu.split('/').map(Number); return isoLocal(new Date(m - 1 > fim ? ano : ano + 1, m - 1, d)); }
+  const p = { ...geral, ...(bd.dia ? bd : {}), ...emp };
+  if (!p.dia || p.meses === '' || p.meses === undefined) return '';
+  const ini = new Date(ano, fim + p.meses, 1), d = new Date(ini.getFullYear(), ini.getMonth(), Math.min(p.dia, new Date(ini.getFullYear(), ini.getMonth() + 1, 0).getDate()));
+  if (ajuste && !emp.dia && !bd.dia) while (isFeriadoOuFimDeSemana(d)) d.setDate(d.getDate() + (ajuste === 'antecipa' ? -1 : 1));
+  return isoLocal(d);
+}
+function bdDDMM(id, base, el) {
+  const c = cad().obrigacoes.find(x => x.id === id), v = el.value.trim().replace(/\/$/, ''), m = v.match(/^(\d{2})\/?(\d{2})$/);
+  if (v && !(m && +m[2] >= 1 && +m[2] <= 12 && +m[1] >= 1 && +m[1] <= new Date(2025, +m[2], 0).getDate())) { alert('Informe o prazo no formato DD/MM, com uma data que exista.'); el.value = (c.ddmm || {})[base] || ''; return; }
+  c.ddmm = { ...(c.ddmm || {}) }; if (v) c.ddmm[base] = el.value = `${m[1]}/${m[2]}`; else delete c.ddmm[base]; cadSalvar();
+}
+function linhaPrazoAcessoria(c) {
+  const regra = REGRAS_PRAZO.find(r => r[0].test(c.nome));
+  const campos = basesDe(c.freq).map(b => { let pad = ''; if (regra) { const ini = new Date(anoExercicio(), (regra[4] ? 11 : mesesDaBase(b).slice(-1)[0]) + regra[2], 1), d = new Date(ini.getFullYear(), ini.getMonth(), Math.min(regra[1], new Date(ini.getFullYear(), ini.getMonth() + 1, 0).getDate())); while (regra[3] && isFeriadoOuFimDeSemana(d)) d.setDate(d.getDate() + (regra[3] === 'antecipa' ? -1 : 1)); pad = isoLocal(d).slice(5).split('-').reverse().join('/'); }
+    return `<label style="font-size:11px">${c.freq === 'anual' ? 'Ano' : b} <input type="text" maxlength="6" inputmode="numeric" class="doc-tipo-sel" style="width:66px" placeholder="${pad || 'DD/MM'}" value="${(c.ddmm || {})[b] || ''}" onchange="bdDDMM('${c.id}','${b}',this)"></label>`; }).join(' ');
+  return `<div style="font-size:12px"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:3px">${campos}</div></div>`;
+}
+function getObrigPrazo(p) {
+  const o = {};
+  document.querySelectorAll(`#${p}ObrigLista input[data-pz]`).forEach(e => { if (e.value !== '') (o[e.dataset.pz] = o[e.dataset.pz] || {})[e.dataset.k] = +e.value; });
+  return o;
+}
+function getObrigForm(p) { return [...document.querySelectorAll(`#${p}ObrigLista input[type=checkbox]:checked`)].map(i => i.value); }
+
+// ----- encerramento do período/exercício, com retificação -----
+function retifDe(m, tipo) { return ((m.retif || {})[tipo]) || null; }
+function blocoEncerramento(nome, i) {
+  const info = appData[nome].info, m = appData[nome].meses[i], lista = encerramentosDoMes(info, i), ano = anoExercicio();
+  if (!lista.length) return '';
+  const prazo = ultimoDiaMes(ano, i + 1), esc = escHtml(nome).replace(/'/g, '&#39;');
+  const itens = lista.map(t => {
+    const campo = t === 'periodo' ? 'encPeriodo' : 'encExercicio', rt = retifDe(m, t), nomeT = t === 'periodo' ? nomePeriodo(info, i) : 'exercício';
+    const rot = t === 'periodo' ? `Encerrar ${nomePeriodo(info, i)}` : (info.encerramento === 'Anual' ? 'Encerrar exercício e período' : 'Encerrar exercício');
+    if (rt && !rt.refeito) return `<span style="color:var(--amber);font-weight:700" title="${escHtml(rt.motivo || '')}">🟠 ${nomeT} em retificação desde ${fmtDataISO(rt.reaberto)}</span><button type="button" class="enc-btn" onclick="encerrar('${esc}',${i},'${t}')">🔒 Encerrar novamente</button>`;
+    if (dataIsoOk(m[campo])) {
+      const txt = rt && rt.refeito ? `<span class="enc-ok">✓ ${nomeT} retificado em ${fmtData(isoParaData(m[campo]))}</span> <span style="color:var(--text3)">(original ${rt.original ? fmtDataISO(rt.original) : '—'})</span>` : `<span class="enc-ok">✓ ${nomeT} encerrado em ${fmtData(isoParaData(m[campo]))}</span>`;
+      return txt + `<button type="button" class="enc-desf" onclick="abrirRetif('${esc}',${i},'${t}')">reabrir p/ retificação</button><button type="button" class="enc-desf" onclick="desfazerEncerramento('${esc}',${i},'${t}')">desfazer</button>`;
+    }
+    return `<button type="button" class="enc-btn" onclick="encerrar('${esc}',${i},'${t}')">🔒 ${rot.replace('trimestre', 'tri').replace('exercício e período', 'exercício')}</button>${compactar(deadlineChip(prazo, false, 'até '))}`;
+  });
+  return `<div class="enc-row">${itens.map(x => `<div class="enc-linha">${x}</div>`).join('')}</div>`;
+}
+function encerrar(nome, i, tipo) {
+  const info = appData[nome].info, m = appData[nome].meses[i], f = faixasDoMes(nome, i), alvo = tipo === 'periodo' ? f.periodo : f.exercicio, pend = alvo.t - alvo.d, rt = retifDe(m, tipo);
+  const rot = tipo === 'periodo' ? `o ${nomePeriodo(info, i)}` : 'o exercício';
+  if (!confirm(`${rt && !rt.refeito ? 'Encerrar novamente (retificado)' : 'Encerrar'} ${rot} de ${nome}?` + (pend ? `\n\nHá ${pend} etapa(s) de "${NIVEIS[tipo === 'periodo' ? 'periodo' : 'exercicio']}" ainda pendente(s).` : '') + `\n\nA data de hoje (${fmtData(new Date())}) será registrada; dá para ajustar depois em Editar fechamento.`)) return;
+  const antes = JSON.stringify({ p: m.encPeriodo, e: m.encExercicio, r: m.retif });
+  if (tipo === 'periodo') m.encPeriodo = hojeISO(); else { m.encExercicio = hojeISO(); if (info.encerramento === 'Anual') m.encPeriodo = m.encExercicio; }
+  if (rt && !rt.refeito) rt.refeito = hojeISO();
+  if (save() === false) { const a = JSON.parse(antes); m.encPeriodo = a.p; m.encExercicio = a.e; m.retif = a.r; return; }
+  renderMonths(nome);
+}
+function desfazerEncerramento(nome, i, tipo) {
+  const m = appData[nome].meses[i];
+  if (!confirm(`Desfazer o encerramento ${tipo === 'periodo' ? 'do período' : 'do exercício'} de ${nome}?\n\nO mês volta a aparecer como não encerrado.`)) return;
+  const antes = { p: m.encPeriodo, e: m.encExercicio };
+  if (tipo === 'periodo') m.encPeriodo = ''; else { m.encExercicio = ''; if (appData[nome].info.encerramento === 'Anual') m.encPeriodo = ''; }
+  if (save() === false) { m.encPeriodo = antes.p; m.encExercicio = antes.e; return; }
+  renderMonths(nome);
+}
+let retifAlvo = null;
+function abrirRetif(nome, i, tipo) {
+  retifAlvo = { nome, i, tipo };
+  const trans = obrigDaEmpresa(nome).filter(c => c.grupo === 'acessoria').flatMap(c => basesDe(c.freq).filter(b => recObrig(nome, c, b).dTransm).map(b => `${c.nome} (${rotuloBase(b)})`));
+  document.getElementById('retifTitulo').textContent = `Reabrir ${tipo === 'periodo' ? nomePeriodo(appData[nome].info, i) : 'exercício'} — ${nome}`;
+  document.getElementById('retifAviso').innerHTML = trans.length ? `<div class="alert warn" style="margin-bottom:10px"><div class="alert-icon">⚠️</div><div class="alert-text"><strong>Já transmitidas neste exercício</strong><span>${trans.map(escHtml).join(' · ')} — a retificação pode exigir retificadora. O aplicativo não calcula nem afirma multa.</span></div></div>` : '';
+  document.getElementById('retifMotivo').value = ''; document.getElementById('retifModal').classList.add('open');
+}
+function retifConfirmar() {
+  if (!retifAlvo) return; const { nome, i, tipo } = retifAlvo, m = appData[nome].meses[i], campo = tipo === 'periodo' ? 'encPeriodo' : 'encExercicio';
+  const antes = JSON.stringify({ p: m.encPeriodo, e: m.encExercicio, r: m.retif });
+  m.retif = m.retif || {}; m.retif[tipo] = { reaberto: hojeISO(), motivo: document.getElementById('retifMotivo').value.trim(), original: m[campo] || '', refeito: '' };
+  m[campo] = ''; if (tipo === 'exercicio' && appData[nome].info.encerramento === 'Anual') m.encPeriodo = '';
+  if (save() === false) { const a = JSON.parse(antes); m.encPeriodo = a.p; m.encExercicio = a.e; m.retif = a.r; return; }
+  document.getElementById('retifModal').classList.remove('open'); retifAlvo = null; renderMonths(nome);
+}
+function alertasEncerramento(nome, hoje, lim) {   // períodos perto de encerrar ou com prazo vencido (retificação não é atraso)
   const info = appData[nome].info, out = [], ano = anoExercicio();
   for (let i = 0; i <= lim && i < 12; i++) {
     if (!mesAtivoEscrit(info, i)) continue;
     const m = appData[nome].meses[i];
     encerramentosDoMes(info, i).forEach(t => {
-      const campo = t === 'periodo' ? 'encPeriodo' : 'encExercicio';
+      const campo = t === 'periodo' ? 'encPeriodo' : 'encExercicio', rot = t === 'periodo' ? `${nomePeriodo(info, i)}` : 'exercício', rt = retifDe(m, t);
+      if (rt && !rt.refeito) { const dias = difDias(hoje, isoParaData(rt.reaberto)); if (dias > 30) out.push({ atraso: false, txt: `🟠 ${rot} em retificação há ${dias} dias` }); return; }
       if (dataIsoOk(m[campo])) return;
-      const prazo = ultimoDiaMes(ano, i + 1), dd = difDias(prazo, hoje), rot = t === 'periodo' ? `${nomePeriodo(info, i)}` : 'exercício';
+      const prazo = ultimoDiaMes(ano, i + 1), dd = difDias(prazo, hoje);
       if (dd < 0) out.push({ atraso: true, txt: `🔐 <b>Encerramento do ${rot} em atraso</b> — venceu em ${fmtData(prazo)} (há ${-dd} dias)` });
       else if (dd <= 15) out.push({ atraso: false, txt: `🔐 Encerramento do <b>${rot}</b> vence ${dd === 0 ? 'hoje' : 'em ' + dd + ' dia(s)'} (${fmtData(prazo)})` });
     });
   }
   return out;
+}
+function chipFaixas(nome, i) {
+  const f = faixasDoMes(nome, i), info = appData[nome].info, m = appData[nome].meses[i], atras = ultimoDiaMes(anoExercicio(), i + 1) < hojeMeia(), lista = encerramentosDoMes(info, i);
+  if (!f.periodo.t && !f.exercicio.t && !lista.length) return '';
+  const chip = (cls, txt, tip) => `<span class="deadline-chip ${cls}" title="${tip}">${txt}</span>`;
+  const entregue = m.status === 'Concluído' || (f.mes.t && f.mes.d === f.mes.t);
+  const ent = entregue ? chip('deadline-ok', '✓ Entregue', 'Entrega do mês') : f.mes.t ? chip(atras ? 'deadline-late' : 'deadline-future', `${atras ? '⚠ Pendente' : '◔ Entrega'} ${f.mes.d}/${f.mes.t}`, 'Entrega do mês') : '';
+  const faixa = (rot, x, tipo) => {
+    const rt = retifDe(m, tipo), campo = tipo === 'periodo' ? 'encPeriodo' : 'encExercicio';
+    if (rt && !rt.refeito) return chip('deadline-warn', `🟠 ${rot} em retificação`, 'Em retificação');
+    if (dataIsoOk(m[campo])) return chip('deadline-ok', `✓ ${rot} ${rt ? 'retificado' : 'encerrado'}`, '');
+    if (!x.t && !lista.includes(tipo)) return '';
+    return chip(atras ? 'deadline-late' : 'deadline-future', `◔ ${rot} ${x.t ? x.d + '/' + x.t : 'a encerrar'}`, NIVEIS[tipo]);
+  };
+  return ent + faixa('Período', f.periodo, 'periodo') + faixa('Exercício', f.exercicio, 'exercicio');
+}
+function badgeStatusMes(nome, i) {   // mês não entregue depois do prazo aparece como Pendente
+  const m = appData[nome].meses[i], atras = m.status !== 'Concluído' && ultimoDiaMes(anoExercicio(), i + 1) < hojeMeia(), st = atras ? 'Pendente' : m.status;
+  return `<span class="badge ${getStatusClass(st)}">${st}</span>`;
+}
+
+// ----- avisos: obrigações, quadro na entrada, notificação e configurações -----
+function configAvisos() {
+  let c = {}; try { c = JSON.parse(lsGet('configuracoes') || '{}') || {}; } catch (e) {}
+  const txt = c.dias !== undefined ? String(c.dias) : '30, 15', dias = txt.split(/[,;\s]+/).map(x => parseInt(x)).filter(x => x >= 0);
+  return { dias: dias.length ? dias : [30, 15], diasTxt: txt, notificar: c.notificar !== false, quadro: c.quadro !== false };
+}
+function alertasObrigacoes(nome, hoje) {
+  const out = [], cfg = configAvisos(), max = Math.max(...cfg.dias);
+  obrigDaEmpresa(nome).forEach(cat => {
+    if (!cat.aviso) return;
+    basesDe(cat.freq).forEach(b => {
+      const r = recObrig(nome, cat, b); if (r.dTransm || !r.pTransm) return;
+      const dd = difDias(isoParaData(r.pTransm), hoje), rot = `${cat.nome} — ${rotuloBase(b)}`, sit = situacaoObrig(nome, cat, b), bloq = sit.k === 'bloqueada' ? ` · 🔒 ainda depende de: ${sit.pend.map(escHtml).join(', ')}` : '';
+      if (dd < 0) out.push({ atraso: true, txt: `📑 <b>${escHtml(rot)}</b> — transmissão venceu em ${fmtDataISO(r.pTransm)} (há ${-dd} dias)${bloq}` });
+      else if (dd <= max) out.push({ atraso: false, marco: cfg.dias.includes(dd) || dd === 0, txt: `📑 ${escHtml(rot)} — transmissão ${dd === 0 ? 'hoje' : 'em ' + dd + ' dia(s)'} (${fmtDataISO(r.pTransm)})${bloq}` });
+    });
+  });
+  return out;
+}
+function coletarAvisos() {
+  const hoje = hojeMeia(), lim = limiteMesRelatorio(), out = { atraso: [], breve: [] };
+  Object.keys(appData).forEach(n => [...alertasObrigacoes(n, hoje), ...alertasReunioes(n, hoje), ...alertasEncerramento(n, hoje, lim)].forEach(a => (a.atraso ? out.atraso : out.breve).push({ nome: n, ...a })));
+  return out;
+}
+function renderQuadroEntrada() {
+  const el = document.getElementById('quadroEntrada'); if (!el) return;
+  const cfg = configAvisos(), a = coletarAvisos(), n = a.atraso.length + a.breve.length;
+  const chamar = n > 0 && cfg.quadro && lsGet('avisoDispensado') !== hojeISO();
+  document.getElementById('btnSino').classList.toggle('balanca', chamar);
+  document.getElementById('sinoWrap').style.display = n ? '' : 'none';
+  if (!n) document.getElementById('quadroEntrada').classList.remove('open');
+  document.getElementById('sinoNum').textContent = n ? ' ' + n : '';
+  if (!n) { el.innerHTML = '<div style="padding:8px;font-size:12px">Nenhum aviso hoje.</div>'; return; }
+  const item = (x, cls) => `<div class="qi ${cls}"><b class="e">${escHtml(x.nome)}</b> · ${x.txt}</div>`;
+  el.innerHTML = `<div class="quadro"><h3>🔔 Avisos de hoje <span class="badge ${a.atraso.length ? 'pendente' : 'parcial'}">${a.atraso.length} em atraso · ${a.breve.length} a vencer / hoje</span>
+    <span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="bd-btn" onclick="showTab('alertas')">Ver todos</button><button type="button" class="bd-btn" onclick="lsSet('avisoDispensado', hojeISO()); renderQuadroEntrada()">Parar de balançar hoje</button></span></h3>
+    ${a.atraso.slice(0, 6).map(x => item(x, 'atraso')).join('')}${a.breve.slice(0, 6).map(x => item(x, '')).join('')}${n > 12 ? `<div class="qi">… e mais ${n - 12} aviso(s) na aba Alertas.</div>` : ''}</div>`;
+}
+function toggleSino(e) { e.stopPropagation(); fecharMenu(); renderQuadroEntrada(); document.getElementById('quadroEntrada').classList.toggle('open'); }
+document.addEventListener('click', () => document.getElementById('quadroEntrada').classList.remove('open'));
+function notificarAvisos() {
+  const cfg = configAvisos(); if (!cfg.notificar || lsGet('ultimoAviso') === hojeISO()) return;
+  const a = coletarAvisos(), n = a.atraso.length + a.breve.length; if (!n) return;
+  try { desk.op('notificar', 'Controle de Fechamentos Contábeis', `${a.atraso.length} em atraso · ${a.breve.length} a vencer ou hoje. Abra o programa para ver.`); lsSet('ultimoAviso', hojeISO()); } catch (e) { console.warn('Notificação:', e.message); }
+}
+function abrirConfig() {
+  const c = configAvisos();
+  document.getElementById('cfgDias').value = c.diasTxt; document.getElementById('cfgQuadro').checked = c.quadro; document.getElementById('cfgNotif').checked = c.notificar;
+  let win = null; try { win = desk.op('abrirComWindows'); } catch (e) {}
+  document.getElementById('cfgWin').checked = !!win; document.getElementById('cfgWin').disabled = win === null || win === undefined; document.getElementById('cfgWinWrap').style.opacity = win === null || win === undefined ? '.5' : '';
+  document.getElementById('configModal').classList.add('open');
+}
+function salvarConfig() {
+  lsSet('configuracoes', JSON.stringify({ dias: document.getElementById('cfgDias').value, quadro: document.getElementById('cfgQuadro').checked, notificar: document.getElementById('cfgNotif').checked }));
+  const w = document.getElementById('cfgWin'); if (!w.disabled) { try { desk.op('abrirComWindows', w.checked); } catch (e) { alert('Não foi possível mudar "abrir com o Windows": ' + e.message); } }
+  document.getElementById('configModal').classList.remove('open'); renderQuadroEntrada();
+}
+function testarNotificacao() { try { desk.op('notificar', 'Controle de Fechamentos Contábeis', 'Notificação de teste: está funcionando.'); } catch (e) { alert('Não foi possível enviar a notificação: ' + e.message); } }
+
+// ----- relatório de controle: obrigações -----
+function relSecaoObrigacoes(nomes) {
+  let h = '', tem = false;
+  nomes.forEach(n => {
+    const cats = obrigDaEmpresa(n); if (!cats.length) return; tem = true;
+    let linhas = '', tot = 0, concl = 0; const socios = {};
+    cats.forEach(cat => basesDe(cat.freq).forEach(b => {
+      const r = recObrig(n, cat, b), sit = situacaoObrig(n, cat, b); tot++; if (concluidaObrig(cat, r)) concl++;
+      (r.lanc || []).forEach(x => { const k = x.nome + (x.cpf ? ' · ' + x.cpf : ''); socios[k] = socios[k] || { dist: 0, ant: 0 }; socios[k][x.tipo === 'antecipacao' ? 'ant' : 'dist'] += +x.valor || 0; });
+      if (cat.freq === 'mensal' && !r.dCump && !r.dTransm && !r.pCump && !r.pTransm && !(r.lanc || []).length) return;
+      const [rot] = SIT_OBRIG[sit.k], cl = { transmitida: 't-ok', cumprida: 't-ok', liberada: 't-info', atrasada: 't-bad', bloqueada: 't-warn' }[sit.k], v = valorObrig(cat, r);
+      linhas += `<tr><td>${escHtml(cat.nome)}</td><td>${rotuloBase(b)}</td><td>${(cat.grupo === 'acessoria' ? r.pTransm : r.pCump) ? fmtDataISO(cat.grupo === 'acessoria' ? r.pTransm : r.pCump) : '—'}</td><td>${(cat.grupo === 'acessoria' ? r.dTransm : r.dCump) ? fmtDataISO(cat.grupo === 'acessoria' ? r.dTransm : r.dCump) : '—'}</td><td><span class="pill ${cl}">${rot}</span></td><td class="num">${v ? fmtBRL(v) : '—'}</td></tr>`;
+    }));
+    h += `<div class="emp-title" style="margin-top:12px">🏢 ${escHtml(n)} <span class="rel-tag">${concl}/${tot} concluídas</span></div><table class="zebra"><thead><tr><th>Obrigação</th><th>Competência</th><th>Prazo</th><th>Cumprida / transmitida</th><th>Situação</th><th class="num">Valor</th></tr></thead>${linhas || '<tr><td colspan="6">Sem datas preenchidas.</td></tr>'}</table>`;
+    const ks = Object.keys(socios); if (ks.length) h += `<div class="mb-s">👥 REINF — lucros por sócio no ano</div><div class="its an-grp">${ks.map(k => `<div class="it">${escHtml(k)}: distribuição ${fmtBRL(socios[k].dist)}${socios[k].ant ? ' · antecipação ' + fmtBRL(socios[k].ant) : ''}</div>`).join('')}</div>`;
+    const ret = appData[n].meses.flatMap((m, i) => ['periodo', 'exercicio'].filter(t => retifDe(m, t)).map(t => ({ i, t, r: retifDe(m, t) })));
+    if (ret.length) h += `<div class="mb-s">🟠 Retificações</div><div class="its an-grp">${ret.map(x => `<div class="it">${x.t === 'periodo' ? 'Período de ' : 'Exercício em '}${MESES[x.i]}: reaberto em ${fmtDataISO(x.r.reaberto)}${x.r.refeito ? ', retificado em ' + fmtDataISO(x.r.refeito) : ' (em retificação)'}${x.r.motivo ? ' — ' + escHtml(x.r.motivo) : ''}</div>`).join('')}</div>`;
+  });
+  return tem ? h : '<p><i>Nenhuma obrigação selecionada nas empresas.</i></p>';
 }
 
 // ---- Conferência depois de atualizar o app e restauração de versões ----
@@ -3744,6 +4257,9 @@ function abrirVersoes() {
 }
 // AAAA-MM-DD_HH-mm (hora local): nomes de backup únicos, sem sobrescrever o do mesmo dia
 function carimboBackup() { const d = new Date(), z = n => String(n).padStart(2, '0'); return hojeISO() + '_' + z(d.getHours()) + '-' + z(d.getMinutes()); }
+function ajustarCartoes() {
+  document.querySelectorAll('#monthsGrid .mc-steps').forEach(c => { let n = 0, av; while (c.scrollHeight > c.clientHeight + 1) { const r = [...c.querySelectorAll('.mc-row')].pop(); if (!r) break; r.remove(); n++; if (!av) { av = document.createElement('div'); av.className = 'mc-line'; c.appendChild(av); } av.textContent = `+ ${n} item(ns) em Editar fechamento`; } });
+}
 function showList() {
   currentEmpresa = null;
   document.getElementById('view-list').style.display='block';
@@ -4567,10 +5083,26 @@ function adicionarEtapaExtra() {
 }
 
 // ---- MODAL EDIT ----
+let solEdit = [];
+function solDesenhar() { document.getElementById('fSolLista').innerHTML = solEdit.length ? `<b>${solEdit.length} solicitação(ões):</b> ` + solEdit.map((d, i) => `<span class="reu-pchip">${fmtData(isoParaData(d))}<button type="button" onclick="solDel(${i})">×</button></span>`).join(' ') : '<span style="color:var(--text3)">Nenhuma registrada neste mês.</span>'; }
+function solAdd() { const d = document.getElementById('fSolData').value; if (!d || d < '1900') return alert('Informe a data completa.'); solEdit.push(d); solEdit.sort(); solDesenhar(); }
+function solDel(i) { solEdit.splice(i, 1); solDesenhar(); }
+function solTexto(m) { const l = m.solicitacoes || []; return l.length ? `${l.length} vez(es): ${l.map(d => fmtData(isoParaData(d))).join(', ')}` : ''; }
+function pesoMes(nome, i) {
+  const info = appData[nome].info, m = appData[nome].meses[i], d = docsDoMes(nome, i), marc = m.etapasMarcadas || [], et = etapasDoMes(nome, i);
+  if (!d.total) return null;
+  const falta = d.all.filter(x => !d.marc.includes(x.key));
+  const presas = et.filter(t => { const a = etapaAutoInfo(info, t); return a && !marc.includes(t) && falta.some(x => x.nome === (a.tipo === 'banco' ? `Extrato: ${a.ref}` : a.ref)); }).length;
+  const total = d.total + et.length + (m.etapasExtras || []).length, ent = d.total - falta.length;
+  return { ent, falta: falta.length, total: d.total, pEnt: Math.round(ent / d.total * 100), trava: Math.round((falta.length + presas) / total * 100), presas, pct: m.pct || 0 };
+}
+function comImpacto() { const e = document.getElementById('relImpacto'); return !!(e && e.checked); }
+function pesoTexto(x) { return x && comImpacto() ? `Documentos entregues: ${x.ent} de ${x.total} (${x.pEnt}%) · pendentes: ${x.falta} (${100 - x.pEnt}%). Impacto: o fechamento do mês está em ${x.pct}%; as pendências travam ${x.trava}% dele (${x.falta} documento(s) e ${x.presas} etapa(s)) e o mês não pode ser concluído.` : ''; }
 function openEdit(nome, mesIdx) {
   try {
     editTarget = {nome, mesIdx};
     editSnapshot = JSON.stringify(appData[nome].meses[mesIdx]);
+    solEdit = [...(appData[nome].meses[mesIdx].solicitacoes || [])]; document.getElementById('fSolData').value = hojeISO(); solDesenhar();
     const m = appData[nome].meses[mesIdx];
     document.getElementById('modalTitle').textContent   = `${nome} — ${MESES[mesIdx]}`;
     document.getElementById('fStatus').value            = m.status || 'Não iniciado';
@@ -4649,6 +5181,7 @@ async function saveModal() {
   m.dataConclusao = m.status === 'Concluído' ? (document.getElementById('fDataConclusao').value || '') : '';
   m.docImportada = document.getElementById('fDocImportada').value;
   m.pendencias   = document.getElementById('fPendencias').value;
+  m.solicitacoes = solEdit;
   salvarEncerramentoModal(nome, mesIdx, m);
 
   // docRecebida — calculado automaticamente via updateLivePct se há docs, senão usa campo hidden
@@ -4663,7 +5196,7 @@ async function saveModal() {
 
 // ---- ADD EMPRESA ----
 function openAddEmpresa() {
-  infoEdicaoAtual = null; montarBancos(); prepararNovaEtapa('new'); preencherModelos('newModeloSel'); document.getElementById('newEncerr').value = '';
+  infoEdicaoAtual = null; montarBancos(); prepararNovaEtapa('new'); preencherModelos('newModeloSel'); document.getElementById('newEncerr').value = ''; renderObrigForm('new', []);
   initInicioEsc('new', '');
   document.getElementById('addEmpresaModal').classList.add('open');
 }
@@ -4731,7 +5264,7 @@ function saveNewEmpresa() {
   const docs    = getDocsFromBuilder('newDocsBuilder');
   const etapasFinal = etapas.length ? etapas : gerarEtapasPadrao(bancos);
   appData[nome] = {
-    info: { nome, responsavel: document.getElementById('newResp').value, periodicidade: document.getElementById('newPeriod').value, encerramento: document.getElementById('newEncerr').value, obs: document.getElementById('newObs').value, cnpj: document.getElementById('newCnpj').value.trim(), inicioEscrituracao: getInicioEsc('new'), prioridade: prio, tributacao: trib, etapas: etapasFinal, etapasAuto: getEtapasAutoFromBuilder('newEtapasBuilder'), etapasMeta: getEtapasMetaFromBuilder('newEtapasBuilder', null), bancos, docs },
+    info: { nome, responsavel: document.getElementById('newResp').value, periodicidade: document.getElementById('newPeriod').value, encerramento: document.getElementById('newEncerr').value, obrigacoes: getObrigForm('new'), obrigFreq: getObrigFreq('new'), obrigPrazo: getObrigPrazo('new'), obs: document.getElementById('newObs').value, cnpj: document.getElementById('newCnpj').value.trim(), inicioEscrituracao: getInicioEsc('new'), prioridade: prio, tributacao: trib, etapas: etapasFinal, etapasAuto: getEtapasAutoFromBuilder('newEtapasBuilder'), etapasMeta: getEtapasMetaFromBuilder('newEtapasBuilder', null), bancos, docs },
     reunioes: [],
     meses: MESES.map((_,i)=>({...defaultMes(i)}))
   };
@@ -4786,6 +5319,7 @@ function renderAlertas() {
     fechBreve.forEach(x => linhasBreve.push(`🔒 Fechamento de <b>${MESES[x.i]}</b> vence ${x.dd === 0 ? 'hoje' : 'em ' + x.dd + ' dia(s)'} (${fmtData(x.prazo)})`));
     alertasEncerramento(nome, hoje, lim).forEach(a => (a.atraso ? linhas : linhasBreve).push(a.txt));
     alertasReunioes(nome, hoje).forEach(a => (a.atraso ? linhas : linhasBreve).push(a.txt));
+    alertasObrigacoes(nome, hoje).forEach(a => (a.atraso ? linhas : linhasBreve).push(a.txt));
     if (linhas.length) atraso.push(cartao('warn', '⚠️', nome, linhas));
     if (linhasBreve.length) breve.push(cartao('info', '⏰', nome, linhasBreve));
     if (!linhas.length) emDia.push(nome);
@@ -4822,7 +5356,7 @@ function openEditEmpresa(nome) {
     r.checked = r.value === prio;
     r.nextElementSibling.classList.toggle('prio-selected', r.checked);
   });
-  infoEdicaoAtual = info; montarBancos(); prepararNovaEtapa('ee'); document.getElementById('eeEncerr').value = info.encerramento || '';
+  infoEdicaoAtual = info; montarBancos(); prepararNovaEtapa('ee'); document.getElementById('eeEncerr').value = info.encerramento || ''; renderObrigForm('ee', info.obrigacoes || []);
   loadDocsToBuilder('eeDocsBuilder', info.docs || [], info.bancos || []);
   linhasDocs('eeDocsBuilder').forEach(x => { x.row.dataset.orig = (x.tipo === 'banco' ? 'Extrato: ' : '') + x.nome; });
   loadEtapasToBuilder('eeEtapasBuilder', info.etapas || [], info);
@@ -4851,6 +5385,7 @@ function saveEditEmpresa() {
     responsavel: document.getElementById('eeResp').value.trim(),
     periodicidade: document.getElementById('eePeriod').value,
     encerramento: document.getElementById('eeEncerr').value,
+    obrigacoes: getObrigForm('ee'), obrigFreq: getObrigFreq('ee'), obrigPrazo: getObrigPrazo('ee'),
     cnpj: document.getElementById('eeCnpj').value.trim(),
     obs: document.getElementById('eeObs').value.trim(),
     inicioEscrituracao: getInicioEsc('ee'),
@@ -4989,10 +5524,22 @@ function deadlineChip(prazo, concluido, label) {
 
 // ---- EXPORT / IMPORT ----
 // Formato do backup: empresas + ano do exercício (backups antigos, só com as empresas, continuam sendo aceitos)
+function preferencias() { return { relTema: lsGet('relTema') || '', configuracoes: lsGet('configuracoes') || '' }; }
+function restaurarPreferencias(b) { ['relAssinatura', 'relTema', 'configuracoes'].forEach(k => { if (b[k]) lsSet(k, b[k]); }); if (b.relTema) relTema(b.relTema); }
+function restaurarCadastros(bkp) {   // o do backup prevalece; o que só existe aqui é mantido
+  if (!bkp || typeof bkp !== 'object') return;
+  const atual = cad(), novo = { ...atual, ...bkp }, chave = x => String((x && x.nome) || JSON.stringify(x)).trim().toLowerCase();
+  Object.keys(bkp).forEach(k => {
+    if (!Array.isArray(bkp[k]) || !Array.isArray(atual[k])) return;
+    const ids = new Set(bkp[k].map(x => x && x.id).filter(Boolean)), nomes = new Set(bkp[k].map(chave));
+    novo[k] = [...bkp[k], ...atual[k].filter(x => !(x && ids.has(x.id)) && !nomes.has(chave(x)))];
+  });
+  _cad = novo; cadSalvar();
+}
 function payloadDoAno(ano) {
   let dados = appData;
   if (ano !== anoAtivo) { try { dados = JSON.parse(lsGet(chaveAno(ano)) || '{}'); } catch (e) { dados = {}; } }
-  return { versao: 2, ano, exportadoEm: new Date().toISOString(), empresas: dados };
+  return { versao: 2, ano, exportadoEm: new Date().toISOString(), empresas: dados, cadastros: cad(), relAssinatura: lsGet('relAssinatura') || '', ...preferencias() };
 }
 async function exportarDados() {
   const p = await payloadComAnexos(anoAtivo);
@@ -5012,12 +5559,12 @@ function importarDados(evt) {
   const reader = new FileReader();
   reader.onload = async e => {
     try {
-      let parsed = JSON.parse(e.target.result), anoBackup = '', anexosImp = null;
+      let parsed = JSON.parse(e.target.result), anoBackup = '', anexosImp = null, extras = null;
       if (parsed && parsed.versao === 3 && parsed.exercicios) { await importarCompleto(parsed); return; }
-      if (parsed && parsed.versao === 2 && parsed.empresas && typeof parsed.empresas === 'object') { anoBackup = String(parsed.ano || ''); anexosImp = parsed.anexos || null; parsed = parsed.empresas; }
+      if (parsed && parsed.versao === 2 && parsed.empresas && typeof parsed.empresas === 'object') { anoBackup = String(parsed.ano || ''); anexosImp = parsed.anexos || null; extras = parsed; parsed = parsed.empresas; }
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Formato inválido');
       const anoDestino = /^\d{4}$/.test(anoBackup) ? parseInt(anoBackup) : anoAtivo;
-      if (!confirm(`Importar backup do exercício ${anoDestino} com ${Object.keys(parsed).length} empresa(s)?\n\nOs dados de ${anoDestino} serão substituídos. Os outros exercícios não são alterados.`)) return;
+      if (!confirm(`Importar backup do exercício ${anoDestino} com ${Object.keys(parsed).length} empresa(s)?\n\nOs dados de ${anoDestino} serão substituídos. ${extras && extras.cadastros ? 'O Banco de Dados (etapas, bancos, obrigações e modelos) será atualizado com o do backup. ' : ''}Os outros exercícios não são alterados.`)) return;
       save();   // grava o que está na tela, para a cópia de segurança refletir o estado atual
       if (!instantaneoAntes([anoDestino], 'importacao')) return;
       let semAnexos = 0;
@@ -5028,6 +5575,7 @@ function importarDados(evt) {
           await putAnexo({ id, nome: r.nome, tipo: r.tipo, tam: r.tam, dados: r.dados }); anexoCache.delete(id);
         }
       }
+      if (extras) { restaurarCadastros(extras.cadastros); restaurarPreferencias(extras); }
       aplicarDadosNoAno(anoDestino, migrarDados(parsed));
       alert(`✅ Dados importados no exercício ${anoDestino}!` + (semAnexos ? `\n\n⚠ ${semAnexos} anexo(s) do backup não puderam ser restaurados: o armazenamento de anexos está indisponível neste navegador.` : ''));
       limparAnexosOrfaos();
@@ -5146,6 +5694,7 @@ function menuAcao(acao) {
   else if (acao === 'relatorios') abrirRelatorios();
   else if (acao === 'apagar') openApagarAno();
   else if (acao === 'versoes') abrirVersoes();
+  else if (acao === 'config') abrirConfig();
 }
 document.addEventListener('click', e => { if (!e.target.closest('.menu-wrap')) fecharMenu(); });
 
@@ -5246,14 +5795,18 @@ function relPendenciasConteudo(nome, mesesSel, assinatura) {
       <div class="card"><span class="kl">Documentos pendentes</span><span class="kv ${nAtr ? 'bad' : 'warn'}">${nDocs}</span></div>
       <div class="card"><span class="kl">Documentos em atraso</span><span class="kv ${nAtr ? 'bad' : 'ok'}">${nAtr}</span></div></div>
       <h2>2. Pendências por mês</h2>`;
+    const ps = pend.map(p => pesoMes(nome, p.mes)).filter(Boolean), tot = ps.reduce((a, x) => a + x.total, 0), ent = ps.reduce((a, x) => a + x.ent, 0);
+    if (tot && comImpacto()) { const linha = `Nos meses com pendência foram entregues ${ent} de ${tot} documentos (${Math.round(ent / tot * 100)}%); faltam ${tot - ent} (${100 - Math.round(ent / tot * 100)}%).`; html = html.replace('<h2>2. Pendências por mês</h2>', `<div class="card">${linha}</div><h2>2. Pendências por mês</h2>`); texto += `\n${linha}\n`; }
   }
   if (pend.length) html += `<div class="emp-title">🏢 ${escHtml(nome)}</div><div class="tree">`;
   pend.forEach(p => {
     const itens = p.itens.length ? p.itens : ['Documentação do mês (itens não detalhados no cadastro)'];
     html += `<div class="tn ${p.atrasado ? 'n-bad' : ''}"><div class="tn-h"><span>📅 ${MESES[p.mes]}/${ano} <span class="qtd">(${itens.length} pendente${itens.length > 1 ? 's' : ''})</span></span><span class="pill ${p.atrasado ? 't-bad' : 't-mut'}">${escHtml(prazoTxt(p))}</span></div>
-      <div class="tsub">${itens.map(it => `<div class="tl">⬜ ${escHtml(it)}</div>`).join('')}</div></div>`;
+      <div class="tsub">${itens.map(it => `<div class="tl">⬜ ${escHtml(it)}</div>`).join('')}</div>${pesoTexto(pesoMes(nome, p.mes)) ? `<div class="obs">📊 ${pesoTexto(pesoMes(nome, p.mes))}</div>` : ''}${solTexto(appData[nome].meses[p.mes]) ? `<div class="obs">📨 Solicitado ${solTexto(appData[nome].meses[p.mes])}</div>` : ''}</div>`;
     texto += `\n${MESES[p.mes]}/${ano} (${prazoTxt(p)})\n`;
     itens.forEach(it => { texto += `  - ${it}\n`; });
+    if (pesoTexto(pesoMes(nome, p.mes))) texto += `  ${pesoTexto(pesoMes(nome, p.mes))}\n`;
+    if (solTexto(appData[nome].meses[p.mes])) texto += `  Documentação solicitada ${solTexto(appData[nome].meses[p.mes])}\n`;
   });
   if (pend.length) html += '</div>';
   html += `<p style="margin-top:16px">Atenciosamente,<br><b>${escHtml(assinatura)}</b></p><div class="rel-pagefoot">${escHtml(assinatura)}</div></div>`;
@@ -5328,6 +5881,11 @@ function relEmail() {
   const assunto = `Pendências de documentação — ${nome}`;
   window.location.href = `mailto:${encodeURIComponent(para)}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(relTexto1)}`;
 }
+function relTema(v) {
+  lsSet('relTema', v); document.body.classList.toggle('rel-claro', v === 'claro');
+  document.getElementById('relTema').value = v;
+}
+relTema(lsGet('relTema') === 'claro' ? 'claro' : 'cor');
 async function relImprimir(n) {   // gera o PDF direto, sem escolher impressora
   const html = n === 1 ? relHtml1 : relHtml2;
   if (!html) return;
@@ -5528,6 +6086,8 @@ function relEmpresaCascata(d, detalhar, detalharConcl, quebra) {
     <div class="emp-sub">${sub}${ini}</div>
     <div class="emp-sum">Conclusão média: <b>${d.s.avgPct}%</b> · Meses concluídos: <b>${d.s.concluidos}/${d.s.nAtivos}</b> · Docs pendentes: <b class="${d.nDocsAtraso ? 'bad' : (d.nDocsPend ? 'warn' : 'ok')}">${d.nDocsPend}${d.nDocsAtraso ? ` (${d.nDocsAtraso} em atraso)` : ''}</b> · Fechamentos em atraso: <b class="${d.fechAtraso ? 'bad' : 'ok'}">${d.fechAtraso}</b> &nbsp;${pillPrio(inf.prioridade)} ${pillStatus(d.s.currentStatus)}</div></div>`;
   if (!(inf.docs || []).length && !(inf.bancos || []).length) h += '<div class="aviso">⚠ Documentos esperados não cadastrados para esta empresa — as pendências não podem ser detalhadas por documento.</div>';
+  const sols = appData[d.nome].meses.map((m, i) => solTexto(m) ? `<div class="it">${MESES[i]}: ${solTexto(m)}</div>` : '').join('');
+  h += `<div class="mb"><div class="mb-s">📨 Solicitações de documentação</div>${sols || '<div class="it">Nenhuma registrada.</div>'}</div>`;
   const grupos = relGruposMeses(d.nome);
   h += grupos.length ? grupos.map(g => relNoHtml(g, detalhar, detalharConcl)).join('') : '<p><i>Nenhum mês de escrituração até a data.</i></p>';
   return h + '</div>';
@@ -5596,8 +6156,10 @@ function montarRelControle(nomes, detalhar, novaPagina, detalharConcl, incluirRe
   h += '</table>';
 
   // 5. Detalhamento
-  if (incluirReu) h += '<h2>5. Reuniões e análises</h2>' + relSecaoReunioes(dados.map(d => d.nome));
-  h += `<h2>${incluirReu ? 6 : 5}. Detalhamento por empresa</h2>`;
+  let nSec = 5;
+  if (incluirReu) h += `<h2>${nSec++}. Reuniões e análises</h2>` + relSecaoReunioes(dados.map(d => d.nome));
+  if (dados.some(d => (appData[d.nome].info.obrigacoes || []).length)) h += `<h2>${nSec++}. Obrigações acessórias e rotinas do setor</h2>` + relSecaoObrigacoes(dados.map(d => d.nome));
+  h += `<h2>${nSec}. Detalhamento por empresa</h2>`;
   h += '<p class="rel-meta">Cada empresa mostra seus meses em sequência: o status do mês e, abaixo, os documentos e as etapas. Meses seguidos com a mesma situação aparecem agrupados.</p>';
   dados.forEach((d, idx) => { h += relEmpresaCascata(d, detalhar, detalharConcl, novaPagina && idx > 0); });
   h += `<div class="rel-foot">Relatório gerado automaticamente pelo Controle de Fechamentos Contábeis em ${dataTxt}.</div><div class="rel-pagefoot">${escHtml(assinatura)}</div></div>`;
@@ -5887,6 +6449,8 @@ function aplicarAbaDetalhe(qtd) {
   const grid = document.getElementById('monthsGrid'), box = document.getElementById('reunioesBox'); if (!grid || !box) return;
   grid.style.display = detailAba === 'meses' ? '' : 'none';
   box.style.display = detailAba === 'analises' ? '' : 'none';
+  const ob = document.getElementById('obrigBox'); if (ob) { ob.style.display = detailAba === 'obrigacoes' ? '' : 'none'; if (detailAba === 'obrigacoes' && currentEmpresa) renderObrigacoes(currentEmpresa); }
+  document.getElementById('detBtnObrig').classList.toggle('ativo', detailAba === 'obrigacoes');
   document.getElementById('detBtnMeses').classList.toggle('ativo', detailAba === 'meses');
   document.getElementById('detBtnAnalises').classList.toggle('ativo', detailAba === 'analises');
   if (qtd !== undefined) document.getElementById('detBtnAnalises').textContent = '🔎 Análises e reuniões' + (qtd ? ` (${qtd})` : '');
@@ -6198,6 +6762,10 @@ function chipDono(nome, i) {
     : `<span class="deadline-chip deadline-future">🏢 No escritório · ${s.fase.ic} ${s.fase.curto}</span>`;
 }
 function chipPeriodo(info, i) { return ''; }   // o encerramento agora tem o seu próprio bloco no cartão do mês
+function compactar(h) {   // texto curto no cartão; o completo fica na dica
+  const t = h.replace(/<[^>]*>/g, '').trim();
+  return h.replace(/(📋|🔒) /g, '').replace('Docs entregues em', 'Doc em').replace('Fechado em', 'Fechado').replace(/d (atraso|após o prazo)\)/g, 'd)').replace(/(\d{2}\/\d{2})\/20(\d{2})/g, '$1/$2').replace('<span ', `<span title="${t}" `);
+}
 function chipEntrega(prazo, m) {
   if (m.docRecebida === 'Sim' && /^\d{4}-\d{2}-\d{2}$/.test(m.dataReceb || '')) {
     const dt = isoParaData(m.dataReceb), atraso = difDias(dt, prazo);
@@ -6253,9 +6821,15 @@ atualizarBadgeAno();
 renderDashboard();
 renderTable();
 setTimeout(() => conferirAposAtualizacao(anoAtivo), 400);
+setTimeout(() => { renderQuadroEntrada(); notificarAvisos(); }, 900);
 verificarBackupSemanal();
 setInterval(verificarBackupSemanal, 60*60*1000);
 if (!armazenamentoOk) mostrarAvisoArmazenamento();
+document.querySelectorAll('.modal-overlay > .modal').forEach(md => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'modal-x'; b.textContent = '×'; b.title = 'Fechar'; b.setAttribute('aria-label', 'Fechar');
+  b.onclick = () => { const o = md.parentElement; if (o.id === 'editModal') closeModal(); else o.classList.remove('open'); };
+  md.prepend(b);
+});
 document.addEventListener('keydown', e => {   // Esc fecha a janela aberta (na edição do mês, descarta como o Cancelar)
   if (e.key !== 'Escape') return;
   if (document.getElementById('menuPanel').classList.contains('open')) { fecharMenu(); return; }

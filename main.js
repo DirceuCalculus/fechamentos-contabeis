@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, Notification } = require('electron');
 const fs = require('fs'), path = require('path');
 const { abrir, gravar, ler, vigiarTrava, resumir, reducoes } = require('./store');
 let win, base, local = {}, erro = '';
@@ -48,6 +48,8 @@ const bkpArq = n => { if (path.basename(n) !== n) throw new Error('Nome inválid
 const ops = {
   carregarAno(a) { if (!/^\d{4}$/.test(String(a))) throw new Error('Ano inválido'); return base.carregarAno(+a); },
   instantaneo(a, motivo) { if (!/^\d{4}$/.test(String(a))) throw new Error('Ano inválido'); return base.instantaneo(+a, motivo); },
+  notificar(titulo, corpo) { if (Notification.isSupported()) new Notification({ title: String(titulo), body: String(corpo) }).show(); return true; },
+  abrirComWindows(v) { if (v === undefined) return !!app.getLoginItemSettings().openAtLogin; app.setLoginItemSettings({ openAtLogin: !!v }); return !!v; },
   autorizarReducao(a) { if (!/^\d{4}$/.test(String(a))) throw new Error('Ano inválido'); autorizados.add(String(a)); return true; },
   emLeitura: () => base.emLeitura(),
   versoes(a) { if (!/^\d{4}$/.test(String(a))) throw new Error('Ano inválido'); return base.versoes(+a); },
