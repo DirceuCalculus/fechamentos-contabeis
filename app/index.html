@@ -1503,6 +1503,7 @@
           <a href="#" onclick="liberarEtapasManual();return false" style="color:var(--amber);font-weight:700">Liberar mesmo assim</a>
         </div>
         <div class="checklist-wrap" id="fChecklist"></div>
+        <div id="fEtapasNA"></div>
         <p id="fNoEtapas" style="font-size:12px;color:var(--text3);margin:0 0 8px;display:none">
           Nenhuma etapa cadastrada para esta empresa.
           <a href="#" onclick="closeModal()" style="color:var(--accent);text-decoration:none"> Edite o cadastro da empresa</a> para adicionar.
@@ -2368,7 +2369,7 @@ function migrarDados(data) {
 
       // Mês concluído = tudo concluído: etapas e documentos criados depois também ficam marcados
       if (m.status === 'Concluído') {
-        const etapasMes = etapasPadrao.filter(t => etapaAtivaM(t, mesIdx) && nivelVisivelNoMes(empresa.info, nivelDaEtapa(empresa.info, t), mesIdx));
+        const etapasMes = etapasPadrao.filter(t => (m.etapasNA || {})[t] === undefined && etapaAtivaM(t, mesIdx) && nivelVisivelNoMes(empresa.info, nivelDaEtapa(empresa.info, t), mesIdx));
         etapasMes.forEach(t => { if (!m.etapasMarcadas.includes(t)) m.etapasMarcadas.push(t); });
         (m.etapasExtras || []).forEach(t => { if (!m.etapasMarcadas.includes('extra:' + t)) m.etapasMarcadas.push('extra:' + t); });
         const chavesDocs = [
@@ -2383,7 +2384,7 @@ function migrarDados(data) {
 
       // Percentual sempre coerente com o cadastro atual (documentos + etapas), quando já existem marcações no mês
       if (m.docsMarcadas.length || m.etapasMarcadas.length) {
-        const etMes = etapasPadrao.filter(t => etapaAtivaM(t, mesIdx) && nivelVisivelNoMes(empresa.info, nivelDaEtapa(empresa.info, t), mesIdx));
+        const etMes = etapasPadrao.filter(t => (m.etapasNA || {})[t] === undefined && etapaAtivaM(t, mesIdx) && nivelVisivelNoMes(empresa.info, nivelDaEtapa(empresa.info, t), mesIdx));
         const chEt  = [...etMes, ...(m.etapasExtras || []).map(t => 'extra:' + t)];
         const chDoc = [...docsMes.map(d => 'base:' + d.nome), ...bancos.filter(b => bancoAtivoM(b, mesIdx)).map(b => 'base:Extrato: ' + b.nome), ...(m.docsExtras || []).map(d => 'extra:' + d.nome)];
         const total = chEt.length + chDoc.length;
@@ -3795,7 +3796,7 @@ function salvarEncerramentoModal(nome, mesIdx, m) {
 const GRUPOS_OBRIG = { acessoria: '📑 Obrigações acessórias (declarações)', rotina: '🧮 Rotinas do setor' };
 const FREQ = { anual: 'Anual', trimestral: 'Trimestral', mensal: 'Mensal' };
 const MARCOS = { mes: 'Mês entregue', periodo: 'Período encerrado', exercicio: 'Exercício encerrado' };
-const SIT_OBRIG = { bloqueada: ['Bloqueada', 'em-andamento'], liberada: ['Liberada', 'parcial'], cumprida: ['Cumprida', 'concluido'], transmitida: ['Transmitida', 'concluido'], atrasada: ['Atrasada', 'pendente'] };
+const SIT_OBRIG = { na: ['Não se aplica', 'nao-iniciado'], bloqueada: ['Bloqueada', 'em-andamento'], liberada: ['Liberada', 'parcial'], cumprida: ['Cumprida', 'concluido'], transmitida: ['Transmitida', 'concluido'], atrasada: ['Atrasada', 'pendente'] };
 // Padrão do escritório: obrigações, dependências e modelos (só cadastro, sem dados de empresas)
 const OBRIG_PADRAO = [{"nome":"ECD","grupo":"acessoria","freq":"anual","aviso":true,"valor":false,"marcos":["mes","periodo","exercicio"],"deps":["DRE","DLPA","Índices","Encerramento do trimestre","Apuração do lucro","Apuração do CMV ou CSP"]},{"nome":"ECF","grupo":"acessoria","freq":"anual","aviso":true,"valor":false,"marcos":["exercicio","periodo","mes"],"deps":["Encerramento do trimestre","DRE","DLPA","Índices","Apuração do lucro","Apuração do CMV ou CSP"]},{"nome":"REINF","grupo":"acessoria","freq":"mensal","aviso":true,"valor":false,"marcos":["mes"],"socios":true,"deps":["Apuração do Lucro Distribuido/Antecipado"]},{"nome":"LALUR e LAX","grupo":"acessoria","freq":"trimestral","aviso":true,"valor":false,"marcos":["mes","periodo"],"deps":["Encerramento do trimestre","Apuração do lucro","Apuração do CMV ou CSP","DRE"]},{"nome":"Livro diário (Junta Comercial)","grupo":"acessoria","freq":"anual","aviso":true,"valor":false,"marcos":["mes","periodo","exercicio"],"soSePedido":true,"deps":["Apuração do lucro","Apuração do CMV ou CSP","DRE","DLPA","Índices"]},{"nome":"Apuração do CMV ou CSP","grupo":"rotina","freq":"mensal","aviso":false,"valor":true,"marcos":[],"deps":[]},{"nome":"Apuração do lucro","grupo":"rotina","freq":"trimestral","aviso":false,"valor":true,"marcos":["mes","periodo"],"deps":["Apuração do CMV ou CSP","Encerramento do trimestre","DRE"]},{"nome":"Encerramento do trimestre","grupo":"rotina","freq":"trimestral","aviso":false,"valor":false,"marcos":["mes","periodo"],"deps":["DRE","Apuração do CMV ou CSP"]},{"nome":"DRE","grupo":"rotina","freq":"trimestral","aviso":false,"valor":false,"marcos":["mes"],"deps":["Apuração do CMV ou CSP"]},{"nome":"DLPA","grupo":"rotina","freq":"anual","aviso":false,"valor":false,"marcos":["exercicio","periodo","mes"],"deps":["Apuração do CMV ou CSP","Apuração do lucro","Encerramento do trimestre","DRE"]},{"nome":"Índices","grupo":"rotina","freq":"anual","aviso":false,"valor":false,"marcos":["mes","periodo","exercicio"],"deps":["Encerramento do trimestre","Apuração do lucro","Apuração do CMV ou CSP","DRE"]},{"nome":"Apuração do Lucro Distribuido/Antecipado","grupo":"rotina","freq":"mensal","aviso":false,"valor":true,"marcos":["mes"],"deps":[]}];
 const MODELOS_OBRIG_PADRAO = [["Simples Nacional",["REINF","Livro diário (Junta Comercial)","Apuração do CMV ou CSP","Apuração do lucro","Encerramento do trimestre","DRE","DLPA","Índices","Apuração do Lucro Distribuido/Antecipado"]],["Lucro Presumido",["ECD","ECF","REINF"]],["Lucro Real",["ECD","ECF","REINF","LALUR e LAX","Encerramento do trimestre"]]];
@@ -3840,7 +3841,7 @@ function pendenciasDeps(nome, cat, base) {
   const emp = appData[nome], out = [], cats = cad().obrigacoes || [], sel = emp.info.obrigacoes || [], meses = mesesDaBase(base);
   (cat.deps || []).forEach(did => {
     const dc = cats.find(x => x.id === did); if (!dc || !sel.includes(dc.id)) return;
-    basesDe(freqDe(emp.info, dc)).filter(b => mesesDaBase(b).some(m => meses.includes(m))).forEach(b => { if (!concluidaObrig(dc, recObrig(nome, dc, b))) out.push(`${dc.nome} (${rotuloBase(b)})`); });
+    basesDe(freqDe(emp.info, dc)).filter(b => mesesDaBase(b).some(m => meses.includes(m))).forEach(b => { const rd = recObrig(nome, dc, b); if (rd.na === undefined && !concluidaObrig(dc, rd)) out.push(`${dc.nome} (${rotuloBase(b)})`); });
   });
   (cat.marcos || []).forEach(k => {
     if (k === 'mes') { const falta = meses.filter(i => emp.meses[i].status !== 'Concluído'); if (falta.length) out.push(`Mês entregue (${falta.map(i => MESES[i].slice(0, 3)).join(', ')})`); }
@@ -3851,6 +3852,7 @@ function pendenciasDeps(nome, cat, base) {
 }
 function situacaoObrig(nome, cat, base) {
   const r = recObrig(nome, cat, base), prazo = (cat.grupo === 'acessoria' ? r.pTransm : r.pCump) || '', atraso = !!prazo && prazo < hojeISO();
+  if (r.na !== undefined) return { k: 'na', pend: [] };
   if (concluidaObrig(cat, r)) return { k: cat.grupo === 'acessoria' ? 'transmitida' : 'cumprida', pend: [] };
   const pend = pendenciasDeps(nome, cat, base);
   if (pend.length && !r.liberado) return { k: 'bloqueada', pend, atraso };
@@ -3870,10 +3872,10 @@ function renderObrigacoes(nome) {
     lista.forEach((cat, ordem) => {
       const linhas = basesDe(cat.freq).map(b => {
         const r = recObrig(nome, cat, b), sit = situacaoObrig(nome, cat, b), bloq = sit.k === 'bloqueada', ac = cat.grupo === 'acessoria';
-        total++; if (concluidaObrig(cat, r)) concl++;
+        if (r.na === undefined) { total++; if (concluidaObrig(cat, r)) concl++; }
         const [rot, cls] = SIT_OBRIG[sit.k], c = `'${cat.id}','${b}'`;
         const dt = (rotulo, campo, dis) => `<label>${rotulo}<input type="date" value="${escHtml(r[campo] || '')}" ${dis ? 'disabled' : ''} onchange="obrigData(${c},'${campo}',this)" onblur="obrigSaiu()" onkeydown="if(event.key==='Enter')this.blur()"></label>`;
-        return `<div class="ob-row ob-${sit.k}"><span class="ob-base">${rotuloBase(b)}</span><span class="badge ${cls}">${rot}</span>
+        return `<div class="ob-row ob-${sit.k}"><span class="ob-base">${rotuloBase(b)}</span><span class="badge ${cls}">${rot}</span><button type="button" class="bd-btn" onclick="obrigNA(${c},${r.na === undefined})">${r.na === undefined ? '⊘ Não se aplica' : '↩ Desfazer'}</button>${r.na !== undefined ? `<input type="text" class="doc-tipo-sel" style="width:200px" placeholder="Motivo (opcional)" value="${escHtml(r.na)}" onchange="obrigNA(${c},true,this.value)">` : ''}
           ${ac ? dt('Prazo de transmissão', 'pTransm') + dt('Data de transmissão', 'dTransm', bloq) : dt('Prazo (automático)', 'pCump', true) + dt('Cumprida em', 'dCump', bloq || !!dataEncTri(nome, cat, b))}${dataEncTri(nome, cat, b) ? '<span class="ob-motivo">🔗 Encerrado no cartão do mês</span>' : ''}
           ${cat.valor && !cat.socios ? `<label>Valor (R$)<input type="text" inputmode="decimal" value="${r.valor !== undefined && r.valor !== '' ? escHtml(Number(r.valor).toLocaleString('pt-BR', { minimumFractionDigits: 2 })) : ''}" placeholder="0,00" onchange="obrigSet(${c},'valor',this.value)"></label>` : ''}
           ${cat.socios ? `<button type="button" class="bd-btn" onclick="abrirSocios(${c})">👥 Sócios · ${(r.lanc || []).length} lançamento(s)${valorObrig(cat, r) ? ' · ' + fmtBRL(valorObrig(cat, r)) : ''}</button>` : ''}
@@ -3881,7 +3883,7 @@ function renderObrigacoes(nome) {
           ${r.liberado && sit.pend.length ? `<span class="ob-motivo">⚠ Liberada manualmente (ainda falta: ${sit.pend.map(escHtml).join(' · ')})</span><button type="button" class="bd-btn" onclick="obrigSet(${c},'liberado',false)">Desfazer</button>` : ''}
         </div>`;
       }).join('');
-      const nv = Math.max(0, ...basesDe(cat.freq).map(b => { const r = recObrig(nome, cat, b), ac = cat.grupo === 'acessoria', pz = ac ? r.pTransm : r.pCump; if (!pz || (ac ? r.dTransm : r.dCump)) return 0; const d = difDias(isoParaData(pz), hojeMeia()); return d <= 0 ? 2 : d <= 5 ? 1 : 0; }));
+      const nv = Math.max(0, ...basesDe(cat.freq).map(b => { const r = recObrig(nome, cat, b), ac = cat.grupo === 'acessoria', pz = ac ? r.pTransm : r.pCump; if (r.na !== undefined || !pz || (ac ? r.dTransm : r.dCump)) return 0; const d = difDias(isoParaData(pz), hojeMeia()); return d <= 0 ? 2 : d <= 5 ? 1 : 0; }));
       html += `<div class="ob-cat ${['', 'ob-amarela', 'ob-vermelha'][nv]} ${obMin.has(cat.id) ? 'min' : ''}"><div class="ob-cat-h"><button type="button" class="bd-btn" title="Minimizar / maximizar" onclick="obMinimizar('${cat.id}')">${obMin.has(cat.id) ? '▸' : '▾'}</button>${nv ? `<span class="badge ${nv === 2 ? 'pendente' : 'em-andamento'}">${nv === 2 ? 'Vence hoje ou atrasada' : 'Prazo próximo'}</span>` : ''}<b>${ordem + 1}º · ${escHtml(cat.nome)}</b><span class="badge nao-iniciado">${GRUPOS_OBRIG[cat.grupo]}</span><span class="badge nao-iniciado">${FREQ[cat.freq]}</span>${cat.aviso ? '<span class="badge parcial">avisa antes do prazo</span>' : ''}${(cat.deps || []).length || (cat.marcos || []).length ? `<span style="font-size:11px;color:var(--text3)">depende de: ${[...(cat.deps || []).map(id => ((cad().obrigacoes || []).find(x => x.id === id) || {}).nome).filter(Boolean), ...(cat.marcos || []).map(k => MARCOS[k])].map(escHtml).join(' · ')}</span>` : ''}</div>${linhas}</div>`;
     });
   });
@@ -3898,6 +3900,13 @@ function obrigData(catId, base, campo, el) {   // grava sem redesenhar, para nã
 }
 function obrigSaiu() {
   setTimeout(() => { const a = document.activeElement; if (!obrigMudou || (a && a.type === 'date' && a.closest('#obrigBox'))) return; obrigMudou = false; renderObrigacoes(currentEmpresa); renderQuadroEntrada(); }, 150);
+}
+function obrigNA(catId, base, sair, motivo) {
+  const emp = appData[currentEmpresa], k = `${catId}|${base}`, antes = (emp.obrig || {})[k], r = { ...(antes || {}) };
+  if (sair) r.na = motivo || ''; else delete r.na;
+  emp.obrig = { ...(emp.obrig || {}), [k]: r };
+  if (save() === false) emp.obrig[k] = antes || {};
+  renderObrigacoes(currentEmpresa); renderQuadroEntrada();
 }
 function obrigSet(catId, base, campo, v, semDesenhar) {
   const emp = appData[currentEmpresa]; emp.obrig = emp.obrig || {};
@@ -3989,7 +3998,7 @@ function bdObExcluir(id) {
 // ----- cadastro da empresa: quais obrigações se aplicam -----
 function renderObrigForm(p, sel) {
   const el = document.getElementById(p + 'ObrigLista'), cats = cad().obrigacoes || []; let h = '';
-  ['acessoria', 'rotina'].forEach(g => { const l = cats.filter(c => c.grupo === g); if (l.length) h += `<h4>${GRUPOS_OBRIG[g]}</h4>` + l.map(c => `<label><input type="checkbox" value="${c.id}" ${sel.includes(c.id) ? 'checked' : ''} style="accent-color:var(--accent)">${escHtml(c.nome)} <select class="doc-tipo-sel" data-freq="${c.id}" style="margin-left:auto;width:160px"><option value="">Padrão (${FREQ[c.freq]})</option>${Object.keys(FREQ).map(k => `<option value="${k}" ${((appData[p === 'ee' ? editEmpresaTarget : ''] || {}).info?.obrigFreq || {})[c.id] === k ? 'selected' : ''}>${FREQ[k]}</option>`).join('')}</select>${(c.grupo === 'acessoria' ? ['dia', 'meses'] : []).map(k => `<input type="number" min="0" class="doc-tipo-sel" style="width:60px" placeholder="${k}" title="${k === 'dia' ? 'Dia do prazo' : 'Meses após o período'} (só desta empresa)" data-pz="${c.id}" data-k="${k}" value="${((((appData[p === 'ee' ? editEmpresaTarget : ''] || {}).info || {}).obrigPrazo || {})[c.id] || {})[k] ?? ''}">`).join('')}</label>`).join(''); });
+  ['acessoria', 'rotina'].forEach(g => { const l = cats.filter(c => c.grupo === g); if (l.length) h += `<h4>${GRUPOS_OBRIG[g]}</h4>` + l.map(c => `<label><input type="checkbox" value="${c.id}" ${sel.includes(c.id) ? 'checked' : ''} style="accent-color:var(--accent)">${escHtml(c.nome)} <span title="Gera alerta no sino para esta empresa" style="font-size:11px"><input type="checkbox" data-al="${c.id}" ${(((appData[p === 'ee' ? editEmpresaTarget : ''] || {}).info || {}).semAlerta || []).includes(c.id) ? '' : 'checked'}> 🔔</span><select class="doc-tipo-sel" data-freq="${c.id}" style="margin-left:auto;width:160px"><option value="">Padrão (${FREQ[c.freq]})</option>${Object.keys(FREQ).map(k => `<option value="${k}" ${((appData[p === 'ee' ? editEmpresaTarget : ''] || {}).info?.obrigFreq || {})[c.id] === k ? 'selected' : ''}>${FREQ[k]}</option>`).join('')}</select>${(c.grupo === 'acessoria' ? ['dia', 'meses'] : []).map(k => `<input type="number" min="0" class="doc-tipo-sel" style="width:60px" placeholder="${k}" title="${k === 'dia' ? 'Dia do prazo' : 'Meses após o período'} (só desta empresa)" data-pz="${c.id}" data-k="${k}" value="${((((appData[p === 'ee' ? editEmpresaTarget : ''] || {}).info || {}).obrigPrazo || {})[c.id] || {})[k] ?? ''}">`).join('')}</label>`).join(''); });
   el.innerHTML = h ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><select class="doc-tipo-sel" style="width:210px" onchange="aplicarModObr('${p}',this.value)"><option value="">Aplicar um modelo…</option>${modelosObr().map(m => `<option value="${m.id}">${escHtml(m.nome)}</option>`).join('')}</select><span style="font-size:11px;color:var(--text3)">Prazos: Banco de Dados → Obrigações. Modelos: aba 📚 Modelos. Dia/meses ao lado = prazo só desta empresa.</span></div>` + h : '<span style="color:var(--text3);font-size:12px">Nenhuma obrigação cadastrada no Banco de Dados.</span>';
 }
 function getObrigFreq(p) { return Object.fromEntries([...document.querySelectorAll(`#${p}ObrigLista select[data-freq]`)].filter(e => e.value).map(e => [e.dataset.freq, e.value])); }
@@ -3999,7 +4008,7 @@ function modelosObr() {
 }
 function aplicarModObr(p, id) {
   const m = modelosObr().find(x => x.id === id); if (!m) return;
-  document.querySelectorAll(`#${p}ObrigLista input[type=checkbox]`).forEach(c => c.checked = m.obrig.includes(c.value));
+  document.querySelectorAll(`#${p}ObrigLista input[type=checkbox]:not([data-al])`).forEach(c => c.checked = m.obrig.includes(c.value));
   
 }
 let obrigVisao = 'obrig';
@@ -4053,7 +4062,8 @@ function getObrigPrazo(p) {
   document.querySelectorAll(`#${p}ObrigLista input[data-pz]`).forEach(e => { if (e.value !== '') (o[e.dataset.pz] = o[e.dataset.pz] || {})[e.dataset.k] = +e.value; });
   return o;
 }
-function getObrigForm(p) { return [...document.querySelectorAll(`#${p}ObrigLista input[type=checkbox]:checked`)].map(i => i.value); }
+function getSemAlerta(p) { return [...document.querySelectorAll(`#${p}ObrigLista input[data-al]:not(:checked)`)].map(e => e.dataset.al); }
+function getObrigForm(p) { return [...document.querySelectorAll(`#${p}ObrigLista input[type=checkbox]:not([data-al]):checked`)].map(i => i.value); }
 
 // ----- encerramento do período/exercício, com retificação -----
 function retifDe(m, tipo) { return ((m.retif || {})[tipo]) || null; }
@@ -4152,9 +4162,9 @@ function configAvisos() {
 function alertasObrigacoes(nome, hoje) {
   const out = [], cfg = configAvisos(), max = Math.max(...cfg.dias);
   obrigDaEmpresa(nome).forEach(cat => {
-    if (!cat.aviso) return;
+    if (!cat.aviso || (appData[nome].info.semAlerta || []).includes(cat.id)) return;
     basesDe(cat.freq).forEach(b => {
-      const r = recObrig(nome, cat, b); if (r.dTransm || !r.pTransm) return;
+      const r = recObrig(nome, cat, b); if (r.na !== undefined || r.dTransm || !r.pTransm) return;
       const dd = difDias(isoParaData(r.pTransm), hoje), rot = `${cat.nome} — ${rotuloBase(b)}`, sit = situacaoObrig(nome, cat, b), bloq = sit.k === 'bloqueada' ? ` · 🔒 ainda depende de: ${sit.pend.map(escHtml).join(', ')}` : '';
       if (dd < 0) out.push({ atraso: true, txt: `📑 <b>${escHtml(rot)}</b> — transmissão venceu em ${fmtDataISO(r.pTransm)} (há ${-dd} dias)${bloq}` });
       else if (dd <= max) out.push({ atraso: false, marco: cfg.dias.includes(dd) || dd === 0, txt: `📑 ${escHtml(rot)} — transmissão ${dd === 0 ? 'hoje' : 'em ' + dd + ' dia(s)'} (${fmtDataISO(r.pTransm)})${bloq}` });
@@ -4209,7 +4219,7 @@ function relSecaoObrigacoes(nomes) {
     const cats = obrigDaEmpresa(n); if (!cats.length) return; tem = true;
     let linhas = '', tot = 0, concl = 0; const socios = {};
     cats.forEach(cat => basesDe(cat.freq).forEach(b => {
-      const r = recObrig(n, cat, b), sit = situacaoObrig(n, cat, b); tot++; if (concluidaObrig(cat, r)) concl++;
+      const r = recObrig(n, cat, b), sit = situacaoObrig(n, cat, b); if (r.na !== undefined) return; tot++; if (concluidaObrig(cat, r)) concl++;
       (r.lanc || []).forEach(x => { const k = x.nome + (x.cpf ? ' · ' + x.cpf : ''); socios[k] = socios[k] || { dist: 0, ant: 0 }; socios[k][x.tipo === 'antecipacao' ? 'ant' : 'dist'] += +x.valor || 0; });
       if (cat.freq === 'mensal' && !r.dCump && !r.dTransm && !r.pCump && !r.pTransm && !(r.lanc || []).length) return;
       const [rot] = SIT_OBRIG[sit.k], cl = { transmitida: 't-ok', cumprida: 't-ok', liberada: 't-info', atrasada: 't-bad', bloqueada: 't-warn' }[sit.k], v = valorObrig(cat, r);
@@ -4694,7 +4704,9 @@ let docsCompletosAntes = null;      // detecta a transição "docs incompletos �
 // Etapas do mês: a conciliação de um banco só vale nos meses em que o banco está ativo
 function etapasDoMes(nome, mesIdx) {
   const info = appData[nome].info, bancos = info.bancos || [];
+  const na = appData[nome].meses[mesIdx].etapasNA || {};
   return (info.etapas || []).filter(t => {
+    if (na[t] !== undefined) return false;
     const a = etapaAutoInfo(info, t);
     if (!a || (a.tipo !== 'banco' && a.tipo !== 'doc')) return nivelVisivelNoMes(info, nivelDaEtapa(info, t), mesIdx);
     const it = (a.tipo === 'banco' ? bancos : (info.docs || [])).find(x => x.nome === a.ref);
@@ -4976,7 +4988,21 @@ function adicionarDocExtra() {
 }
 
 // ---- CHECKLIST ETAPAS no modal de mês ----
+function etapaNA(t, sair) {
+  salvarEtapasMarcadasAtual();
+  const m = appData[editTarget.nome].meses[editTarget.mesIdx]; m.etapasNA = { ...(m.etapasNA || {}) };
+  if (sair) { m.etapasNA[t] = ''; m.etapasMarcadas = m.etapasMarcadas.filter(k => k !== t); } else delete m.etapasNA[t];
+  buildChecklist(editTarget.nome, editTarget.mesIdx); updateLivePct();
+}
+function desenharEtapasNA(nome, mesIdx) {
+  const na = appData[nome].meses[mesIdx].etapasNA || {}, el = document.getElementById('fEtapasNA');
+  el.innerHTML = Object.keys(na).map((t, i) => `<div style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12px;color:var(--text3)"><span style="flex:1">⊘ ${escHtml(t)}</span><input type="text" class="doc-tipo-sel" style="width:170px" placeholder="Motivo (opcional)" value="${escHtml(na[t])}" data-i="${i}"><button type="button" class="bd-btn" data-i="${i}">↩ Desfazer</button></div>`).join('');
+  const nomes = Object.keys(na);
+  el.querySelectorAll('input').forEach(x => x.onchange = () => { na[nomes[x.dataset.i]] = x.value; });
+  el.querySelectorAll('button').forEach(x => x.onclick = () => etapaNA(nomes[x.dataset.i], false));
+}
 function buildChecklist(nome, mesIdx) {
+  desenharEtapasNA(nome, mesIdx);
   const etapas      = etapasDoMes(nome, mesIdx);
   const etapasExtras = appData[nome].meses[mesIdx].etapasExtras || [];
   const marcadasRaw = appData[nome].meses[mesIdx].etapasMarcadas || [];
@@ -5056,6 +5082,11 @@ function buildChecklist(nome, mesIdx) {
       item.appendChild(btnX);
     }
 
+    if (!extra) {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'bd-btn'; bt.textContent = '⊘'; bt.title = 'Não se aplica neste mês'; bt.style.marginLeft = 'auto';
+      bt.onclick = e => { e.preventDefault(); etapaNA(texto, true); };
+      item.appendChild(bt);
+    }
     wrap.appendChild(item);
   });
 }
@@ -5264,7 +5295,7 @@ function saveNewEmpresa() {
   const docs    = getDocsFromBuilder('newDocsBuilder');
   const etapasFinal = etapas.length ? etapas : gerarEtapasPadrao(bancos);
   appData[nome] = {
-    info: { nome, responsavel: document.getElementById('newResp').value, periodicidade: document.getElementById('newPeriod').value, encerramento: document.getElementById('newEncerr').value, obrigacoes: getObrigForm('new'), obrigFreq: getObrigFreq('new'), obrigPrazo: getObrigPrazo('new'), obs: document.getElementById('newObs').value, cnpj: document.getElementById('newCnpj').value.trim(), inicioEscrituracao: getInicioEsc('new'), prioridade: prio, tributacao: trib, etapas: etapasFinal, etapasAuto: getEtapasAutoFromBuilder('newEtapasBuilder'), etapasMeta: getEtapasMetaFromBuilder('newEtapasBuilder', null), bancos, docs },
+    info: { nome, responsavel: document.getElementById('newResp').value, periodicidade: document.getElementById('newPeriod').value, encerramento: document.getElementById('newEncerr').value, obrigacoes: getObrigForm('new'), obrigFreq: getObrigFreq('new'), obrigPrazo: getObrigPrazo('new'), semAlerta: getSemAlerta('new'), obs: document.getElementById('newObs').value, cnpj: document.getElementById('newCnpj').value.trim(), inicioEscrituracao: getInicioEsc('new'), prioridade: prio, tributacao: trib, etapas: etapasFinal, etapasAuto: getEtapasAutoFromBuilder('newEtapasBuilder'), etapasMeta: getEtapasMetaFromBuilder('newEtapasBuilder', null), bancos, docs },
     reunioes: [],
     meses: MESES.map((_,i)=>({...defaultMes(i)}))
   };
@@ -5385,7 +5416,7 @@ function saveEditEmpresa() {
     responsavel: document.getElementById('eeResp').value.trim(),
     periodicidade: document.getElementById('eePeriod').value,
     encerramento: document.getElementById('eeEncerr').value,
-    obrigacoes: getObrigForm('ee'), obrigFreq: getObrigFreq('ee'), obrigPrazo: getObrigPrazo('ee'),
+    obrigacoes: getObrigForm('ee'), obrigFreq: getObrigFreq('ee'), obrigPrazo: getObrigPrazo('ee'), semAlerta: getSemAlerta('ee'),
     cnpj: document.getElementById('eeCnpj').value.trim(),
     obs: document.getElementById('eeObs').value.trim(),
     inicioEscrituracao: getInicioEsc('ee'),
@@ -6088,6 +6119,10 @@ function relEmpresaCascata(d, detalhar, detalharConcl, quebra) {
   if (!(inf.docs || []).length && !(inf.bancos || []).length) h += '<div class="aviso">⚠ Documentos esperados não cadastrados para esta empresa — as pendências não podem ser detalhadas por documento.</div>';
   const sols = appData[d.nome].meses.map((m, i) => solTexto(m) ? `<div class="it">${MESES[i]}: ${solTexto(m)}</div>` : '').join('');
   h += `<div class="mb"><div class="mb-s">📨 Solicitações de documentação</div>${sols || '<div class="it">Nenhuma registrada.</div>'}</div>`;
+  const emp = appData[d.nome], mot = v => v ? ` — ${escHtml(v)}` : '';
+  const nas = [...emp.meses.flatMap((m, i) => Object.entries(m.etapasNA || {}).map(([t, v]) => `${MESES[i]}: ${escHtml(t)}${mot(v)}`)),
+    ...obrigDaEmpresa(d.nome).flatMap(c => basesDe(c.freq).filter(b => recObrig(d.nome, c, b).na !== undefined).map(b => `${escHtml(c.nome)} (${rotuloBase(b)})${mot(recObrig(d.nome, c, b).na)}`))];
+  if (nas.length) h += `<div class="mb"><div class="mb-s">⊘ Não se aplica</div>${nas.map(x => `<div class="it">${x}</div>`).join('')}</div>`;
   const grupos = relGruposMeses(d.nome);
   h += grupos.length ? grupos.map(g => relNoHtml(g, detalhar, detalharConcl)).join('') : '<p><i>Nenhum mês de escrituração até a data.</i></p>';
   return h + '</div>';
