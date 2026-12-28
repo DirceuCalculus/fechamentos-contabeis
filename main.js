@@ -138,7 +138,10 @@ else {
   app.whenReady().then(() => {
     try { local = JSON.parse(ler(cfgArq()) || '{}'); } catch (e) { local = {}; }
     win = new BrowserWindow({ width: 1280, height: 850, show: false, autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.js') } });
+    const pastaAntes = local.pasta;
     if (!abrirBase()) return app.quit();
+    // pasta recém-escolhida: a janela podia abrir em branco, só normalizando ao reabrir; o app reinicia sozinho
+    if (local.pasta !== pastaAntes) { base.liberar(); app.relaunch(); return app.exit(0); }
     const externo = u => { if (u.startsWith('mailto:')) shell.openExternal(u); };
     win.webContents.on('will-navigate', (e, u) => { e.preventDefault(); externo(u); });
     win.webContents.setWindowOpenHandler(({ url }) => { externo(url); return { action: 'deny' }; });

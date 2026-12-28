@@ -1212,6 +1212,9 @@
   #sinoNum { font-size: 11px; font-weight: 700; color: #fff; vertical-align: top; }
   .sino-painel { left: 0; right: auto; text-align: left; }
   @media (max-width: 700px) { .header { padding-left: 56px; padding-right: 56px; } }
+  .mc-linha { display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; width:100%; }
+  .month-card .mc-linha .deadline-chip { background:none; border:0; padding:0; }
+  .socios-txt { font-family:inherit; resize:vertical; }
 </style>
 </head>
 <body>
@@ -1651,6 +1654,7 @@
       <div id="newInicioHint" style="font-size:12px;color:var(--accent-text);margin-top:6px"></div>
       <div style="font-size:11px;color:var(--text3);margin-top:4px">Os meses anteriores a essa data não aparecem no controle nem entram nos cálculos. Deixe em “Desde janeiro” para acompanhar o ano inteiro.</div>
     </div>
+    <div class="form-group"><label class="form-label">👥 Sócios (um por linha: Nome; CPF)</label><textarea class="form-control socios-txt" id="newSocios" rows="3" placeholder="Maria da Silva; 000.000.000-00"></textarea></div>
     <div class="form-group">
       <label class="form-label">Observações</label>
       <input type="text" class="form-control" id="newObs" placeholder="Ex: Balanço de Análise">
@@ -1743,6 +1747,7 @@
       <div id="eeInicioHint" style="font-size:12px;color:var(--accent-text);margin-top:6px"></div>
       <div style="font-size:11px;color:var(--text3);margin-top:4px">Os meses anteriores a essa data não aparecem no controle nem entram nos cálculos. Deixe em “Desde janeiro” para acompanhar o ano inteiro.</div>
     </div>
+    <div class="form-group"><label class="form-label">👥 Sócios (um por linha: Nome; CPF)</label><textarea class="form-control socios-txt" id="eeSocios" rows="3" placeholder="Maria da Silva; 000.000.000-00"></textarea></div>
     <div class="form-group">
       <label class="form-label">Observações</label>
       <input type="text" class="form-control" id="eeObs" placeholder="Ex: Balanço de Análise, Faz licitação…">
@@ -2071,8 +2076,8 @@
     </div>
     <div class="form-group">
       <label class="form-label">👥 Participantes</label>
-      <div id="reuPartLista" class="reu-chips"></div>
-      <div class="reu-prow"><input type="text" class="form-control" id="reuPartNome" placeholder="Nome de um participante" onkeydown="if (event.key === 'Enter') { event.preventDefault(); reuAddPart(); }"><select class="form-control" id="reuPartLado" style="flex:0 0 140px"><option value="cliente">Cliente</option><option value="escritorio">Escritório</option><option value="">Outro</option></select><button type="button" class="reu-mini" onclick="reuAddPart()">＋ Adicionar</button></div>
+      <datalist id="reuSociosOpc"></datalist><div id="reuPartLista" class="reu-chips"></div>
+      <div class="reu-prow"><input type="text" class="form-control" id="reuPartNome" list="reuSociosOpc" placeholder="Nome de um participante" onkeydown="if (event.key === 'Enter') { event.preventDefault(); reuAddPart(); }"><select class="form-control" id="reuPartLado" style="flex:0 0 140px"><option value="cliente">Cliente</option><option value="escritorio">Escritório</option><option value="">Outro</option></select><button type="button" class="reu-mini" onclick="reuAddPart()">＋ Adicionar</button></div>
       <div style="font-size:11px;color:var(--text3);margin-top:4px">Adicione uma pessoa de cada vez (Enter também adiciona). Para tirar, clique no ×.</div>
     </div>
     <div class="form-group">
@@ -3278,7 +3283,7 @@ function renderMonths(nome) {
         </div>
         <div class="month-body">
           <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:${m.pct}%;background:${pctColor}"></div></div><span class="progress-pct" style="color:${pctColor}">${m.pct}%</span></div>
-          <div class="deadline-row"><div class="mc-prazos">${compactar(chipDoc).replace(/ \(\d+d\)</, "<")}${compactar(chipFech).replace(/ \(\d+d\)</, "<")}</div>${seg(() => chipFaixas(nome, i))}${seg(() => chipNovosItens(nome, i))}${seg(() => chipDono(nome, i))}${seg(() => chipPeriodo(appData[nome].info, i))}</div>
+          <div class="deadline-row"><div class="mc-prazos">${compactar(chipDoc).replace(/ \(\d+d\)</, "<")}${compactar(chipFech).replace(/ \(\d+d\)</, "<")}</div><div class="mc-linha">${seg(() => chipDono(nome, i)).replace('Aguardando o cliente (documentos)', 'Aguardando cliente')}<span style="flex:1"></span>${seg(() => (chipFaixas(nome, i).match(/<span[^>]*>[^<]*<\/span>/g) || []).filter(x => /Entrega|Entregue|Pendente|retificação/.test(x)).join(''))}${seg(() => chipNovosItens(nome, i))}${seg(() => chipPeriodo(appData[nome].info, i))}</div></div>
           
           <div class="mc-grid">
             <div class="mc-cell"><div class="mc-lbl">Doc. recebida</div><div class="mc-val">${okIcon(m.docRecebida)}${dataRec?` <span class="mono" style="color:var(--text3);font-size:11px">· ${dataRec}</span>`:''}</div></div>
@@ -3798,7 +3803,7 @@ const FREQ = { anual: 'Anual', trimestral: 'Trimestral', mensal: 'Mensal' };
 const MARCOS = { mes: 'Mês entregue', periodo: 'Período encerrado', exercicio: 'Exercício encerrado' };
 const SIT_OBRIG = { na: ['Não se aplica', 'nao-iniciado'], bloqueada: ['Bloqueada', 'em-andamento'], liberada: ['Liberada', 'parcial'], cumprida: ['Cumprida', 'concluido'], transmitida: ['Transmitida', 'concluido'], atrasada: ['Atrasada', 'pendente'] };
 // Padrão do escritório: obrigações, dependências e modelos (só cadastro, sem dados de empresas)
-const OBRIG_PADRAO = [{"nome":"ECD","grupo":"acessoria","freq":"anual","aviso":true,"valor":false,"marcos":["mes","periodo","exercicio"],"deps":["DRE","DLPA","Índices","Encerramento do trimestre","Apuração do lucro","Apuração do CMV ou CSP"]},{"nome":"ECF","grupo":"acessoria","freq":"anual","aviso":true,"valor":false,"marcos":["exercicio","periodo","mes"],"deps":["Encerramento do trimestre","DRE","DLPA","Índices","Apuração do lucro","Apuração do CMV ou CSP"]},{"nome":"REINF","grupo":"acessoria","freq":"mensal","aviso":true,"valor":false,"marcos":["mes"],"socios":true,"deps":["Apuração do Lucro Distribuido/Antecipado"]},{"nome":"LALUR e LAX","grupo":"acessoria","freq":"trimestral","aviso":true,"valor":false,"marcos":["mes","periodo"],"deps":["Encerramento do trimestre","Apuração do lucro","Apuração do CMV ou CSP","DRE"]},{"nome":"Livro diário (Junta Comercial)","grupo":"acessoria","freq":"anual","aviso":true,"valor":false,"marcos":["mes","periodo","exercicio"],"soSePedido":true,"deps":["Apuração do lucro","Apuração do CMV ou CSP","DRE","DLPA","Índices"]},{"nome":"Apuração do CMV ou CSP","grupo":"rotina","freq":"mensal","aviso":false,"valor":true,"marcos":[],"deps":[]},{"nome":"Apuração do lucro","grupo":"rotina","freq":"trimestral","aviso":false,"valor":true,"marcos":["mes","periodo"],"deps":["Apuração do CMV ou CSP","Encerramento do trimestre","DRE"]},{"nome":"Encerramento do trimestre","grupo":"rotina","freq":"trimestral","aviso":false,"valor":false,"marcos":["mes","periodo"],"deps":["DRE","Apuração do CMV ou CSP"]},{"nome":"DRE","grupo":"rotina","freq":"trimestral","aviso":false,"valor":false,"marcos":["mes"],"deps":["Apuração do CMV ou CSP"]},{"nome":"DLPA","grupo":"rotina","freq":"anual","aviso":false,"valor":false,"marcos":["exercicio","periodo","mes"],"deps":["Apuração do CMV ou CSP","Apuração do lucro","Encerramento do trimestre","DRE"]},{"nome":"Índices","grupo":"rotina","freq":"anual","aviso":false,"valor":false,"marcos":["mes","periodo","exercicio"],"deps":["Encerramento do trimestre","Apuração do lucro","Apuração do CMV ou CSP","DRE"]},{"nome":"Apuração do Lucro Distribuido/Antecipado","grupo":"rotina","freq":"mensal","aviso":false,"valor":true,"marcos":["mes"],"deps":[]}];
+const OBRIG_PADRAO = [{"nome":"ECD","grupo":"acessoria","freq":"anual","aviso":true,"valor":false,"marcos":["mes","periodo","exercicio"],"deps":["DRE","DLPA","Índices","Encerramento do trimestre","Apuração do lucro","Apuração do CMV ou CSP"]},{"nome":"ECF","grupo":"acessoria","freq":"anual","aviso":true,"valor":false,"marcos":["exercicio","periodo","mes"],"deps":["Encerramento do trimestre","DRE","DLPA","Índices","Apuração do lucro","Apuração do CMV ou CSP"]},{"nome":"REINF","grupo":"acessoria","freq":"mensal","aviso":true,"valor":false,"marcos":["mes"],"socios":true,"deps":["Apuração do Lucro Distribuido/Antecipado"]},{"nome":"LALUR e LAX","grupo":"acessoria","freq":"trimestral","aviso":true,"valor":false,"marcos":["mes","periodo"],"deps":["Encerramento do trimestre","Apuração do lucro","Apuração do CMV ou CSP","DRE"]},{"nome":"Livro diário (Junta Comercial)","grupo":"acessoria","freq":"anual","aviso":true,"valor":false,"marcos":["mes","periodo","exercicio"],"soSePedido":true,"deps":["Apuração do lucro","Apuração do CMV ou CSP","DRE","DLPA","Índices"]},{"nome":"Apuração do CMV ou CSP","grupo":"rotina","freq":"mensal","aviso":false,"valor":true,"marcos":[],"deps":[]},{"nome":"Apuração do lucro","grupo":"rotina","freq":"trimestral","aviso":false,"valor":true,"marcos":["mes","periodo"],"deps":["Apuração do CMV ou CSP","Encerramento do trimestre","DRE"]},{"nome":"Encerramento do trimestre","grupo":"rotina","freq":"trimestral","aviso":false,"valor":false,"marcos":["mes","periodo"],"deps":["DRE","Apuração do CMV ou CSP"]},{"nome":"DRE","grupo":"rotina","freq":"trimestral","aviso":false,"valor":false,"marcos":["mes"],"deps":["Apuração do CMV ou CSP"]},{"nome":"DLPA","grupo":"rotina","freq":"anual","aviso":false,"valor":false,"marcos":["exercicio","periodo","mes"],"deps":["Apuração do CMV ou CSP","Apuração do lucro","Encerramento do trimestre","DRE"]},{"nome":"Índices","grupo":"rotina","freq":"anual","aviso":false,"valor":false,"marcos":["mes","periodo","exercicio"],"deps":["Encerramento do trimestre","Apuração do lucro","Apuração do CMV ou CSP","DRE"]},{"nome":"Apuração do Lucro Distribuido/Antecipado","socios":true,"grupo":"rotina","freq":"mensal","aviso":false,"valor":true,"marcos":["mes"],"deps":[]}];
 const MODELOS_OBRIG_PADRAO = [["Simples Nacional",["REINF","Livro diário (Junta Comercial)","Apuração do CMV ou CSP","Apuração do lucro","Encerramento do trimestre","DRE","DLPA","Índices","Apuração do Lucro Distribuido/Antecipado"]],["Lucro Presumido",["ECD","ECF","REINF"]],["Lucro Real",["ECD","ECF","REINF","LALUR e LAX","Encerramento do trimestre"]]];
 const chaveNome = t => String(t).trim().toLowerCase();
 function obrigPadroes() {
@@ -3809,7 +3814,9 @@ function obrigPadroes() {
 function garantirObrigacoes() {
   const c = cad();
   if (!Array.isArray(c.obrigacoes) || !c.obrigacoes.length) { c.obrigacoes = obrigPadroes(); c.obrigPre = 1; return true; }
-  if (c.obrigPre) return false;
+  let mudou = false;
+  if (!c.socDist) { c.obrigacoes.forEach(x => { if (/distribu|antecipa/i.test(x.nome)) x.socios = true; }); c.socDist = 1; mudou = true; }
+  if (c.obrigPre) return mudou;
   // cadastro que já existia: completa uma única vez, sem trocar o que foi marcado
   const achar = nm => c.obrigacoes.find(x => chaveNome(x.nome) === chaveNome(nm));
   const novo = OBRIG_PADRAO.find(x => /distribu/i.test(x.nome));
@@ -3836,7 +3843,7 @@ function recObrig(nome, cat, base) { const g = ((appData[nome].obrig || {})[`${c
 const concluidaObrig = (cat, r) => cat.grupo === 'acessoria' ? !!r.dTransm : !!r.dCump;
 function parseValor(v) { const n = parseFloat(String(v).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.')); return isNaN(n) ? '' : n; }
 const fmtBRL = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-function valorObrig(cat, r) { return cat.socios ? (r.lanc || []).reduce((t, x) => t + (+x.valor || 0), 0) : (+r.valor || 0); }
+function valorObrig(cat, r) { return cat.socios && (r.lanc || []).length ? r.lanc.reduce((t, x) => t + (+x.valor || 0), 0) : (+r.valor || 0); }
 function pendenciasDeps(nome, cat, base) {
   const emp = appData[nome], out = [], cats = cad().obrigacoes || [], sel = emp.info.obrigacoes || [], meses = mesesDaBase(base);
   (cat.deps || []).forEach(did => {
@@ -4177,9 +4184,18 @@ function coletarAvisos() {
   Object.keys(appData).forEach(n => [...alertasObrigacoes(n, hoje), ...alertasReunioes(n, hoje), ...alertasEncerramento(n, hoje, lim)].forEach(a => (a.atraso ? out.atraso : out.breve).push({ nome: n, ...a })));
   return out;
 }
+const chaveAviso = x => `${x.nome}|${x.txt}`;
+function avisosLimpos() { try { const v = JSON.parse(lsGet('avisoLimpo') || '{}'); return v.dia === hojeISO() ? v.chaves : []; } catch (e) { return []; } }
+function limparAvisos() {
+  const a = coletarAvisos();
+  lsSet('avisoLimpo', JSON.stringify({ dia: hojeISO(), chaves: [...a.atraso, ...a.breve].map(chaveAviso) }));
+  renderQuadroEntrada();
+}
 function renderQuadroEntrada() {
   const el = document.getElementById('quadroEntrada'); if (!el) return;
-  const cfg = configAvisos(), a = coletarAvisos(), n = a.atraso.length + a.breve.length;
+  const cfg = configAvisos(), a = coletarAvisos(), limpos = avisosLimpos();
+  ['atraso', 'breve'].forEach(k => a[k] = a[k].filter(x => !limpos.includes(chaveAviso(x))));
+  const n = a.atraso.length + a.breve.length;
   const chamar = n > 0 && cfg.quadro && lsGet('avisoDispensado') !== hojeISO();
   document.getElementById('btnSino').classList.toggle('balanca', chamar);
   document.getElementById('sinoWrap').style.display = n ? '' : 'none';
@@ -4188,7 +4204,7 @@ function renderQuadroEntrada() {
   if (!n) { el.innerHTML = '<div style="padding:8px;font-size:12px">Nenhum aviso hoje.</div>'; return; }
   const item = (x, cls) => `<div class="qi ${cls}"><b class="e">${escHtml(x.nome)}</b> · ${x.txt}</div>`;
   el.innerHTML = `<div class="quadro"><h3>🔔 Avisos de hoje <span class="badge ${a.atraso.length ? 'pendente' : 'parcial'}">${a.atraso.length} em atraso · ${a.breve.length} a vencer / hoje</span>
-    <span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="bd-btn" onclick="showTab('alertas')">Ver todos</button><button type="button" class="bd-btn" onclick="lsSet('avisoDispensado', hojeISO()); renderQuadroEntrada()">Parar de balançar hoje</button></span></h3>
+    <span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="bd-btn" onclick="showTab('alertas')">Ver todos</button><button type="button" class="bd-btn" onclick="limparAvisos()">Limpar avisos de hoje</button></span></h3>
     ${a.atraso.slice(0, 6).map(x => item(x, 'atraso')).join('')}${a.breve.slice(0, 6).map(x => item(x, '')).join('')}${n > 12 ? `<div class="qi">… e mais ${n - 12} aviso(s) na aba Alertas.</div>` : ''}</div>`;
 }
 function toggleSino(e) { e.stopPropagation(); fecharMenu(); renderQuadroEntrada(); document.getElementById('quadroEntrada').classList.toggle('open'); }
@@ -5295,14 +5311,14 @@ function saveNewEmpresa() {
   const docs    = getDocsFromBuilder('newDocsBuilder');
   const etapasFinal = etapas.length ? etapas : gerarEtapasPadrao(bancos);
   appData[nome] = {
-    info: { nome, responsavel: document.getElementById('newResp').value, periodicidade: document.getElementById('newPeriod').value, encerramento: document.getElementById('newEncerr').value, obrigacoes: getObrigForm('new'), obrigFreq: getObrigFreq('new'), obrigPrazo: getObrigPrazo('new'), semAlerta: getSemAlerta('new'), obs: document.getElementById('newObs').value, cnpj: document.getElementById('newCnpj').value.trim(), inicioEscrituracao: getInicioEsc('new'), prioridade: prio, tributacao: trib, etapas: etapasFinal, etapasAuto: getEtapasAutoFromBuilder('newEtapasBuilder'), etapasMeta: getEtapasMetaFromBuilder('newEtapasBuilder', null), bancos, docs },
+    info: { nome, responsavel: document.getElementById('newResp').value, periodicidade: document.getElementById('newPeriod').value, encerramento: document.getElementById('newEncerr').value, obrigacoes: getObrigForm('new'), obrigFreq: getObrigFreq('new'), obrigPrazo: getObrigPrazo('new'), semAlerta: getSemAlerta('new'), socios: lerSocios('new'), obs: document.getElementById('newObs').value, cnpj: document.getElementById('newCnpj').value.trim(), inicioEscrituracao: getInicioEsc('new'), prioridade: prio, tributacao: trib, etapas: etapasFinal, etapasAuto: getEtapasAutoFromBuilder('newEtapasBuilder'), etapasMeta: getEtapasMetaFromBuilder('newEtapasBuilder', null), bancos, docs },
     reunioes: [],
     meses: MESES.map((_,i)=>({...defaultMes(i)}))
   };
   registrarEtapasNaBase(appData[nome].info);
   save();
   document.getElementById('addEmpresaModal').classList.remove('open');
-  document.getElementById('newNome').value=''; document.getElementById('newResp').value=''; document.getElementById('newObs').value=''; document.getElementById('newCnpj').value=''; initInicioEsc('new','');
+  document.getElementById('newSocios').value = ''; document.getElementById('newNome').value=''; document.getElementById('newResp').value=''; document.getElementById('newObs').value=''; document.getElementById('newCnpj').value=''; initInicioEsc('new','');
   document.getElementById('newEtapasBuilder').innerHTML = '';
   document.getElementById('newDocsBuilder').innerHTML   = '';
   renderTable();
@@ -5367,7 +5383,14 @@ let editSnapshot = null;   // cópia do mês ao abrir a edição (usada para des
 let editEmpresaTarget = null;
 let deleteEmpresaTarget = null;
 
+function lerSocios(p, antes = []) {
+  return document.getElementById(p + 'Socios').value.split('\n').map(l => l.split(';')).filter(x => x[0].trim()).map(([n, c]) => {
+    const nome = n.trim(), v = antes.find(x => x.nome.toLowerCase() === nome.toLowerCase());
+    return { ...(v || { id: novoId('s') }), nome, cpf: (c || '').trim() };
+  });
+}
 function openEditEmpresa(nome) {
+  document.getElementById('eeSocios').value = (appData[nome].info.socios || []).map(x => x.cpf ? `${x.nome}; ${x.cpf}` : x.nome).join('\n');
   editEmpresaTarget = nome;
   const info = appData[nome].info;
   document.getElementById('eeNome').value = info.nome || nome;
@@ -5416,7 +5439,7 @@ function saveEditEmpresa() {
     responsavel: document.getElementById('eeResp').value.trim(),
     periodicidade: document.getElementById('eePeriod').value,
     encerramento: document.getElementById('eeEncerr').value,
-    obrigacoes: getObrigForm('ee'), obrigFreq: getObrigFreq('ee'), obrigPrazo: getObrigPrazo('ee'), semAlerta: getSemAlerta('ee'),
+    obrigacoes: getObrigForm('ee'), obrigFreq: getObrigFreq('ee'), obrigPrazo: getObrigPrazo('ee'), semAlerta: getSemAlerta('ee'), socios: lerSocios('ee', appData[editEmpresaTarget].info.socios),
     cnpj: document.getElementById('eeCnpj').value.trim(),
     obs: document.getElementById('eeObs').value.trim(),
     inicioEscrituracao: getInicioEsc('ee'),
@@ -5435,7 +5458,7 @@ function saveEditEmpresa() {
 
   if (novoNome !== nomeAntigo) {
     if (appData[novoNome]) return alert('Já existe uma empresa com esse nome.');
-    appData[novoNome] = { info: { ...appData[nomeAntigo].info, ...novoInfo }, meses: appData[nomeAntigo].meses, reunioes: appData[nomeAntigo].reunioes || [] };
+    appData[novoNome] = { ...appData[nomeAntigo], info: { ...appData[nomeAntigo].info, ...novoInfo }, meses: appData[nomeAntigo].meses, reunioes: appData[nomeAntigo].reunioes || [] };
     delete appData[nomeAntigo];
     if (currentEmpresa === nomeAntigo) currentEmpresa = novoNome;
   } else {
@@ -6576,6 +6599,7 @@ function abrirReuniao(rid) {
   const hoje = hojeMeia(), iso = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
   const dados = orig ? JSON.parse(JSON.stringify(orig)) : normalizarReuniao({ id: novoId('r'), mes: Math.max(0, mesReferencia()), data: iso, pontos: [], anexos: [], criadoEm: new Date().toISOString() });
   reuEdit = { id: orig ? orig.id : null, dados };
+  document.getElementById('reuSociosOpc').innerHTML = (appData[currentEmpresa].info.socios || []).map(x => `<option value="${escHtml(x.nome)}">`).join('');
   document.getElementById('reuTitulo').textContent = `🔎 ${orig ? 'Editar' : 'Nova'} reunião — ${currentEmpresa}`;
   document.getElementById('reuMes').innerHTML = MESES.map((m, i) => `<option value="${i}">${m}/${anoExercicio()}</option>`).join('');
   document.getElementById('reuMes').value = dados.mes;
