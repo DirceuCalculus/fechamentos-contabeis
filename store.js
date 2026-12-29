@@ -12,7 +12,7 @@ function copiarPasta(de, para) {
 function apagarPasta(alvo) {
   let st; try { st = fs.lstatSync(alvo); } catch (e) { return; }
   if (st.isDirectory()) { for (const n of fs.readdirSync(alvo)) apagarPasta(path.join(alvo, n)); fs.rmdirSync(alvo); }
-  else fs.unlinkSync(alvo);
+  else { try { fs.chmodSync(alvo, 0o666); } catch (e) {} fs.unlinkSync(alvo); }   // tira o "somente leitura"
 }
 const ler = f => { try { return fs.readFileSync(f, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return null; throw e; } };
 function gravar(f, txt) {
@@ -154,7 +154,9 @@ function abrir(dir, versao, maquina = os.hostname(), opcoes = {}) {
         gravar(path.join(dest, 'conferencia.json'), JSON.stringify({ feitoEm: new Date().toISOString(), paraVersao: versaoNova, anos: manifesto }));
       } catch (e) { apagarPasta(dest); throw e; }
       // guarda só as 3 cópias mais recentes deste tipo
-      fs.readdirSync(raiz).filter(n => /^antes_atualizar_/.test(n)).sort().reverse().slice(3).forEach(n => apagarPasta(path.join(raiz, n)));
+      const quando = n => n.replace(/^.*_(?=\d{4}-\d{2}-\d{2}T)/, '');   // pela data: pelo nome, "1.3.10" parecia mais antiga que "1.3.9"
+      fs.readdirSync(raiz).filter(n => /^antes_atualizar_/.test(n)).sort((x, y) => quando(y).localeCompare(quando(x))).slice(3)
+        .forEach(n => { try { apagarPasta(path.join(raiz, n)); } catch (e) { console.warn('Cópia antiga não apagada:', e.message); } });   // limpeza nunca bloqueia a atualização
       return { pasta: nome, arquivos: contar(dest).n };
     },
     gravarAno(ano, texto, opcoes = {}) {
