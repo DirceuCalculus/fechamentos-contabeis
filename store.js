@@ -1,6 +1,19 @@
 // Gravação na pasta: troca segura de arquivo, conferência de revisão, trava e lixeira
 const fs = require('fs'), path = require('path'), os = require('os');
 const FORMATO = 1, VENCE = 5 * 60 * 1000;
+// fs.cpSync e fs.rmSync do Node falham no Windows em caminhos com acento (ex.: "Área de Trabalho"): cópia e exclusão próprias
+function copiarPasta(de, para) {
+  fs.mkdirSync(para, { recursive: true });
+  for (const e of fs.readdirSync(de, { withFileTypes: true })) {
+    const a = path.join(de, e.name), b = path.join(para, e.name);
+    if (e.isDirectory()) copiarPasta(a, b); else fs.copyFileSync(a, b);
+  }
+}
+function apagarPasta(alvo) {
+  let st; try { st = fs.lstatSync(alvo); } catch (e) { return; }
+  if (st.isDirectory()) { for (const n of fs.readdirSync(alvo)) apagarPasta(path.join(alvo, n)); fs.rmdirSync(alvo); }
+  else fs.unlinkSync(alvo);
+}
 const ler = f => { try { return fs.readFileSync(f, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return null; throw e; } };
 function gravar(f, txt) {
   fs.mkdirSync(path.dirname(f), { recursive: true });
@@ -94,7 +107,7 @@ function abrir(dir, versao, maquina = os.hostname(), opcoes = {}) {
       [novo, ...lista].forEach((n, i) => {
         const dia = rx.exec(n)[1];
         if (i < HIST_RECENTES || (!dias.has(dia) && dias.size < HIST_DIAS)) dias.add(dia);
-        else fs.rmSync(p('anteriores', n), { force: true });
+        else apagarPasta(p('anteriores', n));
       });
     } catch (e) { console.warn('Histórico não gravado:', e.message); }   // nunca impede o salvamento
   }
@@ -112,7 +125,7 @@ function abrir(dir, versao, maquina = os.hostname(), opcoes = {}) {
     emLeitura: () => leitura,
     somenteLeitura: () => { leitura = true; },
     travar() { if (!leitura && !outro()) { marcar(); return true; } return false; },
-    liberar() { const t = travaAtual(); if (!leitura && t && t.maquina === maquina) fs.rmSync(p('trava.json'), { force: true }); },
+    liberar() { const t = travaAtual(); if (!leitura && t && t.maquina === maquina) apagarPasta(p('trava.json')); },
     // copia os dados antes de uma versão nova mexer neles
     // Na primeira abertura de uma versão nova: copia os dados e devolve o resumo de cada exercício (para conferir depois)
     aoAtualizar() {
@@ -120,7 +133,7 @@ function abrir(dir, versao, maquina = os.hostname(), opcoes = {}) {
       const manifesto = {};
       anos().forEach(a => { try { manifesto[a] = resumir(JSON.parse(ler(arq(a))).empresas); } catch (e) {} });
       const pasta = `antes_${versao}_${carimbo()}`;
-      fs.cpSync(p('dados'), p('backups', pasta), { recursive: true });
+      copiarPasta(p('dados'), p('backups', pasta));
       const de = id.versaoApp;
       id.versaoApp = versao; gravar(p('identificacao.json'), JSON.stringify(id));
       return { pasta, de, para: versao, anos: manifesto };
@@ -130,8 +143,8 @@ function abrir(dir, versao, maquina = os.hostname(), opcoes = {}) {
       const raiz = p('backups'), nome = `antes_atualizar_${String(versaoNova).replace(/[^\w.-]/g, '_')}_${carimbo()}`, dest = path.join(raiz, nome);
       const contar = d => { let n = 0, t = 0; const ir = x => fs.readdirSync(x, { withFileTypes: true }).forEach(e => { const f = path.join(x, e.name); if (e.isDirectory()) ir(f); else { n++; t += fs.statSync(f).size; } }); if (fs.existsSync(d)) ir(d); return { n, t }; };
       try {
-        fs.cpSync(p('dados'), path.join(dest, 'dados'), { recursive: true });
-        if (fs.existsSync(p('anexos'))) fs.cpSync(p('anexos'), path.join(dest, 'anexos'), { recursive: true });
+        copiarPasta(p('dados'), path.join(dest, 'dados'));
+        if (fs.existsSync(p('anexos'))) copiarPasta(p('anexos'), path.join(dest, 'anexos'));
         for (const sub of ['dados', 'anexos']) {
           if (!fs.existsSync(p(sub))) continue;
           const a = contar(p(sub)), b = contar(path.join(dest, sub));
@@ -139,9 +152,9 @@ function abrir(dir, versao, maquina = os.hostname(), opcoes = {}) {
         }
         const manifesto = {}; anos().forEach(a => { try { manifesto[a] = resumir(JSON.parse(ler(arq(a))).empresas); } catch (e) {} });
         gravar(path.join(dest, 'conferencia.json'), JSON.stringify({ feitoEm: new Date().toISOString(), paraVersao: versaoNova, anos: manifesto }));
-      } catch (e) { fs.rmSync(dest, { recursive: true, force: true }); throw e; }
+      } catch (e) { apagarPasta(dest); throw e; }
       // guarda só as 3 cópias mais recentes deste tipo
-      fs.readdirSync(raiz).filter(n => /^antes_atualizar_/.test(n)).sort().reverse().slice(3).forEach(n => fs.rmSync(path.join(raiz, n), { recursive: true, force: true }));
+      fs.readdirSync(raiz).filter(n => /^antes_atualizar_/.test(n)).sort().reverse().slice(3).forEach(n => apagarPasta(path.join(raiz, n)));
       return { pasta: nome, arquivos: contar(dest).n };
     },
     gravarAno(ano, texto, opcoes = {}) {
@@ -171,7 +184,7 @@ function abrir(dir, versao, maquina = os.hostname(), opcoes = {}) {
       gravar(p('anteriores', nome), atual);
       const rx = new RegExp(`^fechamentos_${+ano}_antes-[a-z]+_.+\\.json$`), sel = n => n.slice(n.lastIndexOf('_') + 1);
       fs.readdirSync(p('anteriores')).filter(n => rx.test(n)).sort((a, b) => sel(b).localeCompare(sel(a)))
-        .slice(ANTES_MAX).forEach(n => fs.rmSync(p('anteriores', n), { force: true }));
+        .slice(ANTES_MAX).forEach(n => apagarPasta(p('anteriores', n)));
       return nome;
     },
     // Versões que dá para restaurar de um exercício (histórico, cópias de segurança e cópias de antes de atualizar)

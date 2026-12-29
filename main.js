@@ -102,7 +102,7 @@ const ops = {
   bkpDesativar() { local.backup = null; salvarLocal(); },
   bkpListar: () => fs.existsSync(bkpDir()) ? fs.readdirSync(bkpDir()) : [],
   bkpGravar: (n, t) => gravar(bkpArq(n), t),
-  bkpApagar: n => fs.rmSync(bkpArq(n))
+  bkpApagar: n => fs.unlinkSync(bkpArq(n))
 };
 ipcMain.on('op', (e, nome, args) => {
   try { e.returnValue = { v: ops[nome](...args) }; }
