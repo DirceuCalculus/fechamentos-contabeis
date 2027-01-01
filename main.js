@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, dialog, shell, Notification } = require('el
 const fs = require('fs'), path = require('path');
 const { abrir, gravar, ler, vigiarTrava, resumir, reducoes } = require('./store');
 let win, base, local = {}, erro = '';
+const sessao = {};   // usuário logado (só na memória)
 const cfgArq = () => path.join(app.getPath('userData'), 'local.json');
 const salvarLocal = () => gravar(cfgArq(), JSON.stringify(local));
 const perguntar = (message, buttons, cancelId = buttons.length - 1) => dialog.showMessageBoxSync(win, { type: 'question', title: app.getName(), message, buttons, defaultId: 0, cancelId, noLink: true });
@@ -83,7 +84,7 @@ const ops = {
   putAnexo: r => base.putAnexo(r), getAnexo: i => base.getAnexo(i), delAnexo: i => base.delAnexo(i), idsAnexos: () => base.idsAnexos(),
   alert: m => { perguntar(String(m), ['OK']); },
   confirm: m => perguntar(String(m), ['OK', 'Cancelar']) === 0,
-  salvarComo(nome, txt) { const f = dialog.showSaveDialogSync(win, { defaultPath: nome, filters: [{ name: 'JSON', extensions: ['json'] }] }); if (!f) return false; gravar(f, txt); return true; },
+  salvarComo(nome, txt) { const f = dialog.showSaveDialogSync(win, { defaultPath: nome, filters: [{ name: 'JSON', extensions: ['json'] }] }); if (!f) return false; gravar(f, txt, true); return true; },
   abrirArquivo(nome, url) {
     const n = path.basename(String(nome)).replace(/[<>:"/\\|?*\x00-\x1f]/g, '_');
     if (!/\.(pdf|xlsx|xls|csv|doc|docx|ppt|pptx|txt|rtf|odt|ods|odp|png|jpg|jpeg|gif|webp|bmp)$/i.test(n)) throw new Error('Tipo de arquivo não permitido.');
@@ -95,7 +96,7 @@ const ops = {
     const n = path.basename(String(nome)).replace(/[<>:"/\\|?*\x00-\x1f]/g, '_');
     const f = dialog.showSaveDialogSync(win, { defaultPath: n });
     if (!f) return false;
-    gravar(f, Buffer.from(String(url).split(',')[1] || '', 'base64')); return true;
+    gravar(f, Buffer.from(String(url).split(',')[1] || '', 'base64'), true); return true;
   },
   bkpNome: () => bkpDir(),
   bkpEscolher() { const d = escolher('Pasta dos backups'); if (!d) return null; local.backup = d; salvarLocal(); return d; },
@@ -104,6 +105,10 @@ const ops = {
   bkpGravar: (n, t) => gravar(bkpArq(n), t),
   bkpApagar: n => fs.unlinkSync(bkpArq(n))
 };
+ipcMain.on('sessao', (e, acao, ...x) => {
+  try { e.returnValue = { v: acao === 'trocar' ? (sessao.trocar(...x), true) : acao === 'decifrar' ? sessao.decifrar(x[0]) : sessao[acao] || '' }; }
+  catch (err) { e.returnValue = { erro: err.message }; }
+});
 ipcMain.on('op', (e, nome, args) => {
   try { e.returnValue = { v: ops[nome](...args) }; }
   catch (x) { erro = x.message; e.returnValue = { e: x.message }; }
@@ -115,7 +120,7 @@ ipcMain.handle('pdf', async (e, nome) => {
     const f = dialog.showSaveDialogSync(win, { defaultPath: n, filters: [{ name: 'PDF', extensions: ['pdf'] }] });
     if (!f) return { cancelado: true };
     const buf = await win.webContents.printToPDF({ printBackground: true, preferCSSPageSize: true });
-    gravar(f, buf); shell.showItemInFolder(f);
+    gravar(f, buf, true); shell.showItemInFolder(f);
     return { ok: true, caminho: f };
   } catch (x) { return { erro: x.message }; }
 });
@@ -135,8 +140,10 @@ function atualizar() {
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
   app.on('second-instance', () => { if (win) { win.restore(); win.focus(); } });
-  app.whenReady().then(() => {
+  app.whenReady().then(async () => {
     try { local = JSON.parse(ler(cfgArq()) || '{}'); } catch (e) { local = {}; }
+    const entrada = await require('./login')({ app, BrowserWindow, ipcMain, dialog, shell, atual: local.pasta, sessao });
+    local.pasta = entrada.dados; salvarLocal();
     win = new BrowserWindow({ width: 1280, height: 850, show: false, autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, 'preload.js') } });
     const pastaAntes = local.pasta;
     if (!abrirBase()) return app.quit();
@@ -145,7 +152,7 @@ else {
     const externo = u => { if (u.startsWith('mailto:')) shell.openExternal(u); };
     win.webContents.on('will-navigate', (e, u) => { e.preventDefault(); externo(u); });
     win.webContents.setWindowOpenHandler(({ url }) => { externo(url); return { action: 'deny' }; });
-    win.loadFile('app/index.html'); win.maximize(); win.show();
+    win.loadFile('app/index.html'); win.maximize(); win.show(); entrada.fechar();
     setInterval(() => {
       try {
         const acao = vigiarTrava(base, estTrava);

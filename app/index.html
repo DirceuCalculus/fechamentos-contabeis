@@ -1217,6 +1217,13 @@
   .socios-txt { font-family:inherit; resize:vertical; }
   .socio-linha { display:flex; gap:6px; margin-bottom:6px; align-items:center; }
   .socio-linha input:nth-child(2) { max-width:150px; }
+  .di-mais { flex-basis:100%; grid-column:1 / -1; }
+  .di-mais summary { cursor:pointer; font-size:12px; color:var(--accent-text); }
+  .di-mais > div { display:flex; flex-wrap:wrap; gap:14px 28px; margin-top:10px; }
+  #detailTags { display:none; }
+  #detailProgress small:last-child { display:none; }
+  .socios-caixa { background:var(--surface2); border:1px solid var(--border2); border-radius:10px; padding:12px 14px; }
+  .socios-caixa .add-etapa-btn { background:var(--surface); }
 </style>
 </head>
 <body>
@@ -1246,15 +1253,13 @@
     <div class="menu-wrap">
       <button class="hbtn b" id="btnMenu" onclick="toggleMenu(event)" aria-haspopup="true" aria-expanded="false">☰ Menu ▾</button>
       <div class="menu-panel" id="menuPanel">
-        <button class="menu-item" onclick="menuAcao('completo')">🗄 Backup completo (todos os anos)</button>
+        <button class="menu-item" onclick="fecharMenu(); backupCompleto()">🗄 Backup completo (todos os anos)</button>
         <button class="menu-item" onclick="menuAcao('exportar')">⬇ Exportar dados</button>
         <button class="menu-item" onclick="menuAcao('importar')">⬆ Importar dados</button>
         <button class="menu-item" onclick="menuAcao('backup')">☁ Backup automático</button>
         <button class="menu-item" onclick="menuAcao('relatorios')">📄 Relatórios</button>
         <button class="menu-item" onclick="menuAcao('config')">⚙ Configurações</button>
-        <button class="menu-item" onclick="menuAcao('versoes')">↩ Restaurar versão</button>
         <div class="menu-sep"></div>
-        <button class="menu-item danger" onclick="menuAcao('apagar')">🗑 Apagar dados do ano</button>
       </div>
     </div>
   </div>
@@ -1902,6 +1907,10 @@
     <label class="opcao-card"><input type="checkbox" id="cfgQuadro"><span><b>Sino de avisos balançando</b><br><small>O sino no alto balança quando há algo vencendo, atrasado ou marcado para hoje.</small></span></label>
     <label class="opcao-card"><input type="checkbox" id="cfgNotif"><span><b>Notificação do aplicativo ao abrir</b><br><small>Uma notificação por dia com o resumo dos avisos.</small></span></label>
     <label class="opcao-card" id="cfgWinWrap"><input type="checkbox" id="cfgWin"><span><b>Abrir o programa junto com o Windows</b><br><small>Só no aplicativo instalado. Assim o aviso aparece logo cedo. Vale só para este computador.</small></span></label>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--border);padding-top:12px;margin-top:12px"><button type="button" class="btn btn-cancel" onclick="document.getElementById('configModal').classList.remove('open'); configurarLogin()">🔐 Senha e recuperação</button>
+        <button type="button" class="btn btn-cancel" style="color:var(--red)" onclick="document.getElementById('configModal').classList.remove('open'); menuAcao('apagar')">🗑 Apagar dados do ano</button>
+        <button type="button" class="btn btn-cancel" onclick="document.getElementById('configModal').classList.remove('open'); menuAcao('versoes')">↩ Restaurar versão</button>
+    </div>
     <div class="btn-row"><button class="btn btn-cancel" onclick="testarNotificacao()">Testar notificação</button><button class="btn btn-cancel" onclick="document.getElementById('configModal').classList.remove('open')">Cancelar</button><button class="btn btn-save" onclick="salvarConfig()">Salvar</button></div>
   </div>
 </div>
@@ -2503,7 +2512,17 @@ function todosOsAnos() {
   chaves.forEach(k => { const m = /^fechamentos_v2_(\d{4})$/.exec(k); if (m) anos.add(Number(m[1])); });
   return [...anos].sort((a, b) => a - b);
 }
-async function backupCompleto() {
+function escolherSenhaBackup() {   // '' = sem senha · null = cancelar
+  if (!loginSalvo()) return Promise.resolve('');
+  return new Promise(ok => {
+    const fim = v => { fecharLogin(); ok(v); };
+    janelaLogin('Proteger o arquivo?', '<p style="font-size:12px;color:var(--text2)">Com senha, ele só abre com a senha atual do login.</p>',
+      [['🔒 Com a senha do login', () => { fim(daSessao('senha')); }], ['Sem senha', () => fim('')], ['Cancelar', () => fim(null)]], true);
+  });
+}
+async function backupCompleto(senha) {
+  if (typeof senha !== 'string') { senha = await escolherSenhaBackup(); if (senha === null) return; }
+  if (!senha) senha = undefined;
   try {
     const exercicios = {}, ids = new Set(), ilegiveis = [], resumo = [];
     for (const ano of todosOsAnos()) {
@@ -2523,7 +2542,7 @@ async function backupCompleto() {
     const json = JSON.stringify({ versao: 3, completo, exportadoEm: new Date().toISOString(), anoAtivo, relAssinatura: lsGet('relAssinatura') || '', ...preferencias(), cadastros: cad(), exercicios, anexos: r.anexos, anexosFaltando: r.faltando, exerciciosIlegiveis: ilegiveis });
     const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
     const a = document.createElement('a');
-    if (!desk.op('salvarComo', `fechamentos_COMPLETO_${carimboBackup()}${completo ? '' : '_INCOMPLETO'}.json`, json)) return;
+    if (!desk.op('salvarComo', `fechamentos_COMPLETO_${carimboBackup()}${completo ? '' : '_INCOMPLETO'}${typeof senha === 'string' ? '_COM-SENHA' : ''}.json`, typeof senha === 'string' ? await cifrarBackup(json, senha) : json)) return;
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     if (completo) { lsSet('ultimoBackup', new Date().toISOString()); document.getElementById('backupBanner').style.display = 'none'; }
     alert((completo ? '✅ Backup completo gerado. O arquivo foi salvo.' : '⚠ ATENÇÃO: o backup foi gerado, mas está INCOMPLETO.')
@@ -2819,6 +2838,7 @@ function getEmpresaSummary(nome) {
   else if (abertos.some(m=>m.status==='Em andamento' || (m.pct||0) > 0)) currentStatus = 'Em andamento';
   else currentStatus = 'Não iniciado';
 
+  if (currentStatus === 'Concluído' && concluidos < nAtivos) currentStatus = 'Em andamento';
   return {concluidos, emAndamento, avgPct, docPendente, currentStatus, nAtivos};
 }
 
@@ -3142,6 +3162,7 @@ function getTribBadge(t) {
 }
 
 function renderTable() {
+  queueMicrotask(() => { if (typeof ordenarTabela === 'function') ordenarTabela(); });
   const q = document.getElementById('searchInput').value.toLowerCase();
   const fs = document.getElementById('filterStatus').value;
   const fp = document.getElementById('filterPrioridade').value;
@@ -5614,10 +5635,12 @@ function payloadDoAno(ano) {
 }
 async function exportarDados() {
   const p = await payloadComAnexos(anoAtivo);
-  const json = JSON.stringify(p, null, 2);
+  let json = JSON.stringify(p, null, 2);
   const blob = new Blob([json], {type:'application/json'});
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
+  const sn = await escolherSenhaBackup(); if (sn === null) return;
+  if (sn) json = await cifrarBackup(json, sn);
   if (!desk.op('salvarComo', `fechamentos_${anoAtivo}_backup_${carimboBackup()}${p.anexosFaltando ? '_INCOMPLETO' : ''}.json`, json)) return;
   setTimeout(() => URL.revokeObjectURL(url), 60000);
   if (p.anexosFaltando) { alert(`⚠ Backup INCOMPLETO: ${p.anexosFaltando.length} anexo(s) não foram encontrados neste navegador.`); return; }
@@ -5792,12 +5815,13 @@ function renderDetailHeader(nome) {
   document.getElementById('detailTags').innerHTML = `${getTribBadge(info.tributacao || 'Simples Nacional')} ${getPrioBadge(info.prioridade || 'Média')}${seg(() => empresaDeAnalise(info)) ? ' <span class="doc-tipo-badge outro">🔎 Análise</span>' : ''}`;
   document.getElementById('detailMeta').innerHTML =
     item('🧾 CNPJ', info.cnpj ? `<span class="mono">${escHtml(info.cnpj)}</span>` : vazio('Não informado')) +
+    `<details class="di-mais"><summary>Mais informações</summary><div>` + item('🏷 Classificação', document.getElementById('detailTags').innerHTML) +
     item('👤 Responsável', resp && resp !== '-' ? escHtml(resp) : vazio('Não informado')) +
     item('🔁 Frequência de acompanhamento', escHtml(info.periodicidade || '—')) +
     item('🔒 Encerramento do período', escHtml(info.encerramento || 'a definir')) +
     item('📆 Acompanhamento', 'Mensal — todos os meses') +
     (info.obs ? item('📝 Observações', escHtml(info.obs)) : '') +
-    seg(() => { const pr = proximaReuniao(e); return pr ? item('🔎 Próxima reunião', fmtDataISO(pr.data) + ' · ' + MESES[pr.mes]) : ''; });
+    seg(() => { const pr = proximaReuniao(e); return pr ? item('🔎 Próxima reunião', fmtDataISO(pr.data) + ' · ' + MESES[pr.mes]) : ''; }) + '</div></details>';
   const cor = getProgressColor(s.avgPct);
   document.getElementById('detailProgress').innerHTML = `<span class="pp" style="color:${cor}">${s.avgPct}%</span><small>conclusão anual</small><small>${s.concluidos}/${s.nAtivos} meses concluídos</small>`;
 }
@@ -6914,6 +6938,126 @@ document.addEventListener('keydown', e => {   // Esc fecha a janela aberta (na e
   const topo = abertas[abertas.length - 1];
   if (topo.id === 'editModal') closeModal(); else topo.classList.remove('open');
 });
+
+// ===== backup protegido por senha (AES-256-GCM) =====
+const b64 = u => { let t = ''; for (let i = 0; i < u.length; i += 32768) t += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(t); };
+const deB64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function chaveDaSenha(senha, sal) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: sal, iterations: 310000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function decifrarBackup(o, senha) {
+  const x = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: deB64(o.iv) }, await chaveDaSenha(senha, deB64(o.sal)), deB64(o.dados));
+  return new TextDecoder().decode(x);
+}
+async function cifrarBackup(texto, senha) {
+  const sal = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const x = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await chaveDaSenha(senha, sal), new TextEncoder().encode(texto));
+  const saida = JSON.stringify({ cripto: 'FECH-WEB1', sal: b64(sal), iv: b64(iv), dados: b64(new Uint8Array(x)) });
+  if (await decifrarBackup(JSON.parse(saida), senha) !== texto) throw new Error('A conferência do backup falhou.');
+  return saida;
+}
+function pedirSenha(titulo, nova) {
+  return new Promise(ok => {
+    const o = document.createElement('div'); o.className = 'modal-overlay open'; o.id = 'senhaModal';
+    o.innerHTML = `<div class="modal" style="max-width:380px"><div class="modal-title">${titulo}</div><input type="password" class="form-control" id="sn1" placeholder="Senha">${nova ? '<input type="password" class="form-control" id="sn2" placeholder="Repita a senha" style="margin-top:8px"><p style="font-size:12px;color:var(--amber);margin-top:8px">Sem a senha, este arquivo não pode ser aberto. Não há recuperação.</p>' : ''}<div class="btn-row"><button class="btn btn-cancel" id="snN">Cancelar</button><button class="btn btn-save" id="snS">OK</button></div></div>`;
+    document.body.appendChild(o);
+    const fim = v => { o.remove(); ok(v); };
+    o.querySelector('#snN').onclick = () => fim(null);
+    o.querySelector('#snS').onclick = () => {
+      const a = o.querySelector('#sn1').value;
+      if (nova && (a.length < 8 || a !== o.querySelector('#sn2').value)) return alert('Use pelo menos 8 caracteres e repita a mesma senha.');
+      fim(a);
+    };
+    o.querySelector('#sn1').focus();
+  });
+}
+const importarAberto = importarDados;
+importarDados = async function (evt) {
+  const arq = evt.target.files[0]; if (!arq) return;
+  let o = null; try { const t = await arq.text(); if (t.startsWith('{"cripto":"FECH-WEB1"')) o = JSON.parse(t); } catch (e) {}
+  if (!o && window.sessao && await arq.slice(0, 5).text() === 'FECH1') {
+    evt.target.value = ''; let claro; try { claro = daSessao('decifrar', b64(new Uint8Array(await arq.arrayBuffer()))); } catch (e) { return alert('❌ Este arquivo é de outra conta. Nada foi alterado.'); }
+    return importarAberto({ target: { files: [new File([claro], 'backup.json')], value: '' } });
+  }
+  if (!o) return importarAberto(evt);
+  evt.target.value = '';
+  const s = await pedirSenha('🔒 Este backup tem senha', false); if (!s) return;
+  let claro; try { claro = await decifrarBackup(o, s); } catch (e) { return alert('❌ Senha incorreta ou arquivo danificado. Nada foi alterado.'); }
+  importarAberto({ target: { files: [new File([claro], 'backup.json')], value: '' } });
+};
+// ===== formulários de empresa organizados =====
+['new', 'ee'].forEach(p => {
+  const g = id => document.getElementById(p + id).closest('.form-group');
+  const nome = g('Nome'), socios = document.getElementById(p + 'Socios').closest('.form-group');
+  const linha = (a, b) => { const d = document.createElement('div'); d.className = 'form-row'; d.append(a, b); return d; };
+  const marca = document.createComment(''); nome.before(marca);
+  const l1 = linha(nome, g('Cnpj'));
+  const sel = ['Period', 'Encerr'].map(id => { const e = document.getElementById(p + id), d = document.createElement('div'); d.className = 'form-group'; const r = e.previousElementSibling; e.before(d); if (r && r.tagName === 'LABEL') d.append(r); d.append(e); return d; });
+  const l2 = linha(...sel);
+  socios.classList.add('socios-caixa');
+  marca.replaceWith(l1, l2, socios);
+});
+// ===== ordenar a lista de empresas pelas colunas =====
+let ordemCol = null, ordemDir = 1;
+function ordenarTabela() {
+  const tb = document.getElementById('tableBody'), ths = tb.closest('table').querySelectorAll('th');
+  ths.forEach((th, i) => { th.dataset.rot = th.dataset.rot || th.textContent; th.textContent = th.dataset.rot + (i === ordemCol ? (ordemDir > 0 ? ' ▲' : ' ▼') : ''); });
+  if (ordemCol === null) return;
+  const valor = tr => {
+    const c = tr.cells[ordemCol], t = c.textContent.trim();
+    if (ordemCol === 0) return c.querySelector('.empresa-name').textContent.toLowerCase();
+    if (ordemCol === 1) return /Alta/.test(t) ? 3 : /Média/.test(t) ? 2 : 1;
+    if (ordemCol === 2) return ['Mensal', 'Bimestral', 'Trimestral', 'Semestral', 'Anual'].findIndex(x => t.startsWith(x));
+    if (ordemCol === 5) return ['Não iniciado', 'Em andamento', 'Concluído'].indexOf(t);
+    return parseFloat(t) || 0;
+  };
+  [...tb.rows].filter(r => r.cells.length > 5).sort((a, b) => { const x = valor(a), y = valor(b); return ordemDir * (typeof x === 'string' ? x.localeCompare(y, 'pt-BR') : x - y); }).forEach(r => tb.appendChild(r));
+}
+document.getElementById('tableBody').closest('table').querySelectorAll('th').forEach((th, i) => {
+  if (i > 5) return;
+  th.style.cursor = 'pointer'; th.title = 'Clique para ordenar';
+  th.onclick = () => { ordemDir = ordemCol === i ? -ordemDir : (i === 0 ? 1 : -1); ordemCol = i; renderTable(); };
+});
+
+// ===== login ao abrir (tela de bloqueio: não criptografa e não altera os dados) =====
+const daSessao = (a, ...x) => window.sessao ? window.sessao(a, ...x) : '';
+const loginSalvo = () => daSessao('usuario') ? { usuario: daSessao('usuario'), senha: '' } : null;
+const limpaChave = t => String(t).replace(/[^0-9a-f]/gi, '').toLowerCase();
+const confereSegredo = async (_, segredo) => segredo === daSessao('senha');
+function janelaLogin(titulo, campos, botoes, fechavel) {
+  document.getElementById('loginJanela')?.remove();
+  const o = document.createElement('div'); o.id = 'loginJanela';
+  o.style.cssText = 'position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:#091422';
+  o.innerHTML = `<div class="modal" style="max-width:360px;background:var(--surface)"><div class="modal-title">${titulo}</div>${campos}<div id="loginErro" style="color:var(--red);font-size:12px;min-height:18px;margin-top:6px"></div></div>`;
+  botoes.forEach(([rot, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-save'; b.style.cssText = 'width:100%;margin-top:8px'; b.textContent = rot; b.onclick = fn; o.firstChild.appendChild(b); });
+  if (!fechavel) document.querySelector('.topbar').inert = document.querySelector('.main').inert = true;
+  document.body.appendChild(o); o.querySelector('input')?.focus();
+  o.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') o.querySelector('button').click(); };
+}
+function fecharLogin() { document.getElementById('loginJanela')?.remove(); document.querySelector('.topbar').inert = document.querySelector('.main').inert = false; }
+const campo = (id, rot, tipo = 'password') => `<input type="${tipo}" class="form-control" id="${id}" placeholder="${rot}" style="margin-top:8px">`;
+const val = id => document.getElementById(id).value;
+const erroLogin = t => document.getElementById('loginErro').textContent = t;
+let tentativas = 0, senhaSessao = '';
+function telaEntrar() {
+  const l = loginSalvo(); if (!l) return fecharLogin();
+  janelaLogin('🔐 Entrar', campo('lgU', 'Usuário', 'text') + campo('lgS', 'Senha'), [['Entrar', async () => {
+    if (val('lgU').trim().toLowerCase() === l.usuario.toLowerCase() && await confereSegredo(l.senha, val('lgS'))) { tentativas = 0; return fecharLogin(); }
+    if (++tentativas >= 5) { erroLogin('Muitas tentativas. Aguarde 30 segundos.'); const b = document.querySelector('#loginJanela button'); b.disabled = true; setTimeout(() => { b.disabled = false; tentativas = 0; }, 30000); }
+    else erroLogin('Usuário ou senha incorretos.');
+  }]]);
+}
+function configurarLogin() {
+  janelaLogin('🔐 Senha: ' + escHtml(daSessao('usuario')), campo('lgS', 'Senha atual') + campo('lgN', 'Nova senha (mínimo 8)') + campo('lgN2', 'Repita a nova'), [
+    ['Trocar senha', () => { const n = val('lgN'); if (n.length < 8 || n !== val('lgN2')) return erroLogin('Use 8 caracteres ou mais e repita igual.');
+      try { daSessao('trocar', val('lgS'), n); } catch (e) { return erroLogin('Senha atual incorreta.'); } fecharLogin(); alert('✅ Senha trocada. Gere um backup novo.'); }],
+    ['Bloquear agora', telaEntrar], ['Fechar', fecharLogin]], true);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('loginJanela')) e.stopImmediatePropagation(); }, true);
+let ultimoUso = Date.now();
+['mousemove', 'keydown', 'click'].forEach(e => document.addEventListener(e, () => ultimoUso = Date.now(), true));
+setInterval(() => { if (loginSalvo() && !document.getElementById('loginJanela') && Date.now() - ultimoUso > 15 * 60000) telaEntrar(); }, 30000);
 </script>
 </body>
 </html>

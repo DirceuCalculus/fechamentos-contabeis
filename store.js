@@ -14,11 +14,25 @@ function apagarPasta(alvo) {
   if (st.isDirectory()) { for (const n of fs.readdirSync(alvo)) apagarPasta(path.join(alvo, n)); fs.rmdirSync(alvo); }
   else { try { fs.chmodSync(alvo, 0o666); } catch (e) {} fs.unlinkSync(alvo); }   // tira o "somente leitura"
 }
-const ler = f => { try { return fs.readFileSync(f, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return null; throw e; } };
-function gravar(f, txt) {
+const cofre = require('./cofre');
+let cripto = null;
+function ativarCripto(c) { cripto = c && { ...c, raiz: path.resolve(c.raiz) + path.sep }; }
+const texto = b => { if (b.subarray(0, 5).toString() !== 'FECH1') return b.toString('utf8'); if (!cripto) throw new Error('Arquivo criptografado: entre com sua senha.'); let d = b;
+  try { while (d.subarray(0, 5).toString() === 'FECH1') d = cofre.decifrar(d, cripto.mestra); }
+  catch (e) { throw new Error('Este arquivo foi criptografado com outra conta. Use uma cópia nova da pasta original.'); }
+  return d.toString('utf8'); };
+function converterBase(origem, cab, mestra) {   // copia para <pasta>/criptografado, uma única vez; originais não mudam
+  const destino = path.join(origem, 'criptografado'), marca = path.join(destino, 'convertido.ok');
+  if (fs.existsSync(marca)) return destino;
+  const r = cofre.converterPasta(cab, mestra, origem, destino);
+  if (r.falhas.length) throw new Error(`Conversão incompleta (${r.falhas.length} arquivo(s)). Os originais continuam como estavam.`);
+  fs.writeFileSync(marca, new Date().toISOString()); return destino;
+}
+const ler = f => { try { return texto(fs.readFileSync(f)); } catch (e) { if (e.code === 'ENOENT') return null; throw e; } };
+function gravar(f, txt, aberto) {
   fs.mkdirSync(path.dirname(f), { recursive: true });
   const tmp = `${f}.${process.pid}.tmp`, fd = fs.openSync(tmp, 'w');
-  try { fs.writeFileSync(fd, txt); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+  try { fs.writeFileSync(fd, cripto && !aberto && path.resolve(f).startsWith(cripto.raiz) ? cofre.cifrar(cripto.cab, cripto.mestra, Buffer.from(txt)) : txt); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
   fs.renameSync(tmp, f);
 }
 const maior = (a, b) => String(a).localeCompare(String(b), undefined, { numeric: true }) > 0;
@@ -239,4 +253,4 @@ function vigiarTrava(base, est) {
   if (!base.travar() && base.outro()) { base.somenteLeitura(); est.porOutro = true; est.ofereceu = false; return 'avisar'; }
   return 'nada';
 }
-module.exports = { abrir, gravar, ler, vigiarTrava, resumir, reducoes, perdaGrave };
+module.exports = { ativarCripto, converterBase, abrir, gravar, ler, vigiarTrava, resumir, reducoes, perdaGrave };
