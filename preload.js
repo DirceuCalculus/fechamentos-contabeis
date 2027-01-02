@@ -3,5 +3,5 @@ contextBridge.exposeInMainWorld('sessao', (a, ...x) => { const r = ipcRenderer.s
 contextBridge.exposeInMainWorld('desk', {
   op: (nome, ...args) => { const r = ipcRenderer.sendSync('op', nome, args); if (r.e) throw new Error(r.e); return r.v; },
   erro: () => ipcRenderer.sendSync('erro'),
-  pdf: nome => ipcRenderer.invoke('pdf', nome)
+  pdf: (nome, rodape) => ipcRenderer.invoke('pdf', nome, rodape)
 });

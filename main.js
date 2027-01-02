@@ -114,12 +114,13 @@ ipcMain.on('op', (e, nome, args) => {
   catch (x) { erro = x.message; e.returnValue = { e: x.message }; }
 });
 ipcMain.on('erro', e => { e.returnValue = erro; });
-ipcMain.handle('pdf', async (e, nome) => {
+ipcMain.handle('pdf', async (e, nome, rodape) => {
   try {
     const n = path.basename(String(nome || 'relatorio.pdf')).replace(/[<>:"/\\|?*\x00-\x1f]/g, '_');
     const f = dialog.showSaveDialogSync(win, { defaultPath: n, filters: [{ name: 'PDF', extensions: ['pdf'] }] });
     if (!f) return { cancelado: true };
-    const buf = await win.webContents.printToPDF({ printBackground: true, preferCSSPageSize: true });
+    const buf = await win.webContents.printToPDF({ printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true, headerTemplate: '<span></span>',
+      footerTemplate: `<div style="width:100%;font:8px Arial;color:#475569;padding:0 11mm;display:flex;justify-content:space-between"><span>${String(rodape || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])}</span><span>Página <span class="pageNumber"></span> de <span class="totalPages"></span></span></div>` });
     gravar(f, buf, true); shell.showItemInFolder(f);
     return { ok: true, caminho: f };
   } catch (x) { return { erro: x.message }; }

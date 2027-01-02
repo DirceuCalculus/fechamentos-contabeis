@@ -806,110 +806,43 @@
   .checklist-label { font-size:13px; flex:1; }
   .checklist-item.done .checklist-label { text-decoration:line-through; color:var(--text3); }
 
-  /* RELATÓRIOS (tela e impressão) — layout do relatório fiscal sobre o fundo azul do sistema */
-  .rel-preview {
-    background-color:#091422;
-    background-image:
-      radial-gradient(900px 520px at 12% -8%, rgba(90,168,240,.22), transparent 65%),
-      radial-gradient(800px 500px at 100% 0%, rgba(70,130,200,.15), transparent 60%),
-      linear-gradient(165deg, #0b1a2d 0%, #091422 55%, #07101b 100%);
-    color:#eaf2fb; border:1px solid var(--border2); border-radius:10px; padding:20px; max-height:340px; overflow:auto;
-  }
-  .rel { font-family:'Space Grotesk',Arial,sans-serif; color:#eaf2fb; font-size:12px; line-height:1.5; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  .rel b { color:#fff; }
-  .rel h1 { font-size:20px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#fff; margin:0 0 10px; }
-  .rel .rel-sub { font-size:12px; color:#b6c8dc; margin-bottom:16px; }
-  .rel h2 { font-size:15px; font-weight:700; color:#fff; margin:20px 0 10px; padding-bottom:5px; border-bottom:2px solid rgba(150,195,240,.40); break-after:avoid; }
-  .rel p { margin:6px 0; }
-  .rel .rel-meta { color:#b6c8dc; margin:6px 0 10px; break-after:avoid; }
-  .rel .ok { color:#22c55e; font-weight:700; } .rel .warn { color:#f59e0b; font-weight:700; } .rel .bad { color:#f87171; font-weight:700; }
-  .rel .num { text-align:right; white-space:nowrap; }
-  .rel .rel-tag { font-size:11px; font-weight:600; color:#93abc6; margin-left:6px; }
-  /* cartões */
-  .rel .card { background:linear-gradient(155deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 45%), rgba(17,34,56,.88); border:1px solid rgba(150,195,240,.22); border-radius:10px; padding:10px 12px; break-inside:avoid; }
-  .rel .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:6px 0 12px; }
-  .rel .grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:6px 0 12px; }
-  .rel .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:6px 0 12px; }
-  .rel .kl { display:block; font-size:11px; color:#b6c8dc; }
-  .rel .kv { display:block; font-size:22px; font-weight:700; color:#fff; line-height:1.25; }
-  .rel .ks { display:block; font-size:10px; color:#93abc6; }
-  .rel .card-t { font-size:12px; font-weight:700; color:#fff; margin-bottom:10px; }
-  .rel .status-line { margin:6px 0 12px; font-size:12px; color:#b6c8dc; }
-  .rel .hb { margin-bottom:9px; }
-  .rel .hb-l { font-size:11px; color:#eaf2fb; margin-bottom:2px; }
-  .rel .hb-r { display:flex; align-items:center; gap:8px; }
-  .rel .hb-t { flex:1; height:7px; background:rgba(150,195,240,.20); border-radius:4px; overflow:hidden; }
-  .rel .hb-t i { display:block; height:100%; border-radius:4px; }
-  .rel .hb-p { font-weight:700; font-size:11px; min-width:34px; text-align:right; color:#fff; }
-  .rel .donut { display:flex; justify-content:center; margin:0 0 8px; }
-  .rel .leg div { font-size:11px; color:#eaf2fb; line-height:1.55; }
-  .rel .leg i { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:6px; vertical-align:1px; }
-  /* tabelas */
-  .rel table { width:100%; border-collapse:separate; border-spacing:0; margin:6px 0 10px; }
-  .rel thead { display:table-header-group; }
-  .rel th { text-align:left; padding:7px 8px; font-size:11px; font-weight:500; color:#b6c8dc; background:rgba(150,195,240,.14); overflow-wrap:normal; hyphens:none; }
-  .rel td { padding:6px 8px; font-size:11px; background:rgba(17,34,56,.78); border-bottom:2px solid rgba(9,20,34,.92); vertical-align:middle; overflow-wrap:anywhere; }
-  .rel table.zebra tr:nth-child(even) td { background:rgba(25,48,77,.78); }
-  .rel tr { break-inside:avoid; }
-  /* etiquetas e barras */
-  .rel .pill { display:inline-block; padding:1px 9px; border-radius:10px; font-size:10px; font-weight:700; white-space:nowrap; }
-  .rel .pill.t-ok { background:rgba(34,197,94,.16); color:#4ade80; } .rel .pill.t-warn { background:rgba(245,158,11,.16); color:#fbbf24; }
-  .rel .pill.t-bad { background:rgba(248,113,113,.16); color:#fca5a5; } .rel .pill.t-info { background:rgba(96,165,250,.16); color:#93c5fd; } .rel .pill.t-mut { background:rgba(167,185,206,.16); color:#c3d1e0; }
-  .rel .bar { display:inline-block; width:56px; height:7px; background:rgba(150,195,240,.20); border-radius:4px; overflow:hidden; vertical-align:middle; }
-  .rel .bar i { display:block; height:100%; }
-  /* panorama mensal */
-  .rel table.mapa td.c { text-align:center; padding:6px 1px; font-size:11px; font-weight:700; }
-  .rel table.mapa th.c { text-align:center; padding:7px 1px; }
-  .rel table.mapa td.emp { width:30%; font-size:10px; }
-  .rel td.c-ok { color:#4ade80; } .rel td.c-warn { color:#fbbf24; } .rel td.c-bad { color:#fca5a5; background:rgba(248,113,113,.14); }
-  .rel td.c-mut { color:#a7b9ce; } .rel td.c-fut { color:#6b829c; } .rel td.c-na { color:#6b829c; }
-  .rel .legenda { font-size:10px; color:#b6c8dc; margin:2px 0 8px; }
-  .rel .legenda span { display:inline-block; margin-right:14px; }
-  /* detalhamento por empresa */
-  .rel .rel-emp { margin-top:18px; }
-  .rel .rel-emp.nova-pag { break-before:page; margin-top:0; }
-  .rel .emp-top { break-inside:avoid; break-after:avoid; }
-  .rel .emp-title { font-size:16px; font-weight:700; color:#fff; }
-  .rel .emp-sub { font-size:11px; color:#b6c8dc; margin:2px 0; }
-  .rel .emp-sum { font-size:11px; color:#eaf2fb; margin:2px 0 10px; }
-  .rel .mb { --c:#9aa7b8; border-left:3px solid var(--c); background:rgba(17,34,56,.62); border-radius:0 8px 8px 0; padding:7px 12px; margin:0 0 8px; break-inside:avoid; }
-  .rel .mb.n-ok { --c:#22c55e; } .rel .mb.n-warn { --c:#f59e0b; } .rel .mb.n-bad { --c:#f87171; } .rel .mb.n-mut { --c:#9aa7b8; }
-  .rel .mb-h { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; font-size:13px; font-weight:700; color:#fff; }
-  .rel .mb-h .qtd { font-size:11px; font-weight:400; color:#93abc6; }
-  .rel .mb-s { font-size:12px; font-weight:700; color:#eaf2fb; margin:8px 0 3px; }
-  .rel .its { columns:2; column-gap:18px; }
-  .rel .it { font-size:11px; padding:1px 0; break-inside:avoid; }
-  .rel .it small { color:#93abc6; }
-  .rel .obs { font-size:11px; color:#eaf2fb; white-space:pre-line; }
-  /* cascata: empresa → meses → documentos */
-  .rel .tree { margin:8px 0 14px 6px; }
-  .rel .tn { --c:#f59e0b; position:relative; margin:0 0 9px 14px; padding:3px 0 3px 16px; border-left:2px solid var(--c); break-inside:avoid; }
-  .rel .tn::before { content:''; position:absolute; left:-2px; top:14px; width:14px; border-top:2px solid var(--c); }
-  .rel .tn.n-bad { --c:#f87171; }
-  .rel .tn-h { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; font-size:13px; font-weight:700; color:#fff; }
-  .rel .tn-h .qtd { font-size:11px; font-weight:400; color:#93abc6; }
-  .rel .tsub { margin:4px 0 0 6px; padding-left:14px; border-left:1px dashed rgba(150,195,240,.45); }
-  .rel .tl { position:relative; padding:2px 0 2px 12px; font-size:11px; }
-  .rel .tl::before { content:''; position:absolute; left:0; top:11px; width:8px; border-top:1px dashed rgba(150,195,240,.45); }
-  .rel .aviso { background:rgba(245,158,11,.12); border:1px solid rgba(245,158,11,.35); color:#fbbf24; border-radius:6px; padding:4px 10px; font-size:11px; margin:6px 0; }
-  .rel .rel-foot { margin-top:16px; font-size:10px; color:#93abc6; border-top:1px solid rgba(150,195,240,.25); padding-top:6px; }
-  .rel .rel-pagefoot { text-align:center; font-size:11px; font-weight:700; color:#eaf2fb; margin-top:18px; }
+  /* RELATÓRIOS (tela e impressão) — painel executivo, fundo branco */
+  .rel-preview { background:#fff; border:1px solid var(--border2); border-radius:10px; padding:20px; max-height:340px; overflow:auto; }
+  .rel { font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif; color:#334155; font-size:10pt; line-height:1.45; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .rel b, .rel h1, .rel h2 { color:#0f172a; } .rel h1 { font-size:18pt; margin:0; } .rel h2 { font-size:12.5pt; margin:18px 0 8px; border-bottom:2px solid #1e3a5f; break-after:avoid; }
+  .rel .eyebrow { font-size:8.5pt; letter-spacing:.14em; color:#475569; }
+  .rel .top { display:flex; justify-content:space-between; gap:16px; border-bottom:3px solid #1e3a5f; padding-bottom:8px; }
+  .rel .meta { text-align:right; font-size:8.5pt; }
+  .rel .cards { display:grid; grid-template-columns:repeat(var(--n,4),1fr); gap:8px; margin:8px 0; }
+  .rel .card, .rel .box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 10px; margin-bottom:8px; break-inside:avoid; }
+  .rel .card small { display:block; font-size:8.5pt; } .rel .kv { display:block; font-size:20pt; font-weight:700; color:#0f172a; }
+  .rel .ok { color:#059669; } .rel .warn { color:#d97706; } .rel .bad { color:#dc2626; } .rel .info { color:#2563eb; }
+  .rel table { width:100%; border-collapse:collapse; margin:4px 0 10px; font-size:8.5pt; } .rel thead { display:table-header-group; } .rel tr { break-inside:avoid; }
+  .rel th { background:#1e3a5f; color:#fff; text-align:left; padding:5px; } .rel td { border-bottom:1px solid #e2e8f0; padding:5px; vertical-align:top; }
+  .rel .cnpj { display:block; font-size:8pt; color:#64748b; }
+  .rel .mapa td.c, .rel .mapa th.c { text-align:center; padding:5px 1px; }
+  .rel .c-ok { background:#ecfdf5; color:#059669; } .rel .c-warn { background:#fffbeb; color:#d97706; } .rel .c-info { background:#eff6ff; color:#2563eb; } .rel .c-mut { background:#f1f5f9; color:#64748b; }
+  .rel .bar { display:inline-block; width:70px; height:7px; background:#e2e8f0; border-radius:4px; overflow:hidden; margin:0 5px; } .rel .bar i { display:block; height:100%; background:#d97706; } .rel .bar i.full { background:#059669; }
+  .rel .chart { display:flex; gap:6px; align-items:flex-end; break-inside:avoid; } .rel .col { flex:1; text-align:center; font-size:8pt; } .rel .col div { height:110px; display:flex; flex-direction:column; justify-content:flex-end; } .rel .col i { display:block; border-radius:3px 3px 0 0; }
+  .rel .two { display:grid; grid-template-columns:var(--c,1fr 1fr); gap:12px; margin-top:6px; }
+  .rel .col-t { font-weight:700; letter-spacing:.08em; font-size:8.5pt; border-bottom:1px solid #cbd5e1; margin-bottom:4px; }
+  .rel .falta { background:#fef2f2; border-left:4px solid #dc2626; padding:3px 8px; margin-bottom:3px; font-weight:700; color:#0f172a; }
+  .rel .hist { background:#fffbeb; border-left:4px solid #d97706; color:#d97706; padding:5px 8px; margin-top:6px; font-size:10.5pt; }
+  .rel .faixa { background:#ecfdf5; border-left:4px solid #059669; padding:6px 10px; margin-bottom:8px; break-inside:avoid; }
+  .rel .head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; break-inside:avoid; break-after:avoid; }
+  .rel .diag { background:#f1f5f9; border-left:4px solid #1e3a5f; padding:9px 12px; font-size:10pt; font-weight:600; break-inside:avoid; }
+  .rel .nova-pag { break-before:page; }
+  .rel .pill { display:inline-block; padding:0 7px; border-radius:9px; font-size:8pt; font-weight:700; border:1px solid currentColor; }
+  .rel .t-ok { color:#059669; } .rel .t-warn { color:#d97706; } .rel .t-bad { color:#dc2626; } .rel .t-info { color:#2563eb; } .rel .t-mut, .rel .rel-tag { color:#64748b; }
+  .rel .mb { border:1px solid #e2e8f0; border-left:4px solid #1e3a5f; border-radius:6px; padding:7px 10px; margin-bottom:8px; } .rel .mb-h { display:flex; flex-wrap:wrap; gap:8px; font-weight:700; } .rel .mb-s, .rel .an-tit, .rel .an-emp-h { font-weight:700; margin-top:5px; }
+  .rel .c-bad { background:#fef2f2; color:#dc2626; }
+  .rel .diag.d-cli { background:#fffbeb; border-color:#d97706; } .rel .diag.d-set { background:#fef2f2; border-color:#dc2626; } .rel .diag.d-ok { background:#ecfdf5; border-color:#059669; }
+  .rel .junto { break-inside:avoid; page-break-inside:avoid; } .rel h2, .rel p.tit { break-after:avoid; page-break-after:avoid; } .rel .card, .rel .box, .rel .faixa, .rel .diag, .rel .chart { page-break-inside:avoid; }
   #printArea { display:none; }
   @media print {
-    html { background-color:#091422 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-    body { background:transparent !important; margin:0 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    html, body { background:#fff !important; margin:0 !important; }
     body > *:not(#printArea) { display:none !important; }
-    /* a página não tem margem: o fundo ocupa a folha toda e o espaçamento é feito por padding repetido em cada página */
-    #printArea { display:block !important; padding:12mm 12mm 16mm; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
-    #printArea::before {
-      content:''; position:fixed; left:0; top:0; right:0; bottom:0; z-index:-1;
-      background-color:#091422;
-      background-image:
-        radial-gradient(900px 520px at 12% -8%, rgba(90,168,240,.22), transparent 65%),
-        radial-gradient(800px 500px at 100% 0%, rgba(70,130,200,.15), transparent 60%),
-        linear-gradient(165deg, #0b1a2d 0%, #091422 55%, #07101b 100%);
-    }
-    .rel .rel-pagefoot { position:fixed; left:0; right:0; bottom:6mm; margin:0; }
+    #printArea { display:block !important; }
   }
 
   /* DEADLINE ROW */
@@ -1092,13 +1025,8 @@
   .reu-spacer { display:inline-block; width:13px; flex:0 0 13px; }
   .rel td.emp-cel { overflow-wrap:normal; word-break:normal; min-width:96px; }
   .rel th.emp-th { white-space:nowrap; overflow-wrap:normal; }
-  .rel .cnpj { display:block; font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:400; color:#93abc6; white-space:nowrap; }
-  .rel .an-emp { margin:12px 0 4px; break-inside:auto; }
-  .rel .an-emp-h { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; font-size:13px; font-weight:700; color:#fff; padding:5px 10px; border-left:3px solid #5aa8f0; background:rgba(90,168,240,.12); border-radius:0 6px 6px 0; margin-bottom:6px; break-after:avoid; }
-  .rel .an-reu { margin-left:14px; break-inside:avoid; }
-  .rel .an-tit { font-weight:700; color:#fff; margin:2px 0 4px; }
-  .rel .an-txt { color:#dbe7f5; }
-  .rel .an-grp { margin-left:10px; }
+  .rel .an-emp { margin:12px 0 4px; } .rel .an-emp-h { display:flex; gap:10px; flex-wrap:wrap; color:#0f172a; padding:5px 10px; border-left:4px solid #1e3a5f; background:#f1f5f9; margin-bottom:6px; break-after:avoid; }
+  .rel .an-reu { margin-left:14px; break-inside:avoid; } .rel .an-tit { color:#0f172a; margin:2px 0 4px; } .rel .an-txt { color:#334155; } .rel .an-grp { margin-left:10px; }
   .ob-grupo { font-size: 14px; font-weight: 700; margin: 18px 0 8px; color: var(--accent-text); }
   .ob-cat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
   .ob-cat-h { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; font-size: 14px; }
@@ -1185,27 +1113,6 @@
   .ob-cat.min .ob-row { display:none; }
   .ob-cat.ob-amarela { border:2px solid var(--amber); }
   .ob-cat.ob-vermelha { border:2px solid var(--red); }
-  /* colorido: azul mais claro, com contraste */
-  .rel-preview { background:linear-gradient(165deg,#1d4a7d,#173d69); }
-  .rel .card, .rel .mb { background:#24558c; } .rel td { background:#1f4b7d; } .rel table.zebra tr:nth-child(even) td { background:#25578c; }
-  .rel, .rel .rel-meta, .rel .rel-sub, .rel .kl, .rel .ks, .rel .emp-sub, .rel th, .rel .legenda, .rel .status-line, .rel .mb-h .qtd, .rel .tn-h .qtd, .rel .rel-foot { color:#eef5fd; }
-  .rel .ok, .rel td.c-ok { color:#86efac; } .rel .warn, .rel td.c-warn { color:#fde68a; } .rel .bad, .rel td.c-bad { color:#fecaca; }
-  /* impressão: fundo branco */
-  body.rel-claro .rel-preview { background:#fff; color:#14263d; }
-  body.rel-claro .rel, body.rel-claro .rel * { color:#14263d !important; text-shadow:none; }
-  body.rel-claro .rel h1, body.rel-claro .rel h2, body.rel-claro .rel .emp-title { color:#123e6b !important; border-color:#9db6d3; }
-  body.rel-claro .rel .card, body.rel-claro .rel .mb, body.rel-claro .rel td { background:#fff !important; border-color:#c9d6e6; }
-  body.rel-claro .rel th, body.rel-claro .rel table.zebra tr:nth-child(even) td { background:#eef3f9 !important; }
-  body.rel-claro .rel .mb { border:1px solid #c9d6e6; border-left:4px solid var(--c); }
-  body.rel-claro .rel .pill { border:1px solid currentColor; background:#fff !important; }
-  body.rel-claro .rel .ok, body.rel-claro .rel td.c-ok, body.rel-claro .rel .t-ok { color:#166534 !important; }
-  body.rel-claro .rel .warn, body.rel-claro .rel td.c-warn, body.rel-claro .rel .t-warn, body.rel-claro .rel .aviso { color:#92400e !important; }
-  body.rel-claro .rel .bad, body.rel-claro .rel td.c-bad, body.rel-claro .rel .t-bad { color:#b91c1c !important; }
-  @media print {
-    html { background-color:#173d69 !important; }
-    #printArea::before { background:linear-gradient(165deg,#1d4a7d,#173d69) !important; }
-    html:has(body.rel-claro), body.rel-claro #printArea::before { background:#fff !important; }
-  }
   .header { position: relative; }
   #sinoWrap { position: absolute; left: 14px; top: 12px; z-index: 450; }
   #btnSino { background: none; border: 0; padding: 2px; font-size: 24px; cursor: pointer; line-height: 1; }
@@ -1994,7 +1901,6 @@
       <button class="btn btn-cancel" id="relTab2" onclick="relTab(2)">📊 Relatório de controle</button>
     </div>
 
-    <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:10px">Visual do relatório <select class="doc-tipo-sel" style="width:260px" id="relTema" onchange="relTema(this.value)"><option value="cor">Colorido (tela e e-mail)</option><option value="claro">Para impressão (fundo branco)</option></select></label>
 
     <div id="relPane1">
       <p style="font-size:12px;color:var(--text2);margin-bottom:12px">Relatório por empresa para enviar ao cliente, com os documentos que ainda faltam nos meses escolhidos.</p>
@@ -2015,7 +1921,7 @@
         </label>
         <div id="relMeses" style="display:flex;flex-direction:column;gap:6px;max-height:170px;overflow:auto"></div>
       </div>
-      <label style="display:flex;gap:8px;font-size:13px;margin:8px 0;cursor:pointer"><input type="checkbox" id="relImpacto" onchange="relAtualizarPend()"> Incluir o impacto dos documentos pendentes</label>
+      <label style="display:flex;gap:8px;font-size:13px;margin:8px 0;cursor:pointer"><input type="checkbox" id="relImpacto" checked onchange="relAtualizarPend()"> Incluir o impacto dos documentos pendentes</label>
       <div class="rel-preview" id="relPrev1"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
         <button class="btn btn-save" onclick="relCopiar()">📋 Copiar texto</button>
@@ -2033,12 +1939,6 @@
         </div>
         <div class="form-group">
           <label class="form-label">Detalhamento</label>
-          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);margin-top:8px;cursor:pointer">
-            <input type="checkbox" id="relDetalhar" checked onchange="relAtualizarControle()" style="accent-color:var(--accent)"> Listar as etapas realizadas nos meses em andamento
-          </label>
-          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);margin-top:6px;cursor:pointer">
-            <input type="checkbox" id="relDetalharConcl" onchange="relAtualizarControle()" style="accent-color:var(--accent)"> Listar também as etapas dos meses concluídos
-          </label>
           <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);margin-top:6px;cursor:pointer">
             <input type="checkbox" id="relIncluirReu" checked onchange="relAtualizarControle()" style="accent-color:var(--accent)"> Incluir reuniões e análises
           </label>
@@ -4248,27 +4148,6 @@ function salvarConfig() {
 }
 function testarNotificacao() { try { desk.op('notificar', 'Controle de Fechamentos Contábeis', 'Notificação de teste: está funcionando.'); } catch (e) { alert('Não foi possível enviar a notificação: ' + e.message); } }
 
-// ----- relatório de controle: obrigações -----
-function relSecaoObrigacoes(nomes) {
-  let h = '', tem = false;
-  nomes.forEach(n => {
-    const cats = obrigDaEmpresa(n); if (!cats.length) return; tem = true;
-    let linhas = '', tot = 0, concl = 0; const socios = {};
-    cats.forEach(cat => basesDe(cat.freq).forEach(b => {
-      const r = recObrig(n, cat, b), sit = situacaoObrig(n, cat, b); if (r.na !== undefined) return; tot++; if (concluidaObrig(cat, r)) concl++;
-      (r.lanc || []).forEach(x => { const k = x.nome + (x.cpf ? ' · ' + x.cpf : ''); socios[k] = socios[k] || { dist: 0, ant: 0 }; socios[k][x.tipo === 'antecipacao' ? 'ant' : 'dist'] += +x.valor || 0; });
-      if (cat.freq === 'mensal' && !r.dCump && !r.dTransm && !r.pCump && !r.pTransm && !(r.lanc || []).length) return;
-      const [rot] = SIT_OBRIG[sit.k], cl = { transmitida: 't-ok', cumprida: 't-ok', liberada: 't-info', atrasada: 't-bad', bloqueada: 't-warn' }[sit.k], v = valorObrig(cat, r);
-      linhas += `<tr><td>${escHtml(cat.nome)}</td><td>${rotuloBase(b)}</td><td>${(cat.grupo === 'acessoria' ? r.pTransm : r.pCump) ? fmtDataISO(cat.grupo === 'acessoria' ? r.pTransm : r.pCump) : '—'}</td><td>${(cat.grupo === 'acessoria' ? r.dTransm : r.dCump) ? fmtDataISO(cat.grupo === 'acessoria' ? r.dTransm : r.dCump) : '—'}</td><td><span class="pill ${cl}">${rot}</span></td><td class="num">${v ? fmtBRL(v) : '—'}</td></tr>`;
-    }));
-    h += `<div class="emp-title" style="margin-top:12px">🏢 ${escHtml(n)} <span class="rel-tag">${concl}/${tot} concluídas</span></div><table class="zebra"><thead><tr><th>Obrigação</th><th>Competência</th><th>Prazo</th><th>Cumprida / transmitida</th><th>Situação</th><th class="num">Valor</th></tr></thead>${linhas || '<tr><td colspan="6">Sem datas preenchidas.</td></tr>'}</table>`;
-    const ks = Object.keys(socios); if (ks.length) h += `<div class="mb-s">👥 REINF — lucros por sócio no ano</div><div class="its an-grp">${ks.map(k => `<div class="it">${escHtml(k)}: distribuição ${fmtBRL(socios[k].dist)}${socios[k].ant ? ' · antecipação ' + fmtBRL(socios[k].ant) : ''}</div>`).join('')}</div>`;
-    const ret = appData[n].meses.flatMap((m, i) => ['periodo', 'exercicio'].filter(t => retifDe(m, t)).map(t => ({ i, t, r: retifDe(m, t) })));
-    if (ret.length) h += `<div class="mb-s">🟠 Retificações</div><div class="its an-grp">${ret.map(x => `<div class="it">${x.t === 'periodo' ? 'Período de ' : 'Exercício em '}${MESES[x.i]}: reaberto em ${fmtDataISO(x.r.reaberto)}${x.r.refeito ? ', retificado em ' + fmtDataISO(x.r.refeito) : ' (em retificação)'}${x.r.motivo ? ' — ' + escHtml(x.r.motivo) : ''}</div>`).join('')}</div>`;
-  });
-  return tem ? h : '<p><i>Nenhuma obrigação selecionada nas empresas.</i></p>';
-}
-
 // ---- Conferência depois de atualizar o app e restauração de versões ----
 function restaurarVersaoUI(ano, id) {
   try { desk.op('restaurarVersao', ano, id); }
@@ -5617,7 +5496,7 @@ function deadlineChip(prazo, concluido, label) {
 // ---- EXPORT / IMPORT ----
 // Formato do backup: empresas + ano do exercício (backups antigos, só com as empresas, continuam sendo aceitos)
 function preferencias() { return { relTema: lsGet('relTema') || '', configuracoes: lsGet('configuracoes') || '' }; }
-function restaurarPreferencias(b) { ['relAssinatura', 'relTema', 'configuracoes'].forEach(k => { if (b[k]) lsSet(k, b[k]); }); if (b.relTema) relTema(b.relTema); }
+function restaurarPreferencias(b) { ['relAssinatura', 'relTema', 'configuracoes'].forEach(k => { if (b[k]) lsSet(k, b[k]); }); }
 function restaurarCadastros(bkp) {   // o do backup prevalece; o que só existe aqui é mantido
   if (!bkp || typeof bkp !== 'object') return;
   const atual = cad(), novo = { ...atual, ...bkp }, chave = x => String((x && x.nome) || JSON.stringify(x)).trim().toLowerCase();
@@ -5873,43 +5752,44 @@ function mesesComPendencia(nome) {
 }
 
 // ---- Relatório 1: pendências de documentação (para o cliente) ----
+const z2 = n => String(n).padStart(2, '0');
+const pct = (d, t) => t ? Math.round(d / t * 100) : 0;
+function relProg(d, t, rot = '') { const p = pct(d, t); return `${p}%<span class="bar"><i class="${p === 100 ? 'full' : ''}" style="width:${p}%"></i></span>${z2(d)}/${z2(t)} ${rot}`; }
 function relPendenciasConteudo(nome, mesesSel, assinatura) {
-  const ano = anoExercicio(), emissao = fmtData(new Date());
-  const pend = mesesComPendencia(nome).filter(p => mesesSel.includes(p.mes));
-  const cnpj = (appData[nome].info.cnpj || '').trim();
-  const intro = `Prezado(a) cliente, identificamos que os documentos relacionados abaixo ainda não foram entregues para a escrituração contábil da empresa ${nome}${cnpj ? ` (CNPJ ${cnpj})` : ''}. Pedimos a gentileza de encaminhá-los o mais breve possível, para que possamos concluir os fechamentos.`;
-  const prazoTxt = p => p.atrasado ? `prazo de entrega: ${fmtData(p.prazo)} — em atraso há ${p.dias} dia(s)` : `prazo de entrega: ${fmtData(p.prazo)} — faltam ${p.dias} dia(s)`;
-  const nDocs = pend.reduce((a, p) => a + (p.itens.length || 1), 0);
-  const nAtr = pend.filter(p => p.atrasado).reduce((a, p) => a + (p.itens.length || 1), 0);
-  let html = `<div class="rel"><h1>Pendências de Documentação</h1><div class="rel-sub"><b>Empresa:</b> ${escHtml(nome)}${cnpj ? ` &nbsp;·&nbsp; <b>CNPJ:</b> ${escHtml(cnpj)}` : ''} &nbsp;·&nbsp; <b>Emissão:</b> ${emissao}</div><div class="card">${escHtml(intro)}</div>`;
-  let texto = `PENDÊNCIAS DE DOCUMENTAÇÃO\nEmpresa: ${nome}\n${cnpj ? 'CNPJ: ' + cnpj + '\n' : ''}Emissão: ${emissao}\n\n${intro}\n`;
-  if (!pend.length) { html += '<p><i>Nenhum mês selecionado.</i></p>'; texto += '\n(Nenhum mês selecionado)\n'; }
+  const ano = anoExercicio(), emissao = fmtData(new Date()), e = appData[nome], cnpj = (e.info.cnpj || '').trim();
+  const pend = mesesComPendencia(nome).filter(p => mesesSel.includes(p.mes)).map(p => ({ ...p, itens: p.itens.length ? p.itens : ['Documentação do mês (itens não detalhados no cadastro)'] }));
+  const sig = /departamento/i.test(assinatura) ? assinatura : `Departamento Contábil - ${assinatura}`;
+  const emp = `${nome}${cnpj ? ` (CNPJ ${cnpj})` : ''}`;
+  const intro = `Prezado(a) cliente, identificamos que os documentos relacionados abaixo ainda não foram entregues para a escrituração contábil da empresa ${emp}. Pedimos a gentileza de encaminhá-los o mais breve possível, para que possamos concluir os fechamentos.`;
+  const n = pend.reduce((a, p) => a + p.itens.length, 0), atr = pend.filter(p => p.atrasado).reduce((a, p) => a + p.itens.length, 0);
+  const ms = pend.map(p => p.mes), seguidos = ms.every((m, i) => !i || m === ms[i - 1] + 1);
+  const periodo = !ms.length ? '—' : (ms.length > 1 && seguidos ? `${MESES[ms[0]]} a ${MESES[ms[ms.length - 1]]}` : ms.map(m => MESES[m]).join(', ')) + `/${ano}`;
+  let h = `<div class="rel"><div class="eyebrow">RELATÓRIO GERENCIAL CONTÁBIL</div><h1>Pendências de Documentação</h1><div class="top"><span><b>Empresa:</b> ${escHtml(nome)}</span><span><b>CNPJ:</b> ${escHtml(cnpj || '—')}</span><span><b>Emissão:</b> ${emissao}</span></div><p>${escHtml(intro)}</p>`;
+  let texto = `PENDÊNCIAS DE DOCUMENTAÇÃO\nEmpresa: ${emp}\nEmissão: ${emissao}\n\n${intro}\n`;
+  if (!pend.length) h += '<p><i>Nenhum mês selecionado.</i></p>';
   else {
-    html += `<h2>1. Visão geral</h2><div class="grid3">
-      <div class="card"><span class="kl">Meses com pendência</span><span class="kv">${pend.length}</span></div>
-      <div class="card"><span class="kl">Documentos pendentes</span><span class="kv ${nAtr ? 'bad' : 'warn'}">${nDocs}</span></div>
-      <div class="card"><span class="kl">Documentos em atraso</span><span class="kv ${nAtr ? 'bad' : 'ok'}">${nAtr}</span></div></div>
-      <h2>2. Pendências por mês</h2>`;
     const ps = pend.map(p => pesoMes(nome, p.mes)).filter(Boolean), tot = ps.reduce((a, x) => a + x.total, 0), ent = ps.reduce((a, x) => a + x.ent, 0);
-    if (tot && comImpacto()) { const linha = `Nos meses com pendência foram entregues ${ent} de ${tot} documentos (${Math.round(ent / tot * 100)}%); faltam ${tot - ent} (${100 - Math.round(ent / tot * 100)}%).`; html = html.replace('<h2>2. Pendências por mês</h2>', `<div class="card">${linha}</div><h2>2. Pendências por mês</h2>`); texto += `\n${linha}\n`; }
+    h += `<h2>1. Visão Geral das Pendências</h2><div class="cards" style="--n:3"><div class="card">Meses com Pendência<span class="kv">${pend.length}</span><small>${periodo}</small></div><div class="card">Documentos Pendentes<span class="kv">${n}</span><small>Total aguardando envio</small></div><div class="card">Documentos em Atraso<span class="kv ${atr ? 'bad' : ''}">${atr}</span><small>Prazo de entrega vencido</small></div></div>`;
+    if (tot) h += `<div class="box head"><span>Consolidado de entregas nos meses com pendência: <b>${ent} de ${tot}</b> documentos entregues (${pct(ent, tot)}%).</span><b class="bad">Faltam: ${tot - ent} documentos (${100 - pct(ent, tot)}%)</b></div>`;
+    h += '<h2>2. Detalhamento das Pendências por Mês</h2>';
+    pend.forEach((p, k) => {
+      if (k === pend.length - 1) h += '<div class="junto">';
+      const x = pesoMes(nome, p.mes), sols = (e.meses[p.mes].solicitacoes || []).map(d => fmtData(isoParaData(d)));
+      const prazo = `Prazo: ${fmtData(p.prazo)} | ${p.atrasado ? `Em atraso há ${p.dias} dia(s)` : `Faltam ${p.dias} dia(s)`}`;
+      h += `<div class="box"><div class="head"><b>${MESES[p.mes]}/${ano} (${p.itens.length} pendente${p.itens.length > 1 ? 's' : ''})</b><span class="pill ${p.atrasado ? 't-bad' : 't-warn'}">${prazo}</span></div><div class="two" style="--c:${comImpacto() && x ? '44fr 56fr' : '1fr'}"><div><div class="col-t bad">DOCUMENTO(S) PENDENTE(S)</div>${p.itens.map(i => `<div class="falta">${escHtml(i)}</div>`).join('')}</div>${comImpacto() && x ? `<div><div class="col-t">PROGRESSO E IMPACTO NO FECHAMENTO</div><div>Entregas: ${x.ent} de ${x.total} documentos (${x.pEnt}%) | Pendentes: ${x.falta} (${100 - x.pEnt}%)</div><div>Impacto: O fechamento está em ${x.pct}%; as pendências travam ${x.trava}% (${x.falta} documento(s) e ${x.presas} etapa(s)) e o mês não pode ser concluído.</div></div>` : ''}</div>${sols.length ? `<div class="hist">Histórico de solicitações (${sols.length} vezes): ${sols.join(', ')}</div>` : ''}</div>`;
+      texto += `\n${MESES[p.mes]}/${ano} (${prazo})\n${p.itens.map(i => `  - ${i}\n`).join('')}${sols.length ? `  Solicitado em: ${sols.join(', ')}\n` : ''}`;
+    });
+    const pri = atr === n ? `Todos os ${n} documentos listados acima encontram-se com prazo vencido (${periodo}) e bloqueiam a conclusão dos respectivos fechamentos mensais. Recomendamos o envio imediato para regularização da escrituração.`
+      : atr ? `Dos ${n} documentos listados acima, ${atr} estão com prazo vencido e ${n - atr} ainda dentro do prazo. Recomendamos o envio imediato dos vencidos e dos demais até as datas indicadas.`
+      : `Os ${n} documentos listados acima ainda estão dentro do prazo. Pedimos o envio até as datas indicadas.`;
+    h += `<div class="hist"><b>Prioridade de envio:</b> ${pri}</div>`; texto += `\nPrioridade de envio: ${pri}\n`;
   }
-  if (pend.length) html += `<div class="emp-title">🏢 ${escHtml(nome)}</div><div class="tree">`;
-  pend.forEach(p => {
-    const itens = p.itens.length ? p.itens : ['Documentação do mês (itens não detalhados no cadastro)'];
-    html += `<div class="tn ${p.atrasado ? 'n-bad' : ''}"><div class="tn-h"><span>📅 ${MESES[p.mes]}/${ano} <span class="qtd">(${itens.length} pendente${itens.length > 1 ? 's' : ''})</span></span><span class="pill ${p.atrasado ? 't-bad' : 't-mut'}">${escHtml(prazoTxt(p))}</span></div>
-      <div class="tsub">${itens.map(it => `<div class="tl">⬜ ${escHtml(it)}</div>`).join('')}</div>${pesoTexto(pesoMes(nome, p.mes)) ? `<div class="obs">📊 ${pesoTexto(pesoMes(nome, p.mes))}</div>` : ''}${solTexto(appData[nome].meses[p.mes]) ? `<div class="obs">📨 Solicitado ${solTexto(appData[nome].meses[p.mes])}</div>` : ''}</div>`;
-    texto += `\n${MESES[p.mes]}/${ano} (${prazoTxt(p)})\n`;
-    itens.forEach(it => { texto += `  - ${it}\n`; });
-    if (pesoTexto(pesoMes(nome, p.mes))) texto += `  ${pesoTexto(pesoMes(nome, p.mes))}\n`;
-    if (solTexto(appData[nome].meses[p.mes])) texto += `  Documentação solicitada ${solTexto(appData[nome].meses[p.mes])}\n`;
-  });
-  if (pend.length) html += '</div>';
-  html += `<p style="margin-top:16px">Atenciosamente,<br><b>${escHtml(assinatura)}</b></p><div class="rel-pagefoot">${escHtml(assinatura)}</div></div>`;
-  texto += `\nAtenciosamente,\n${assinatura}\n`;
-  return { html, texto };
+  h += `<p>Atenciosamente,<br><b>${escHtml(sig)}</b></p>${pend.length ? '</div>' : ''}</div>`;
+  texto += `\nAtenciosamente,\n${sig}\n`;
+  return { html: h, texto, rodape: `${sig} | ${nome}` };
 }
 
-let relHtml1 = '', relTexto1 = '', relHtml2 = '';
+let relRodape1 = '', relHtml1 = '', relTexto1 = '', relHtml2 = '';
 function relTab(n) {
   document.getElementById('relPane1').style.display = n === 1 ? '' : 'none';
   document.getElementById('relPane2').style.display = n === 2 ? '' : 'none';
@@ -5958,7 +5838,7 @@ function relAtualizarPend() {
   if (!nome || !appData[nome]) { document.getElementById('relPrev1').innerHTML = '<i>Nenhuma empresa cadastrada.</i>'; relHtml1 = relTexto1 = ''; return; }
   const sel = [...document.querySelectorAll('#relMeses input:checked')].map(c => parseInt(c.dataset.mes));
   const r = relPendenciasConteudo(nome, sel, document.getElementById('relAssinatura').value || 'Departamento Contábil');
-  relHtml1 = r.html; relTexto1 = r.texto;
+  relRodape1 = r.rodape; relHtml1 = r.html; relTexto1 = r.texto;
   document.getElementById('relPrev1').innerHTML = r.html;
 }
 async function relCopiar() {
@@ -5976,23 +5856,18 @@ function relEmail() {
   const assunto = `Pendências de documentação — ${nome}`;
   window.location.href = `mailto:${encodeURIComponent(para)}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(relTexto1)}`;
 }
-function relTema(v) {
-  lsSet('relTema', v); document.body.classList.toggle('rel-claro', v === 'claro');
-  document.getElementById('relTema').value = v;
-}
-relTema(lsGet('relTema') === 'claro' ? 'claro' : 'cor');
 async function relImprimir(n) {   // gera o PDF direto, sem escolher impressora
   const html = n === 1 ? relHtml1 : relHtml2;
   if (!html) return;
   const area = document.getElementById('printArea');
   area.innerHTML = html;
-  document.getElementById('printPageStyle').textContent = `@page { size: A4 portrait; margin: 0; }`;
+  document.getElementById('printPageStyle').textContent = `@page { size: A4 portrait; margin: 12mm 11mm 16mm; }`;
   const limpa = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w-]+/g, '_').replace(/^_+|_+$/g, '');
   const nome = n === 1 ? `Pendencias_${limpa(document.getElementById('relEmpresa').value)}_${hojeISO()}.pdf` : `Relatorio_de_controle_${hojeISO()}.pdf`;
   try {
     await new Promise(r => requestAnimationFrame(() => setTimeout(r, 250)));
     if (!window.desk || !desk.pdf) { window.print(); return; }
-    const r = await desk.pdf(nome);
+    const r = await desk.pdf(nome, n === 1 ? relRodape1 : `${lsGet('relAssinatura') || 'Departamento Contábil'} | Relatório gerado em ${new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`);
     if (r && r.ok) alert('✅ PDF salvo em:\n' + r.caminho);
     else if (r && r.erro) alert('❌ Não foi possível gerar o PDF: ' + r.erro);
   } catch (e) { alert('❌ Não foi possível gerar o PDF: ' + (e && e.message || e)); }
@@ -6043,22 +5918,6 @@ function resumoEmpresaRel(nome) {
            mesesAberto: new Set(candidatos).size, desde: candidatos.length ? Math.min(...candidatos) : -1 };
 }
 
-// Contagem de meses por status e evolução mensal (média de conclusão de todas as empresas)
-function relEstatMeses(nomes) {
-  const lim = limiteMesRelatorio(), cont = { 'Concluído': 0, 'Em andamento': 0, 'Pendente': 0, 'Não iniciado': 0 }, evo = [];
-  for (let i = 0; i <= lim && i < 12; i++) {
-    let soma = 0, n = 0;
-    nomes.forEach(nm => {
-      if (!mesAtivoEscrit(appData[nm].info, i)) return;
-      const m = appData[nm].meses[i];
-      cont[Object.prototype.hasOwnProperty.call(cont, m.status) ? m.status : 'Não iniciado']++;
-      soma += m.status === 'Concluído' ? 100 : (m.pct || 0); n++;
-    });
-    evo.push({ i, pct: n ? Math.round(soma / n) : 0 });
-  }
-  return { cont, evo };
-}
-
 // Situação de um mês para o panorama
 function estadoMesRel(nome, i) {
   const info = appData[nome].info, m = appData[nome].meses[i];
@@ -6070,19 +5929,6 @@ function estadoMesRel(nome, i) {
   if (m.status === 'Em andamento' || (m.pct || 0) > 0) return { cls: 'c-warn', txt: `${m.pct || 0}%`, tip: 'Em andamento' };
   return { cls: 'c-mut', txt: '·', tip: 'Não iniciado (dentro do prazo)' };
 }
-function relMapaMeses(dados) {
-  const lim = limiteMesRelatorio(), nCol = lim >= 0 ? Math.min(lim + 1, 12) : 12;
-  let h = `<table class="mapa zebra"><thead><tr><th>Empresa</th>${MESES.slice(0, nCol).map(m => `<th class="c">${m.slice(0, 3).toLowerCase()}</th>`).join('')}<th class="num">Média</th></tr></thead>`;
-  dados.forEach(d => {
-    h += `<tr><td class="emp">${escHtml(d.nome)}</td>`;
-    for (let i = 0; i < nCol; i++) { const c = estadoMesRel(d.nome, i); h += `<td class="c ${c.cls}" title="${escHtml(c.tip)}">${c.txt}</td>`; }
-    h += `<td class="num"><b>${d.s.avgPct}%</b></td></tr>`;
-  });
-  h += '</table><div class="legenda"><span class="ok">✓</span> concluído · <span class="warn">%</span> em andamento · <span class="bad">%</span> fechamento em atraso · · não iniciado (no prazo) · — fora da escrituração</div>';
-  return h;
-}
-
-// ---- Detalhamento por empresa: Empresa → Meses → Documentos / Etapas ----
 function relNomeMeses(ini, fim) {
   if (ini === fim) return MESES[ini];
   if (fim - ini === 1) return `${MESES[ini]} e ${MESES[fim]}`;
@@ -6102,172 +5948,96 @@ function relDadosMes(nome, i) {
     atrDoc: !concl && prazoDoc < hoje && (pendDocs.length > 0 || (d.total === 0 && m.docRecebida !== 'Sim')),
     atrFech: !concl && prazoFech < hoje };
 }
-// Meses seguidos com a mesma situação viram um único bloco
-function relChaveMes(x) {
-  if (x.concl) return 'C|' + x.obs;
-  return JSON.stringify([x.m.status, x.m.pct || 0, x.d.done, x.d.total, x.d.total ? '' : x.m.docRecebida, x.imp, x.pendDocs,
-    x.feitas.length ? [x.feitas, x.pend] : x.nEt, x.obs, x.atrDoc, x.atrFech]);
+// ---- Relatório de controle: painel executivo ----
+function relTipoMes(nome, i) {   // cor e leitura de um mês
+  const m = appData[nome].meses[i];
+  if (!mesAtivoEscrit(appData[nome].info, i)) return { c: 'c-mut', t: '—' };
+  if (m.status === 'Concluído') return { c: 'c-ok', t: '100%' };
+  const s = situacaoMes(nome, i), atrasado = ultimoDiaMes(anoExercicio(), i + 1) < hojeMeia(), p = m.pct || 0;
+  const c = s.dono === 'cliente' ? (atrasado || p ? 'c-warn' : 'c-mut') : atrasado ? 'c-bad' : 'c-info';
+  return { c, t: p + '%', atrasado, s, p };
 }
-function relGruposMeses(nome) {
-  const info = appData[nome].info, lim = limiteMesRelatorio(), grupos = [];
-  for (let i = 0; i <= lim && i < 12; i++) {
-    if (!mesAtivoEscrit(info, i)) continue;
-    const x = relDadosMes(nome, i); x.nome = nome;
-    const k = relChaveMes(x) + '|' + situacaoMes(nome, i).dono, g = grupos[grupos.length - 1];
-    if (g && g.k === k && g.fim === i - 1) { g.fim = i; g.itens.push(x); } else grupos.push({ k, ini: i, fim: i, itens: [x] });
-  }
-  return grupos;
+function relMesAberto(nome, i) {
+  const x = relDadosMes(nome, i), t = relTipoMes(nome, i), ano = anoExercicio(), cli = t.s.dono === 'cliente';
+  const docs = x.d.all.map(d => { const ok = x.d.marc.includes(d.key), iso = (x.m.docsDatas || {})[d.key]; return `<div><b class="${ok ? 'ok' : 'warn'}">${ok ? '✓' : '☐'}</b> ${escHtml(d.nome)}${ok && iso ? ` (${fmtData(isoParaData(iso))})` : ''}</div>`; }).join('') || `<div>Lista não cadastrada · recebida: ${escHtml(x.m.docRecebida || 'Não')}</div>`;
+  const etapas = x.todas.map(e => `<div><b class="${e.ok ? 'ok' : 'warn'}">${e.ok ? '✓' : '☐'}</b> ${escHtml(e.t)}</div>`).join('') || '<div>Nenhuma etapa cadastrada.</div>';
+  return `<div class="box"><div class="head"><b class="${t.atrasado ? (cli ? 'warn' : 'bad') : ''}">${MESES[i]}/${ano} | ${t.atrasado ? 'Em atraso desde' : 'Prazo de fechamento'} ${fmtData(x.prazoFech)} | ${cli ? 'Depende do cliente' : 'Em execução no escritório'}</b><b>${t.p}% | Docs: ${z2(x.d.done)}/${z2(x.d.total)} | Etapas: ${z2(x.feitas.length)}/${z2(x.nEt)}</b></div><div class="two"><div><div class="col-t">DOCUMENTOS (${z2(x.d.done)}/${z2(x.d.total)}) · prazo ${fmtData(x.prazoDoc)}</div>${docs}</div><div><div class="col-t">ETAPAS (${z2(x.feitas.length)}/${z2(x.nEt)}) · ${pct(x.feitas.length, x.nEt)}%</div>${etapas}<div>Doc. importada: ${escHtml(x.imp || 'Não')}</div></div></div>${x.obs ? `<div class="hist">Observações: ${escHtml(x.obs)}</div>` : ''}</div>`;
 }
-function relNoHtml(g, detalhar, detalharConcl) {
-  const a = g.itens[0], z = g.itens[g.itens.length - 1], n = g.itens.length;
-  const emAnd = a.m.status === 'Em andamento' || (a.m.pct || 0) > 0;
-  const tom = a.concl ? 'n-ok' : a.atrFech ? 'n-bad' : emAnd ? 'n-warn' : 'n-mut';
-  const ico = a.concl ? '✅' : a.atrFech ? '⚠️' : emAnd ? '⏳' : '⭕';
-  const pct = a.concl ? 100 : (a.m.pct || 0);
-  let h = `<div class="mb ${tom}"><div class="mb-h"><span>📅 ${relNomeMeses(g.ini, g.fim)}${n > 1 ? ` <span class="qtd">(${n} meses)</span>` : ''}</span><span>${ico} ${escHtml(a.m.status)} ${pct}%</span>`;
-  if (!a.concl) {
-    h += a.atrFech ? `<span class="pill t-bad">Fechamento em atraso desde ${fmtData(a.prazoFech)}</span>`
-                   : `<span class="pill t-mut">Prazo de fechamento ${fmtData(a.prazoFech)}${n > 1 ? ' a ' + fmtData(z.prazoFech) : ''}</span>`;
+function relEmpresa(d, quebra) {
+  const e = appData[d.nome], inf = e.info, lim = Math.min(limiteMesRelatorio(), 11), ativos = [...Array(lim + 1).keys()].filter(i => mesAtivoEscrit(inf, i));
+  let h = `<div class="${quebra ? 'nova-pag' : ''}"><div class="box"><div class="head"><b>${escHtml(d.nome)}</b><span>${pillPrio(inf.prioridade)} ${pillStatus(d.s.currentStatus)}</span></div>CNPJ: ${escHtml(inf.cnpj || '—')} | Regime: ${escHtml(inf.tributacao || 'Simples Nacional')} | Frequência: ${escHtml(inf.periodicidade || 'Mensal')} | Responsáveis: ${escHtml(inf.responsavel || '—')}<br>Conclusão média: <b>${d.s.avgPct}%</b> | Meses concluídos: ${relProg(d.s.concluidos, d.s.nAtivos)} | Docs pendentes: <b>${d.nDocsPend} (${d.nDocsAtraso} em atraso)</b> | Atrasos do setor: <b>${d.fechAtrEsc}</b></div>`;
+  const sols = e.meses.map((m, i) => solTexto(m) ? `${MESES[i]}: ${solTexto(m)}` : '').filter(Boolean);
+  const mot = v => v ? ` — ${v}` : '';
+  const nas = [...e.meses.flatMap((m, i) => Object.entries(m.etapasNA || {}).map(([t, v]) => `${MESES[i]}: ${t}${mot(v)}`)),
+    ...obrigDaEmpresa(d.nome).flatMap(c => basesDe(c.freq).filter(b => recObrig(d.nome, c, b).na !== undefined).map(b => `${c.nome} (${rotuloBase(b)})${mot(recObrig(d.nome, c, b).na)}`))];
+  h += `<div class="box"><b>Solicitações de documentação:</b> ${escHtml(sols.join('; ') || 'Nenhuma registrada.')}<br><b>Não se aplica:</b> ${escHtml(nas.join('; ') || 'Nenhum item.')}</div>`;
+  for (let k = 0; k < ativos.length; k++) {
+    const i = ativos[k];
+    if (e.meses[i].status !== 'Concluído') { h += relMesAberto(d.nome, i); continue; }
+    let f = i; while (ativos[k + 1] === f + 1 && e.meses[f + 1].status === 'Concluído') { f++; k++; }
+    const q = f - i + 1, obs = []; for (let j = i; j <= f; j++) { const o = relDadosMes(d.nome, j).obs; if (o) obs.push(`${MESES[j]}: ${o}`); }
+    h += `<div class="faixa"><b class="ok">${relNomeMeses(i, f)}${q > 1 ? ` (${q} meses agrupados)` : ''}</b> — ${relProg(q, q, 'concluídos')}${obs.length ? `<div>Observações: ${escHtml(obs.join(' | '))}</div>` : ''}</div>`;
   }
-  h += '</div>';
-  if (!a.concl) h += relDonoFases(a.nome, a.i);
-  if (a.concl) {
-    h += '<div class="mb-s">✅ Documentos e etapas</div><div class="it">✔️ 100% concluídos</div>';
-    const datas = g.itens.filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.m.dataConclusao || '')).map(x => {
-      const dc = isoParaData(x.m.dataConclusao), atraso = difDias(dc, x.prazoFech);
-      return `${MESES[x.i].slice(0, 3)} ${fmtData(dc).slice(0, 5)}${atraso > 0 ? ` <span class="warn">(+${atraso}d)</span>` : ''}`;
-    });
-    if (datas.length) h += `<div class="it">🔒 Fechado em: ${datas.join(' · ')}</div>`;
-    if (detalharConcl) {
-      const uniao = [];
-      g.itens.forEach(x => x.feitas.forEach(t => { if (!uniao.includes(t)) uniao.push(t); }));
-      if (uniao.length) h += `<div class="mb-s">🧾 Etapas realizadas — ${uniao.length}</div><div class="its">${uniao.map(t => `<div class="it">✔️ ${escHtml(t)}</div>`).join('')}</div>`;
-    }
-  } else {
-    if (a.d.total) {
-      const tit = a.pendDocs.length
-        ? ` <span class="${a.atrDoc ? 'bad' : 'rel-tag'}">${a.atrDoc ? '(em atraso desde ' + fmtData(a.prazoDoc) + ')' : '(prazo ' + fmtData(a.prazoDoc) + ')'}</span>` : '';
-      h += `<div class="mb-s">📥 Documentos — ${a.d.done}/${a.d.total}${tit}</div><div class="its">`;
-      a.d.all.forEach(x => {
-        const ok = a.d.marc.includes(x.key), iso = (a.m.docsDatas || {})[x.key];
-        const dt = ok && /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? ` <small>${fmtData(isoParaData(iso))}</small>` : '';
-        h += `<div class="it">${ok ? '✔️' : '⬜'} ${escHtml(x.nome)}${dt}</div>`;
+  const entregue = `A equipe já concluiu <b>${z2(d.s.concluidos)}/${z2(d.s.nAtivos)} meses</b>, com <b>${d.s.avgPct}% de conclusão média</b>.`;
+  const diag = d.fechAtrCli && !d.fechAtrEsc ? `<b class="warn">Atraso do cliente:</b> ${d.fechAtrCli} fechamento(s) em atraso dependem do envio de documentos. <b class="ok">Nenhum atraso interno do setor.</b>`
+    : d.fechAtrEsc ? `<b class="bad">Atraso do Setor Contábil:</b> ${d.fechAtrEsc} fechamento(s) em execução/revisão interna.${d.fechAtrCli ? ` <b class="warn">Atraso do cliente:</b> ${d.fechAtrCli} fechamento(s).` : ' Nenhum atraso por falta de documentos.'}`
+    : '<b class="ok">Sem fechamentos em atraso.</b>';
+  return h + `<div class="diag ${d.fechAtrEsc ? 'd-set' : d.fechAtrCli ? 'd-cli' : 'd-ok'}">Diagnóstico de Eficiência Operacional — ${escHtml(d.nome)}: ${diag} ${entregue}</div></div>`;
+}
+function relObrigacoes(nomes) {
+  let h = '';
+  nomes.forEach(n => {
+    const cats = obrigDaEmpresa(n); if (!cats.length) return;
+    let linhas = '', tot = 0, ok = 0;
+    cats.forEach(cat => {
+      const ac = cat.grupo === 'acessoria', grupos = [];
+      basesDe(cat.freq).forEach((b, i) => {
+        const r = recObrig(n, cat, b); if (r.na !== undefined) return;
+        const k = situacaoObrig(n, cat, b).k; tot++; if (concluidaObrig(cat, r)) ok++;
+        let g = grupos[grupos.length - 1];
+        if (!g || g.k !== k || g.fim !== i - 1) grupos.push(g = { k, b, p: [], d: [], v: 0 });
+        g.fim = i; g.u = b; g.v += valorObrig(cat, r);
+        const p = ac ? r.pTransm : r.pCump, dt = ac ? r.dTransm : r.dCump; if (p) g.p.push(p); if (dt) g.d.push(dt);
       });
-      h += '</div>';
-    } else {
-      h += `<div class="mb-s">📥 Documentos</div><div class="it"><span class="${a.m.docRecebida === 'Sim' ? 'ok' : (a.atrDoc ? 'bad' : '')}">${escHtml(a.m.docRecebida || '—')}</span> <small>(lista de documentos não cadastrada)</small></div>`;
-    }
-    h += `<div class="it" style="margin-top:3px">📤 Doc. importada: <span class="${a.imp === 'Sim' ? 'ok' : a.imp === 'Parcial' ? 'warn' : ''}">${escHtml(a.imp)}</span></div>`;
-    if (a.nEt) {
-      h += `<div class="mb-s">✅ Etapas — ${a.feitas.length}/${a.nEt}</div>`;
-      if (!a.feitas.length && !detalhar) h += `<div class="it">⬜ Nenhuma iniciada (${a.nEt} etapas)</div>`;
-      else {
-        const lista = detalhar ? a.todas : a.todas.filter(x => !x.ok).slice(0, 4);
-        const resto = detalhar ? 0 : a.pend.length - lista.length;
-        h += `<div class="its">${lista.map(x => `<div class="it">${x.ok ? '✔️' : '⬜'} ${escHtml(x.t)}</div>`).join('')}</div>`;
-        if (resto > 0) h += `<div class="it"><small>+ ${resto} outras etapas pendentes</small></div>`;
-      }
-    }
-  }
-  if (a.obs) h += `<div class="mb-s">📝 Observações</div><div class="obs">${escHtml(a.obs)}</div>`;
-  return h + '</div>';
-}
-function relEmpresaCascata(d, detalhar, detalharConcl, quebra) {
-  const inf = appData[d.nome].info;
-  const ini = inf.inicioEscrituracao ? ` · Escrituração desde ${inf.inicioEscrituracao.slice(5, 7)}/${inf.inicioEscrituracao.slice(0, 4)}` : '';
-  const sub = [inf.cnpj ? `CNPJ: ${inf.cnpj}` : '', (inf.tributacao || 'Simples Nacional').toUpperCase(), inf.periodicidade ? 'Frequência de acompanhamento: ' + inf.periodicidade + ' · acompanhamento mensal' : '', `Responsável: ${inf.responsavel || '—'}`].filter(Boolean).map(escHtml).join(' · ');
-  let h = `<div class="rel-emp${quebra ? ' nova-pag' : ''}"><div class="emp-top">
-    <div class="emp-title">🏢 ${escHtml(d.nome)}</div>
-    <div class="emp-sub">${sub}${ini}</div>
-    <div class="emp-sum">Conclusão média: <b>${d.s.avgPct}%</b> · Meses concluídos: <b>${d.s.concluidos}/${d.s.nAtivos}</b> · Docs pendentes: <b class="${d.nDocsAtraso ? 'bad' : (d.nDocsPend ? 'warn' : 'ok')}">${d.nDocsPend}${d.nDocsAtraso ? ` (${d.nDocsAtraso} em atraso)` : ''}</b> · Fechamentos em atraso: <b class="${d.fechAtraso ? 'bad' : 'ok'}">${d.fechAtraso}</b> &nbsp;${pillPrio(inf.prioridade)} ${pillStatus(d.s.currentStatus)}</div></div>`;
-  if (!(inf.docs || []).length && !(inf.bancos || []).length) h += '<div class="aviso">⚠ Documentos esperados não cadastrados para esta empresa — as pendências não podem ser detalhadas por documento.</div>';
-  const sols = appData[d.nome].meses.map((m, i) => solTexto(m) ? `<div class="it">${MESES[i]}: ${solTexto(m)}</div>` : '').join('');
-  h += `<div class="mb"><div class="mb-s">📨 Solicitações de documentação</div>${sols || '<div class="it">Nenhuma registrada.</div>'}</div>`;
-  const emp = appData[d.nome], mot = v => v ? ` — ${escHtml(v)}` : '';
-  const nas = [...emp.meses.flatMap((m, i) => Object.entries(m.etapasNA || {}).map(([t, v]) => `${MESES[i]}: ${escHtml(t)}${mot(v)}`)),
-    ...obrigDaEmpresa(d.nome).flatMap(c => basesDe(c.freq).filter(b => recObrig(d.nome, c, b).na !== undefined).map(b => `${escHtml(c.nome)} (${rotuloBase(b)})${mot(recObrig(d.nome, c, b).na)}`))];
-  if (nas.length) h += `<div class="mb"><div class="mb-s">⊘ Não se aplica</div>${nas.map(x => `<div class="it">${x}</div>`).join('')}</div>`;
-  const grupos = relGruposMeses(d.nome);
-  h += grupos.length ? grupos.map(g => relNoHtml(g, detalhar, detalharConcl)).join('') : '<p><i>Nenhum mês de escrituração até a data.</i></p>';
-  return h + '</div>';
-}
-
-function montarRelControle(nomes, detalhar, novaPagina, detalharConcl, incluirReu = true) {
-  const ano = anoExercicio(), agora = new Date(), lim = limiteMesRelatorio(), ref = mesReferencia();
-  const assinatura = lsGet('relAssinatura') || 'Departamento Contábil';
-  const dados = relOrdenar(nomes).map(n => ({ nome: n, ...resumoEmpresaRel(n) }));
-  const soma = f => dados.reduce((a, d) => a + f(d), 0);
-  const st = x => dados.filter(d => d.s.currentStatus === x).length;
-  const totAtivos = soma(d => d.s.nAtivos), totConcl = soma(d => d.s.concluidos);
-  const pctAnual = totAtivos ? Math.round(totConcl / totAtivos * 100) : 0;
-  const nDocs = soma(d => d.nDocsPend), nDocsAtr = soma(d => d.nDocsAtraso), nFech = soma(d => d.fechAtraso);
-  const empFech = dados.filter(d => d.fechAtraso > 0).length, empDocs = dados.filter(d => d.nDocsAtraso > 0).length;
-  const dataTxt = agora.toLocaleDateString('pt-BR') + ' às ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-  const refTxt = ref >= 0 ? `${MESES[ref]}/${ano}` : '—';
-  const periodo = lim >= 0 ? `competências de ${MESES[0].toLowerCase()} de ${ano} a ${MESES[lim].toLowerCase()} de ${ano}` : `exercício ${ano}`;
-  const { cont, evo } = relEstatMeses(nomes);
-
-  let h = `<div class="rel"><h1>Relatório de Controle — Fechamentos Contábeis ${ano}</h1>
-    <div class="rel-sub">Posição em ${dataTxt} · ${periodo} · ${dados.length} empresa(s)</div>`;
-
-  // 1. Visão geral
-  h += `<h2>1. Visão geral</h2><div class="grid4">
-    <div class="card"><span class="kl">Conclusão anual</span><span class="kv">${pctAnual}%</span><span class="ks">${totConcl} de ${totAtivos} meses do exercício</span></div>
-    <div class="card"><span class="kl">Meses concluídos</span><span class="kv">${soma(d => d.concluidosDevidos)}/${soma(d => d.devidos)}</span><span class="ks">competências até ${refTxt}</span></div>
-    <div class="card"><span class="kl">Documentos pendentes</span><span class="kv ${nDocsAtr ? 'bad' : nDocs ? 'warn' : ''}">${nDocs}</span><span class="ks">${nDocsAtr} em atraso · ${empDocs} empresa(s)</span></div>
-    <div class="card"><span class="kl">Fechamentos em atraso</span><span class="kv ${nFech ? 'bad' : ''}">${nFech}</span><span class="ks">${soma(d => d.fechAtrCli)} aguardando cliente · ${soma(d => d.fechAtrEsc)} no escritório</span></div></div>
-    <div class="status-line">Situação das empresas: ${st('Concluído')} concluída(s), ${st('Em andamento')} em andamento, ${st('Não iniciado')} não iniciada(s).</div>
-    <div class="status-line"><b>Quem está com a bola</b> (competências até ${refTxt}): ${soma(d => d.comCliente)} mês(es) dependem do <b>cliente</b> (envio de documentos) · ${soma(d => d.comEsc)} em <b>execução interna</b> no escritório.</div>`;
-
-  const cores = { 'Concluído': '#22c55e', 'Em andamento': '#f59e0b', 'Pendente': '#f87171', 'Não iniciado': '#a7b9ce' };
-  h += `<div class="grid2">
-    <div class="card"><div class="card-t">📊 Status dos meses</div>${relDonut(Object.keys(cont).map(k => ({ v: cont[k], c: cores[k] })))}
-      <div class="leg">${Object.keys(cont).map(k => `<div><i style="background:${cores[k]}"></i>${k}: <b>${cont[k]}</b></div>`).join('')}</div></div>
-    <div class="card"><div class="card-t">📈 Evolução mensal</div>${evo.map(e => relHBar(`${MESES[e.i]} de ${ano}`, e.pct)).join('') || '<small>Sem dados.</small>'}</div></div>`;
-
-  // 2. Pontos de atenção
-  const atencao = dados.filter(d => d.nDocsAtraso > 0 || d.fechAtraso > 0)
-    .sort((a, b) => (b.nDocsAtraso + b.fechAtraso) - (a.nDocsAtraso + a.fechAtraso));
-  h += '<h2>2. Pontos de atenção</h2>';
-  if (!atencao.length) h += '<p class="ok">✔ Nenhuma pendência em atraso.</p>';
-  else {
-    h += '<table class="zebra"><thead><tr><th class="emp-th">Empresa</th><th>Prior.</th><th>Meses em aberto</th><th>Docs em atraso (cliente)</th><th>Fech. atraso (cliente)</th><th>Fech. atraso (escritório)</th><th>Em aberto desde</th><th>Situação</th></tr></thead>';
-    atencao.forEach(d => {
-      h += `<tr>${relCelEmp(d.nome)}<td>${pillPrio(appData[d.nome].info.prioridade)}</td><td>${d.mesesAberto}</td>
-        <td class="${d.nDocsAtraso ? 'bad' : 'ok'}">${d.nDocsAtraso}</td><td class="${d.fechAtrCli ? 'bad' : 'ok'}">${d.fechAtrCli}</td><td class="${d.fechAtrEsc ? 'bad' : 'ok'}">${d.fechAtrEsc}</td>
-        <td>${d.desde >= 0 ? MESES[d.desde].toLowerCase() + ' de ' + ano : '—'}</td><td>${pillStatus(d.s.currentStatus)}</td></tr>`;
+      const faixa = l => { l.sort(); return !l.length ? '—' : l[0] === l[l.length - 1] ? fmtDataISO(l[0]) : `${fmtDataISO(l[0])} a ${fmtDataISO(l[l.length - 1])}`; };
+      grupos.forEach(g => { const cl = { transmitida: 't-ok', cumprida: 't-ok', liberada: 't-info', atrasada: 't-bad', bloqueada: 't-warn' }[g.k];
+        linhas += `<tr><td>${escHtml(cat.nome)}</td><td>${rotuloBase(g.b)}${g.u !== g.b ? ` a ${rotuloBase(g.u)}` : ''}</td><td>${faixa(g.p)}</td><td>${faixa(g.d)}</td><td><span class="pill ${cl}">${SIT_OBRIG[g.k][0]}</span></td><td>${g.v ? fmtBRL(g.v) : '—'}</td></tr>`; });
     });
-    h += '</table>';
-  }
-
-  // 3. Panorama mensal
-  h += '<h2>3. Panorama mensal</h2>' + relMapaMeses(dados);
-
-  // 4. Resumo por empresa
-  h += '<h2>4. Resumo por empresa</h2><table class="zebra"><thead><tr><th class="emp-th">Empresa</th><th>Regime</th><th>Responsável</th><th>Prior.</th><th>Conclusão</th><th>Meses concl.</th><th>Docs pend.</th><th>Fech. atraso</th><th>Pendente com</th><th>Situação</th></tr></thead>';
-  dados.forEach(d => {
-    const inf = appData[d.nome].info;
-    h += `<tr>${relCelEmp(d.nome)}<td style="white-space:nowrap">${escHtml(relSiglaTrib(inf.tributacao))}</td><td>${escHtml((inf.responsavel || '—').toUpperCase())}</td><td>${pillPrio(inf.prioridade)}</td>
-      <td><b style="color:${corPct(d.s.avgPct)}">${d.s.avgPct}%</b></td><td>${d.s.concluidos}/${d.s.nAtivos}</td>
-      <td class="${d.nDocsAtraso ? 'bad' : (d.nDocsPend ? 'warn' : 'ok')}">${d.nDocsPend}${d.nDocsAtraso ? ` <small>(${d.nDocsAtraso} atraso)</small>` : ''}</td>
-      <td class="${d.fechAtraso ? 'bad' : 'ok'}">${d.fechAtraso}</td><td>${pendenteCom(d)}</td><td>${pillStatus(d.s.currentStatus)}</td></tr>`;
+    h += `<div class="${(linhas.match(/<tr>/g) || []).length <= 20 ? 'junto' : ''}"><p class="tit"><b>${escHtml(n)}</b> — ${relProg(ok, tot, 'concluídas')}</p><table><thead><tr><th>Obrigação / Rotina</th><th>Competência (agrupada)</th><th>Prazo</th><th>Cumprida / Transm.</th><th>Situação</th><th>Valor apurado</th></tr></thead>${linhas}</table></div>`;
+    const socios = {};
+    cats.forEach(c => basesDe(c.freq).forEach(b => (recObrig(n, c, b).lanc || []).forEach(x => { const k = x.nome + (x.cpf ? ' · ' + x.cpf : ''); socios[k] = (socios[k] || 0) + (+x.valor || 0); })));
+    const extra = [...Object.entries(socios).map(([k, v]) => `Lucros REINF — ${k}: ${fmtBRL(v)}`),
+      ...appData[n].meses.flatMap((m, i) => ['periodo', 'exercicio'].filter(t => retifDe(m, t)).map(t => { const r = retifDe(m, t); return `Retificação (${t}, ${MESES[i]}): reaberto em ${fmtDataISO(r.reaberto)}${r.refeito ? ', retificado em ' + fmtDataISO(r.refeito) : ''}${r.motivo ? ' — ' + r.motivo : ''}`; }))];
+    if (extra.length) h += `<div class="box">${extra.map(escHtml).join('<br>')}</div>`;
   });
-  h += '</table>';
-
-  // 5. Detalhamento
-  let nSec = 5;
-  if (incluirReu) h += `<h2>${nSec++}. Reuniões e análises</h2>` + relSecaoReunioes(dados.map(d => d.nome));
-  if (dados.some(d => (appData[d.nome].info.obrigacoes || []).length)) h += `<h2>${nSec++}. Obrigações acessórias e rotinas do setor</h2>` + relSecaoObrigacoes(dados.map(d => d.nome));
-  h += `<h2>${nSec}. Detalhamento por empresa</h2>`;
-  h += '<p class="rel-meta">Cada empresa mostra seus meses em sequência: o status do mês e, abaixo, os documentos e as etapas. Meses seguidos com a mesma situação aparecem agrupados.</p>';
-  dados.forEach((d, idx) => { h += relEmpresaCascata(d, detalhar, detalharConcl, novaPagina && idx > 0); });
-  h += `<div class="rel-foot">Relatório gerado automaticamente pelo Controle de Fechamentos Contábeis em ${dataTxt}.</div><div class="rel-pagefoot">${escHtml(assinatura)}</div></div>`;
-  return h;
+  return h || '<p><i>Nenhuma obrigação selecionada nas empresas.</i></p>';
+}
+function montarRelControle(nomes, novaPagina, incluirReu = true) {
+  const ano = anoExercicio(), agora = new Date(), assinatura = lsGet('relAssinatura') || 'Departamento Contábil';
+  const dados = relOrdenar(nomes).map(n => ({ nome: n, ...resumoEmpresaRel(n) })), soma = f => dados.reduce((a, d) => a + f(d), 0);
+  const media = dados.length ? Math.round(soma(d => d.s.avgPct) / dados.length) : 0, tot = soma(d => d.s.nAtivos), concl = soma(d => d.s.concluidos);
+  const st = x => dados.filter(d => d.s.currentStatus === x).length, cli = soma(d => d.fechAtrCli), esc = soma(d => d.fechAtrEsc);
+  const quando = `${fmtData(agora)} às ${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+  const th = l => `<thead><tr>${l.map(x => `<th>${x}</th>`).join('')}</tr></thead>`;
+  let h = `<div class="rel"><div class="top"><div><h1>RELATÓRIO GERENCIAL DE CONTROLE</h1><b>Fechamentos Contábeis ${ano}</b></div><div class="meta">Posição: ${quando}<br>Competências: Jan a Dez/${ano}<br>${escHtml(assinatura)}<br>Empresas: ${dados.length}</div></div>
+  <h2>1. Visão Geral e Indicadores de Progresso</h2><div class="cards"><div class="card">Conclusão Média Anual<span class="kv ok">${media}%</span><small>Média de ${dados.length} empresa(s)</small></div><div class="card">Meses Concluídos<span class="kv">${z2(concl)}/${z2(tot)}</span><small>${pct(concl, tot)}% do exercício finalizado</small></div><div class="card">Atrasos (Cliente)<span class="kv warn">${cli}</span><small>${soma(d => d.nDocsPend)} docs pendentes (${soma(d => d.nDocsAtraso)} em atraso)</small></div><div class="card">Atrasos (Setor Contábil)<span class="kv ${esc ? 'bad' : 'ok'}">${esc}</span><small>${esc ? `Em execução/revisão em ${dados.filter(d => d.fechAtrEsc).length} empresa(s) · ver seção 2` : 'Sem atraso interno'}</small></div></div>
+  <p>Situação das empresas: ${st('Concluído')} concluída(s), ${st('Em andamento')} em andamento, ${st('Não iniciado')} não iniciada(s) | Quem está com a bola: ${soma(d => d.comCliente)} mês(es) com o cliente e ${soma(d => d.comEsc)} com o escritório.</p>
+  <div class="box"><b>Evolução Mensal Consolidada (%)</b><div class="chart"><div class="col"><div style="justify-content:space-between"><span>100%</span><span>50%</span><span>0%</span></div>&nbsp;</div>${MESES.map((m, i) => { const l = nomes.filter(n => mesAtivoEscrit(appData[n].info, i)), p = l.length ? Math.round(l.reduce((a, n) => { const x = appData[n].meses[i]; return a + (x.status === 'Concluído' ? 100 : x.pct || 0); }, 0) / l.length) : 0, cor = p === 100 ? '#059669' : ultimoDiaMes(ano, i + 1) >= hojeMeia() ? '#2563eb' : l.some(n => relTipoMes(n, i).c === 'c-bad') ? '#dc2626' : '#d97706'; return `<div class="col"><div><span>${p}%</span><i style="height:${p * .9}px;background:${cor}"></i></div>${m.slice(0, 3)}</div>`; }).join('')}</div><small><b class="ok">■</b> 100% concluído <b class="warn">■</b> Atraso do cliente <b class="bad">■</b> Atraso do setor <b class="info">■</b> No prazo</small></div>`;
+  const cel = d => relCelEmp(d.nome);
+  h += `<h2>2. Comparativo de Responsabilidade: Cliente vs. Setor Contábil</h2><table>${th(['Empresa', 'Meses Concl.', 'Atraso do Cliente', 'Atraso do Setor', 'Status de Eficiência'])}${dados.map(d => `<tr>${cel(d)}<td>${relProg(d.s.concluidos, d.s.nAtivos)}</td><td class="warn">${d.fechAtrCli} fechamento(s)<br>${d.nDocsAtraso} doc(s) em atraso</td><td class="${d.fechAtrEsc ? 'bad' : 'ok'}">${d.fechAtrEsc} fechamento(s)</td><td>${d.fechAtrEsc ? (d.fechAtrCli ? 'Atraso misto: cliente e setor' : 'Em execução/revisão interna') : d.fechAtrCli ? (d.s.concluidos ? '<b class="ok">Alta eficiência</b><br>Gargalo externo (cliente)' : '<b class="warn">Aguardando cliente</b>') : '<b class="ok">Em dia</b>'}</td></tr>`).join('')}</table>`;
+  const abertos = dados.filter(d => d.mesesAberto);
+  h += `<h2>3. Pontos de Atenção (Fechamentos em Aberto)</h2>${abertos.length ? `<table>${th(['Empresa', 'Prior.', 'Meses Aberto', 'Docs Atraso (Cliente)', 'Fech. Atraso (Cliente)', 'Fech. Atraso (Escritório)', 'Aberto desde', 'Situação'])}${abertos.map(d => `<tr>${cel(d)}<td>${pillPrio(appData[d.nome].info.prioridade)}</td><td>${d.mesesAberto}</td><td>${d.nDocsAtraso}</td><td>${d.fechAtrCli}</td><td>${d.fechAtrEsc}</td><td>${MESES[d.desde]}/${ano}</td><td>${pillStatus(d.s.currentStatus)}</td></tr>`).join('')}</table>` : '<p class="ok">Nenhum fechamento em atraso.</p>'}`;
+  h += `<div class="${dados.length <= 25 ? 'junto' : ''}"><h2>4. Panorama Mensal de Fechamento (%)</h2><table class="mapa">${th(['Empresa', ...MESES.map(m => m.slice(0, 3)), 'Média'])}${dados.map(d => `<tr><td>${escHtml(d.nome)}</td>${MESES.map((m, i) => { const t = relTipoMes(d.nome, i); return `<td class="c ${t.c}">${t.t}</td>`; }).join('')}<td><b>${d.s.avgPct}%</b></td></tr>`).join('')}</table><small><b class="ok">■</b> Concluído <b class="warn">■</b> Depende do cliente <b class="info">■</b> Execução interna no prazo <b class="bad">■</b> Atraso do setor <b class="rel-tag">■</b> Não iniciado</small></div>`;
+  h += `<h2>5. Resumo por Empresa e Reuniões e Análises</h2><table>${th(['Empresa', 'Regime', 'Responsáveis', 'Prior.', 'Conclusão', 'Meses', 'Docs Pend.', 'Pendente com'])}${dados.map(d => { const i = appData[d.nome].info; return `<tr>${cel(d)}<td>${escHtml(relSiglaTrib(i.tributacao))}</td><td>${escHtml(i.responsavel || '—')}</td><td>${pillPrio(i.prioridade)}</td><td>${d.s.avgPct}%</td><td>${z2(d.s.concluidos)}/${z2(d.s.nAtivos)}</td><td>${d.nDocsPend} (${d.nDocsAtraso} atraso)</td><td>${pendenteCom(d)}</td></tr>`; }).join('')}</table>`;
+  if (incluirReu) h += relSecaoReunioes(dados.map(d => d.nome));
+  h += '<h2>6. Obrigações Acessórias e Rotinas do Setor</h2>' + relObrigacoes(dados.map(d => d.nome)) + '<h2>7. Detalhamento por Empresa</h2>';
+  dados.forEach((d, i) => { h += relEmpresa(d, novaPagina && i > 0); });
+  return h + '</div>';
 }
 function relAtualizarControle() {
   const alvo = document.getElementById('relEmpresaCtrl').value;
   const nomes = alvo && appData[alvo] ? [alvo] : Object.keys(appData);
-  relHtml2 = nomes.length ? montarRelControle(nomes, document.getElementById('relDetalhar').checked, document.getElementById('relNovaPagina').checked, document.getElementById('relDetalharConcl').checked, document.getElementById('relIncluirReu').checked) : '';
+  relHtml2 = nomes.length ? montarRelControle(nomes, document.getElementById('relNovaPagina').checked, document.getElementById('relIncluirReu').checked) : '';
   document.getElementById('relPrev2').innerHTML = relHtml2 || '<i>Nenhuma empresa cadastrada.</i>';
 }
 
@@ -6733,36 +6503,12 @@ function relCelEmp(nome) {
   const c = (appData[nome].info.cnpj || '').trim();
   return `<td class="emp-cel"><b>${escHtml(nome)}</b>${c ? `<span class="cnpj">${escHtml(c)}</span>` : ''}</td>`;
 }
-function relSecaoReunioesAntiga(nomes) {
-  const quebra = t => escHtml(t).replace(/\n/g, '<br>');
-  const linhas = [], semReu = [];
-  nomes.forEach(n => {
-    const e = appData[n], todas = e.reunioes || [];
-    reunioesOrdenadas(todas.filter(r => r.noRelatorio), 'asc').forEach(r => linhas.push({ n, r }));
-    if (empresaDeAnalise(e.info) && !todas.length) semReu.push(n);
-  });
-  let h = '';
-  if (linhas.length) {
-    h += '<table class="zebra"><thead><tr><th>Empresa</th><th>Data</th><th>Competência</th><th>Pontos e melhorias</th><th>Insights e observações</th></tr></thead>';
-    linhas.forEach(({ n, r }) => {
-      const feitos = r.pontos.filter(p => p.feito).length;
-      h += `<tr><td>${escHtml(n)}</td><td style="white-space:nowrap">${r.data ? fmtDataISO(r.data) : '—'}</td><td style="white-space:nowrap">${MESES[r.mes]}/${anoExercicio()}</td>
-        <td>${r.titulo ? `<b>${escHtml(r.titulo)}</b><br>` : ''}${r.pontos.length ? `<small>${feitos}/${r.pontos.length} concluído(s)</small><br>` + r.pontos.map(p => (p.feito ? '✔ ' : '☐ ') + `<i>${TIPOS_PONTO[tipoPonto(p)].nome}:</i> ` + escHtml(p.texto)).join('<br>') : '—'}${r.anexos.length ? `<br><small>${r.anexos.length} arquivo(s) anexado(s)</small>` : ''}</td>
-        <td>${r.insights ? quebra(r.insights) : '—'}</td></tr>`;
-    });
-    h += '</table>';
-  } else h += '<p><i>Nenhuma reunião marcada para aparecer no relatório.</i></p>';
-  if (semReu.length) h += `<p class="rel-meta">Empresas de análise sem reunião registrada no exercício: ${semReu.map(escHtml).join(', ')}.</p>`;
-  return h;
-}
-
 function relSecaoReunioes(nomes) {
   const quebra = t => escHtml(t).replace(/\n/g, '<br>'), hoje = hojeISO();
   let h = '', semReu = [], algum = false;
   nomes.forEach(n => {
     const e = appData[n], todas = e.reunioes || [], lista = reunioesOrdenadas(todas.filter(r => r.noRelatorio), 'asc');
-    if (empresaDeAnalise(e.info) && !todas.length) semReu.push(n);
-    if (!lista.length) return;
+    if (!lista.length) { semReu.push(n); return; }
     algum = true;
     const c = (e.info.cnpj || '').trim();
     h += `<div class="an-emp"><div class="an-emp-h"><span>🏢 ${escHtml(n)}</span>${c ? `<span class="cnpj">CNPJ ${escHtml(c)}</span>` : ''}<span class="rel-tag">${lista.length} reunião(ões)</span></div>`;
@@ -6789,8 +6535,7 @@ function relSecaoReunioes(nomes) {
     abertas.sort((a, b) => (a.t.prazo || '9999') < (b.t.prazo || '9999') ? -1 : 1).forEach(({ n, r, t }) => { h += `<tr><td>${escHtml(n)}</td><td>${escHtml(t.texto)}</td><td>${escHtml(t.responsavel || '—')}</td><td class="${t.prazo && t.prazo < hoje ? 'bad' : ''}">${t.prazo ? fmtDataISO(t.prazo) + (t.prazo < hoje ? ' (vencida)' : '') : '—'}</td><td>${fmtDataISO(r.data)}</td></tr>`; });
     h += '</table>';
   }
-  if (!algum) h += '<p><i>Nenhuma reunião marcada para aparecer no relatório.</i></p>';
-  if (semReu.length) h += `<p class="rel-meta">Empresas de análise sem reunião registrada no exercício: ${semReu.map(escHtml).join(', ')}.</p>`;
+  if (semReu.length) h += semReu.map(n => `<p><b>${escHtml(n)}</b> — Reuniões e análises: Sem registro no exercício.</p>`).join('');
   return h;
 }
 
